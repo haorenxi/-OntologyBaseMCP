@@ -1,0 +1,1941 @@
+{
+  "schemaVersion": "1.2.0",
+  "registryId": "BRANCH_EVALUATION_INDICATOR_REGISTRY_V1_2",
+  "title": "分公司绩效评价指标注册表（去重索引版）",
+  "description": "仅维护78个IndicatorConcept与指标元数据、计算表达式、业务规则及指标关系的索引关联；评价组结构、组权重及评价层派生项统一由evaluation_groups.json维护。",
+  "sourceFiles": {
+    "indicatorConcepts": "指标/01_指标本体与基础元数据/indicator_concepts.json",
+    "indicatorMetadata": "指标/01_指标本体与基础元数据/indicator_metadata.json",
+    "evaluationGroups": "分公司评价/config/evaluation_groups.json",
+    "businessRules": "指标/指标业务语义与规则/business_rules.json",
+    "calculationExpressions": "本体/计算定义/indicator_calculation_expressions.json",
+    "calculationDataInputs": "本体/计算定义/calculation_data_inputs.json",
+    "indicatorRelationships": "本体/计算定义/indicator_relationships.json",
+    "dataSourceBindings": "指标/数据源映射/data_source_bindings.json"
+  },
+  "linkingPolicy": [
+    "indicatorId是IndicatorConcept主键；不重新编号。",
+    "注册表不复制评价组名称、组权重、组内权重或评价组指标清单；这些内容唯一维护于evaluation_groups.json。",
+    "evaluationBindingRefs仅记录该指标所属的评价组ID；组内权重及参与机制以evaluation_groups.json为准。",
+    "expressionRefs依据associatedIndicatorId关联；同一指标可关联多个表达式，保留表达式原始状态。",
+    "ruleRefs依据BusinessRule.indicatorId关联；原始规则状态原样保留。",
+    "relationshipRefs仅引用indicator_relationships.json中的relationshipGroupId；不重复保存关系明细。",
+    "dataInputRefs仅指向CalculationDataInput；物理表字段映射仍由data_source_bindings.json负责。",
+    "EVAL_NET_ASSET是评价层派生项，不属于78个IndicatorConcept；其定义统一维护于evaluation_groups.json的evaluation_derived_items。",
+    "PENDING_BUSINESS_CONFIRMATION、PENDING_SOURCE_MAPPING等状态原样保留，不视为可生产执行。"
+  ],
+  "statistics": {
+    "indicatorConceptCount": 78,
+    "dependencyClosureIndicatorCount": 58,
+    "expressionCount": 26,
+    "businessRuleCount": 78,
+    "calculationDataInputCount": 29,
+    "evaluationDataInputRefs": [
+      "DI_001",
+      "DI_002",
+      "DI_003",
+      "DI_004",
+      "DI_005",
+      "DI_006",
+      "DI_007",
+      "DI_008",
+      "DI_009",
+      "DI_010",
+      "DI_011",
+      "DI_012",
+      "DI_026",
+      "DI_027",
+      "DI_028",
+      "DI_029"
+    ],
+    "retiredEvaluationIndicators": [
+      "IND_078"
+    ],
+    "unresolvedDependencyIndicatorCount": 3
+  },
+  "indicators": [
+    {
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_100"
+        ],
+        "expressionStatuses": {
+          "EXPR_100": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_013",
+          "role": "SOURCE"
+        },
+        {
+          "relationshipGroupId": "RG_014",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": [
+        "EG_07"
+      ]
+    },
+    {
+      "indicatorId": "IND_002",
+      "indicatorName": "营业收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_012",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_003",
+      "indicatorName": "其他收支（租赁负债利息支出及汇兑损益）",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_004",
+      "indicatorName": "营业支出",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_091"
+        ],
+        "expressionStatuses": {
+          "EXPR_091": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "SOURCE"
+        },
+        {
+          "relationshipGroupId": "RG_012",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_005",
+      "indicatorName": "税金及附加",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_092"
+        ],
+        "expressionStatuses": {
+          "EXPR_092": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_005",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_006",
+      "indicatorName": "城建税、教育费附加、水利建设基金",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_005",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_007",
+      "indicatorName": "房产税、土地使用税、印花税等",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_005",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_008",
+      "indicatorName": "业务及管理费",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_093"
+        ],
+        "expressionStatuses": {
+          "EXPR_093": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_006",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_009",
+      "indicatorName": "固定费用",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_094"
+        ],
+        "expressionStatuses": {
+          "EXPR_094": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_006",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_007",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_010",
+      "indicatorName": "刚性费用（固定）",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_007",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_011",
+      "indicatorName": "交易所会员年费",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_007",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_012",
+      "indicatorName": "车辆租赁费",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_007",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_013",
+      "indicatorName": "人工费用",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_095"
+        ],
+        "expressionStatuses": {
+          "EXPR_095": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_006",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_014",
+      "indicatorName": "职工工资",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_096"
+        ],
+        "expressionStatuses": {
+          "EXPR_096": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_009",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_015",
+      "indicatorName": "岗位工资",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_009",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_016",
+      "indicatorName": "绩效工资",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_009",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_017",
+      "indicatorName": "业绩奖励",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_097"
+        ],
+        "expressionStatuses": {
+          "EXPR_097": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_009",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_010",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_018",
+      "indicatorName": "个人业绩奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_010",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_019",
+      "indicatorName": "其他单项奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_010",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_020",
+      "indicatorName": "营销活动奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_010",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_021",
+      "indicatorName": "绩效奖金",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_009",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_022",
+      "indicatorName": "职工工资补贴",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_023",
+      "indicatorName": "人工费用福利费",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_024",
+      "indicatorName": "五险一金",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_025",
+      "indicatorName": "企业年金",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_026",
+      "indicatorName": "两项经费",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_027",
+      "indicatorName": "其他人工费用",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_008",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_028",
+      "indicatorName": "变动费用",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_098"
+        ],
+        "expressionStatuses": {
+          "EXPR_098": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_006",
+          "role": "COMPONENT"
+        },
+        {
+          "relationshipGroupId": "RG_011",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_029",
+      "indicatorName": "刚性费用（变动）",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_011",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_030",
+      "indicatorName": "营销费用",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_011",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_031",
+      "indicatorName": "党组织工作经费",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_011",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_032",
+      "indicatorName": "投资者保护基金",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_011",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_033",
+      "indicatorName": "其他专项费用",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_006",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_034",
+      "indicatorName": "信用减值损失",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_035",
+      "indicatorName": "其他资产减值损失",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_036",
+      "indicatorName": "其他业务成本",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_004",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_037",
+      "indicatorName": "营业利润",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_099"
+        ],
+        "expressionStatuses": {
+          "EXPR_099": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_012",
+          "role": "SOURCE"
+        },
+        {
+          "relationshipGroupId": "RG_013",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_038",
+      "indicatorName": "营业外收入",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_013",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_039",
+      "indicatorName": "营业外支出",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_013",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_040",
+      "indicatorName": "所得税费用",
+      "indicatorType": "BASIC",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_014",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_041",
+      "indicatorName": "净利润",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_101"
+        ],
+        "expressionStatuses": {
+          "EXPR_101": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_014",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_042",
+      "indicatorName": "人均创收",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_082"
+        ],
+        "expressionStatuses": {
+          "EXPR_082": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-083"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-083": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_001"
+        ],
+        "expressionStatuses": {
+          "EXPR_001": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-002",
+        "BR-DRAFT-003"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-002": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-003": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_05"
+      ]
+    },
+    {
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {},
+        "notes": [
+          "实际融资融券利息收入按直接取数处理；关联BR-DRAFT-004/005/006用于考核目标动态调整，不是实际收入计算公式。"
+        ]
+      },
+      "ruleRefs": [
+        "BR-DRAFT-004",
+        "BR-DRAFT-005",
+        "BR-DRAFT-006",
+        "BR-DRAFT-007"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-004": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-005": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-006": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-007": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_06"
+      ]
+    },
+    {
+      "indicatorId": "IND_045",
+      "indicatorName": "融资融券日均余额市场份额",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-008"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-008": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_046",
+      "indicatorName": "传统业务净收入",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_088"
+        ],
+        "expressionStatuses": {
+          "EXPR_088": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_001",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_047",
+      "indicatorName": "代理买卖业务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_001",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_048",
+      "indicatorName": "融资融券业务息差收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_049",
+      "indicatorName": "保证金息差净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_001",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_077"
+        ],
+        "expressionStatuses": {
+          "EXPR_077": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-078",
+        "BR-DRAFT-079"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-078": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-079": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-080",
+        "BR-DRAFT-081"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-080": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-081": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-009",
+        "BR-DRAFT-010",
+        "BR-DRAFT-011",
+        "BR-DRAFT-012",
+        "BR-DRAFT-013",
+        "BR-DRAFT-014",
+        "BR-DRAFT-015",
+        "BR-DRAFT-016",
+        "BR-DRAFT-017"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-009": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-010": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-011": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-012": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-013": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-014": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-015": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-016": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-017": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_01"
+      ]
+    },
+    {
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-018",
+        "BR-DRAFT-019",
+        "BR-DRAFT-020",
+        "BR-DRAFT-021",
+        "BR-DRAFT-022",
+        "BR-DRAFT-023",
+        "BR-DRAFT-024",
+        "BR-DRAFT-025",
+        "BR-DRAFT-026",
+        "BR-DRAFT-027",
+        "BR-DRAFT-028",
+        "BR-DRAFT-029",
+        "BR-DRAFT-030"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-018": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-019": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-020": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-021": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-022": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-023": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-024": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-025": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-026": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-027": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-028": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-029": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-030": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-031",
+        "BR-DRAFT-032",
+        "BR-DRAFT-033"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-031": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-032": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-033": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_055",
+      "indicatorName": "私募产品销售额",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-034"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-034": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-035",
+        "BR-DRAFT-036",
+        "BR-DRAFT-037"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-035": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-036": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-037": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-039"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-039": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_002",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_058",
+      "indicatorName": "增值服务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_059",
+      "indicatorName": "投顾业务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_002",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_060",
+      "indicatorName": "公募基金投顾日均保有规模",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-038"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-038": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_085",
+          "EXPR_087"
+        ],
+        "expressionStatuses": {
+          "EXPR_085": "PENDING_BUSINESS_CONFIRMATION",
+          "EXPR_087": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-084",
+        "BR-DRAFT-086"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-084": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-086": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_062",
+      "indicatorName": "财富管理业务净收入",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_089",
+          "EXPR_102"
+        ],
+        "expressionStatuses": {
+          "EXPR_089": "PENDING_BUSINESS_CONFIRMATION",
+          "EXPR_102": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_002",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": [
+        "EG_01"
+      ]
+    },
+    {
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_090"
+        ],
+        "expressionStatuses": {
+          "EXPR_090": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-040",
+        "BR-DRAFT-041",
+        "BR-DRAFT-042"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-040": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-041": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-042": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "SOURCE"
+        }
+      ],
+      "evaluationBindingRefs": [
+        "EG_02"
+      ]
+    },
+    {
+      "indicatorId": "IND_064",
+      "indicatorName": "投行等协同收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_065",
+      "indicatorName": "期权业务收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_066",
+      "indicatorName": "股票质押回购利差收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_067",
+      "indicatorName": "IB 收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_068",
+      "indicatorName": "托管外包收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_069",
+      "indicatorName": "区域股权收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_070",
+      "indicatorName": "其他综合金融收入",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [],
+      "ruleStatuses": {},
+      "readiness": "PENDING_RUNTIME_VALIDATION",
+      "relationshipRefs": [
+        {
+          "relationshipGroupId": "RG_003",
+          "role": "COMPONENT"
+        }
+      ],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_071",
+      "indicatorName": "净增托管外包规模",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_044"
+        ],
+        "expressionStatuses": {
+          "EXPR_044": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-043"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-043": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_03"
+      ]
+    },
+    {
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_VALUE_WITH_SUPPORTING_RULE_EXPRESSION",
+        "expressionRefs": [],
+        "expressionStatuses": {
+          "EXPR_047": "PENDING_BUSINESS_CONFIRMATION"
+        },
+        "supportingExpressionRefs": [
+          "EXPR_047"
+        ],
+        "notes": [
+          "EXPR_047计算年度资产交易倍数，是BR-DRAFT-047阈值判断的辅助表达式，不可直接作为IND_072净增机构经纪客户资产实际值。实际值仍需业务取数/核算口径及源数据映射。"
+        ]
+      },
+      "ruleRefs": [
+        "BR-DRAFT-045",
+        "BR-DRAFT-046",
+        "BR-DRAFT-047",
+        "BR-DRAFT-048",
+        "BR-DRAFT-049",
+        "BR-DRAFT-050"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-045": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-046": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-047": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-048": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-049": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-050": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_04"
+      ]
+    },
+    {
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_074"
+        ],
+        "expressionStatuses": {
+          "EXPR_074": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-075",
+        "BR-DRAFT-076"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-075": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-076": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": []
+    },
+    {
+      "indicatorId": "IND_074",
+      "indicatorName": "新增客户数",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_051"
+        ],
+        "expressionStatuses": {
+          "EXPR_051": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-052"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-052": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_08"
+      ]
+    },
+    {
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-053",
+        "BR-DRAFT-054",
+        "BR-DRAFT-055",
+        "BR-DRAFT-056",
+        "BR-DRAFT-057",
+        "BR-DRAFT-058",
+        "BR-DRAFT-059",
+        "BR-DRAFT-060",
+        "BR-DRAFT-061",
+        "BR-DRAFT-062",
+        "BR-DRAFT-063"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-053": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-054": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-055": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-056": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-057": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-058": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-059": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-060": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-061": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-062": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-063": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_08"
+      ]
+    },
+    {
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "indicatorType": "CALCULATED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "EXPRESSION",
+        "expressionRefs": [
+          "EXPR_064",
+          "EXPR_066"
+        ],
+        "expressionStatuses": {
+          "EXPR_064": "PENDING_BUSINESS_CONFIRMATION",
+          "EXPR_066": "PENDING_BUSINESS_CONFIRMATION"
+        }
+      },
+      "ruleRefs": [
+        "BR-DRAFT-065",
+        "BR-DRAFT-066",
+        "BR-DRAFT-067"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-065": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-066": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-067": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_08"
+      ]
+    },
+    {
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "ACTIVE",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-068",
+        "BR-DRAFT-069",
+        "BR-DRAFT-070",
+        "BR-DRAFT-071",
+        "BR-DRAFT-072"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-068": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-069": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-070": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-071": "PENDING_BUSINESS_CONFIRMATION",
+        "BR-DRAFT-072": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "PENDING_BUSINESS_CONFIRMATION",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_08"
+      ]
+    },
+    {
+      "indicatorId": "IND_078",
+      "indicatorName": "新增产品有效户数",
+      "indicatorType": "UNCLASSIFIED",
+      "lifecycleStatus": "RETIRED",
+      "calculation": {
+        "method": "DIRECT_OR_RULE_BASED",
+        "expressionRefs": [],
+        "expressionStatuses": {}
+      },
+      "ruleRefs": [
+        "BR-DRAFT-073"
+      ],
+      "ruleStatuses": {
+        "BR-DRAFT-073": "PENDING_BUSINESS_CONFIRMATION"
+      },
+      "readiness": "RETIRED",
+      "relationshipRefs": [],
+      "evaluationBindingRefs": [
+        "EG_08"
+      ]
+    }
+  ],
+  "executionBoundary": "Registry只提供指标索引；评价组、权重、EG_08条件参与机制及EG_09派生项均以evaluation_groups.json为准。 计算实际值的主/辅助表达式及取数绑定以规格级 calculationMethods 为准；relationshipRefs 的 RG_* 是历史索引。",
+  "legacyRelationshipRefsSource": "历史归档/计算定义旧版/指标/指标计算逻辑/indicator_relationships.json"
+}

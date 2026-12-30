@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "2.2.0",
+  "title": "业务分析校验本体独立知识图谱映射",
+  "namespace": "https://example.org/business-analysis-validation#",
+  "modelReferences": {
+    "pathBase": "PROJECT_ROOT",
+    "entityTypes": "本体/validation_ontology/entity_types.json",
+    "relationTypes": "本体/validation_ontology/relation_types.json"
+  },
+  "entityMappings": [
+    {
+      "mappingId": "VE01",
+      "entityType": "ValidationTargetType",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "ValidationTargetType"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "VE02",
+      "entityType": "ValidationCriterion",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "ValidationCriterion"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "VE03",
+      "entityType": "ValidationRule",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "ValidationRule"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "VE04",
+      "entityType": "EvidenceRequirement",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "EvidenceRequirement"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    }
+  ],
+  "attributeMappings": [],
+  "relationMappings": [
+    {
+      "mappingId": "VR01",
+      "relationType": "evaluatedBy",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "relations.evaluatedBy"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "from"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "to"
+      }
+    },
+    {
+      "mappingId": "VR02",
+      "relationType": "formalizedBy",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "relations.formalizedBy"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "from"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "to"
+      }
+    },
+    {
+      "mappingId": "VR03",
+      "relationType": "appliesTo",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "relations.appliesTo"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "from"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "to"
+      }
+    },
+    {
+      "mappingId": "VR04",
+      "relationType": "requiresEvidence",
+      "source": {
+        "file": "本体/validation_ontology/validation_knowledge.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "relations.requiresEvidence"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "from"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "to"
+      },
+      "attributes": {
+        "whenAnySignals": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "whenAnySignals"
+        }
+      }
+    }
+  ],
+  "principles": [
+    "独立本体模型，复用现有映射加载器，不复制业务知识。",
+    "证据类型引用是知识接口声明，不是实际业务证据。",
+    "校验规则为开发基线，不代表企业正式审批。"
+  ]
+}

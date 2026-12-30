@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/indicator_concepts.schema.v1.0.json",
+  "title": "IndicatorConcepts Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "title",
+    "description",
+    "conceptPolicy",
+    "indicators"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "datasetId": {
+      "type": "string",
+      "const": "indicator_concepts"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "conceptPolicy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "identity",
+        "canonicalName",
+        "specificationLink",
+        "domainLink",
+        "separation"
+      ],
+      "properties": {
+        "identity": {
+          "type": "string"
+        },
+        "canonicalName": {
+          "type": "string"
+        },
+        "specificationLink": {
+          "type": "string"
+        },
+        "domainLink": {
+          "type": "string"
+        },
+        "separation": {
+          "type": "string"
+        }
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "minItems": 78,
+      "maxItems": 78,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "indicatorId",
+          "indicatorName"
+        ],
+        "properties": {
+          "indicatorId": {
+            "type": "string",
+            "pattern": "^IND_[0-9]{3}$"
+          },
+          "indicatorName": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

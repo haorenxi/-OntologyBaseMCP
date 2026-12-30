@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kg_mapping_spec.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.2.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "namespace": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelReferences": {
+      "type": "object",
+      "properties": {
+        "pathBase": {
+          "const": "PROJECT_ROOT"
+        },
+        "entityTypes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationTypes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pathBase",
+        "entityTypes",
+        "relationTypes"
+      ],
+      "additionalProperties": false
+    },
+    "entityMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mappingId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "records": {
+                "$ref": "#/$defs/expression"
+              },
+              "as": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "file",
+              "records",
+              "as"
+            ],
+            "additionalProperties": false
+          },
+          "expand": {
+            "$ref": "#/$defs/expression"
+          },
+          "expandAs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entityType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "$ref": "#/$defs/expression"
+          },
+          "duplicatePolicy": {
+            "enum": [
+              "ERROR",
+              "IDENTICAL"
+            ]
+          }
+        },
+        "required": [
+          "mappingId",
+          "source",
+          "entityType",
+          "value"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "expand": [
+            "expandAs"
+          ],
+          "expandAs": [
+            "expand"
+          ]
+        }
+      }
+    },
+    "attributeMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mappingId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "records": {
+                "$ref": "#/$defs/expression"
+              },
+              "as": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "file",
+              "records",
+              "as"
+            ],
+            "additionalProperties": false
+          },
+          "expand": {
+            "$ref": "#/$defs/expression"
+          },
+          "expandAs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entityType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity": {
+            "$ref": "#/$defs/expression"
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/expression"
+            }
+          }
+        },
+        "required": [
+          "mappingId",
+          "source",
+          "entityType",
+          "identity",
+          "attributes"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "expand": [
+            "expandAs"
+          ],
+          "expandAs": [
+            "expand"
+          ]
+        }
+      }
+    },
+    "relationMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mappingId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "records": {
+                "$ref": "#/$defs/expression"
+              },
+              "as": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "file",
+              "records",
+              "as"
+            ],
+            "additionalProperties": false
+          },
+          "expand": {
+            "$ref": "#/$defs/expression"
+          },
+          "expandAs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "$ref": "#/$defs/expression"
+          },
+          "to": {
+            "$ref": "#/$defs/expression"
+          },
+          "condition": {
+            "$ref": "#/$defs/expression"
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/expression"
+            }
+          }
+        },
+        "required": [
+          "mappingId",
+          "source",
+          "relationType",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "expand": [
+            "expandAs"
+          ],
+          "expandAs": [
+            "expand"
+          ]
+        }
+      }
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "title",
+    "namespace",
+    "modelReferences",
+    "entityMappings",
+    "attributeMappings",
+    "relationMappings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "FIELD"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "optional": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "scope",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "VAR"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "op",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "CONSTANT"
+            },
+            "value": {}
+          },
+          "required": [
+            "op",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "ENTRIES"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "IS_NULL"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "NOT"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "DEFAULT_IF_MISSING"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

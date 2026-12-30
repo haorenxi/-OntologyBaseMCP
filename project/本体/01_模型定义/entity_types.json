@@ -1,0 +1,527 @@
+{
+  "modelVersion": "1.5.0",
+  "title": "经营指标本体实体类型定义",
+  "identityPolicy": "实体由类型和 identityField 的值共同识别。跨实体引用由关系层维护。",
+  "entityTypes": {
+    "BusinessDomain": {
+      "label": "业务领域",
+      "definition": "指标的业务分类，主次归属记录在指标与领域的关系上。",
+      "identityField": "domainId",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "required": true
+        },
+        "domainName": {
+          "type": "string",
+          "required": true
+        },
+        "domainDefinition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false
+        },
+        "status": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "IndicatorConcept": {
+      "label": "指标概念",
+      "definition": "同一编号跨机构、期间和口径复用。生命周期判断引用适用期间的业务规则及其确认状态。",
+      "identityField": "indicatorId",
+      "properties": {
+        "indicatorId": {
+          "type": "string",
+          "required": true
+        },
+        "indicatorName": {
+          "type": "string",
+          "required": true
+        },
+        "indicatorType": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "BASIC",
+            "CALCULATED",
+            "UNCLASSIFIED"
+          ]
+        },
+        "introducedInYear": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "required": false
+        },
+        "lifecycleStatus": {
+          "type": "string",
+          "required": false
+        },
+        "lifecycleNote": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false
+        }
+      }
+    },
+    "IndicatorSpecification": {
+      "label": "指标规格",
+      "definition": "一个指标在特定业务场景下的统计口径；通过关系关联所属指标。",
+      "identityField": "specificationId",
+      "properties": {
+        "specificationId": {
+          "type": "string",
+          "required": true
+        },
+        "specificationType": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ASSESSMENT",
+            "REVENUE_COMPOSITION"
+          ]
+        },
+        "businessScenario": {
+          "type": "string",
+          "required": true
+        },
+        "organizationScope": {
+          "type": "object",
+          "required": true,
+          "properties": {
+            "levels": {
+              "type": "array",
+              "required": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "BRANCH",
+                  "BUSINESS_DEPARTMENT"
+                ]
+              }
+            }
+          }
+        },
+        "timeGranularity": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "MONTHLY",
+            "ANNUAL"
+          ]
+        },
+        "periodType": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "CURRENT_MONTH",
+            "YEAR_TO_DATE",
+            "ANNUAL_ASSESSMENT",
+            "ANNUAL_AVERAGE",
+            "ANNUAL_NET_CHANGE",
+            "ANNUAL_NEW_COUNT",
+            "THREE_YEAR_AVERAGE",
+            "UNCONFIRMED"
+          ]
+        },
+        "updateFrequency": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "MONTHLY"
+          ]
+        },
+        "valueMethod": {
+          "type": "string",
+          "enum": [
+            "DOCUMENTED_QUERY",
+            "QUERY_AGGREGATION",
+            "EXPRESSION"
+          ],
+          "required": false
+        }
+      }
+    },
+    "BusinessRule": {
+      "label": "业务规则",
+      "definition": "适用于指标或具体规格的业务条件、处理方式或生命周期判断。",
+      "identityField": "ruleId",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "required": true
+        },
+        "ruleCategory": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "DEDUCTION_AND_CLASSIFICATION",
+            "DEDUPLICATION",
+            "DEFINITION_AND_CALIBER",
+            "DYNAMIC_ADJUSTMENT",
+            "LIFECYCLE",
+            "SCOPE_EXCLUSION",
+            "SCOPE_INCLUSION",
+            "TARGET_SETTING",
+            "THRESHOLD_AND_ELIGIBILITY",
+            "WEIGHTING_AND_CONVERSION",
+            "EXCEPTION_RULE",
+            "STATISTICAL_CALIBER_RULE"
+          ]
+        },
+        "ruleContent": {
+          "type": "string",
+          "required": true
+        },
+        "ruleStatus": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "PENDING_BUSINESS_CONFIRMATION",
+            "CONFIRMED",
+            "REJECTED",
+            "SUPERSEDED"
+          ]
+        },
+        "sourceRuleCategory": {
+          "type": "string",
+          "required": false
+        },
+        "parameters": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "object"
+          }
+        },
+        "confirmationNotes": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ruleEffect": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "CalculationExpression": {
+      "label": "计算表达式",
+      "definition": "描述结果、原始算式和有序运算树；操作数可引用指标或基础输入。",
+      "identityField": "expressionId",
+      "properties": {
+        "expressionId": {
+          "type": "string",
+          "required": true
+        },
+        "sourceExpression": {
+          "type": "string",
+          "required": true
+        },
+        "expressionTree": {
+          "type": "object",
+          "required": true
+        },
+        "indicatorId": {
+          "type": "string",
+          "required": true
+        },
+        "purpose": {
+          "type": "string",
+          "required": true
+        },
+        "structureStatus": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "object",
+          "required": true
+        },
+        "applicableSpecificationIds": {
+          "type": "array",
+          "required": true
+        },
+        "operandPaths": {
+          "type": "object",
+          "required": true
+        },
+        "dataInputRefs": {
+          "type": "array",
+          "required": true
+        },
+        "unresolvedRefs": {
+          "type": "array",
+          "required": true
+        }
+      }
+    },
+    "CalculationDataInput": {
+      "label": "基础计算输入",
+      "definition": "公式复用的基础业务量；期初、期末等角色属于具体使用位置。",
+      "identityField": "dataInputId",
+      "properties": {
+        "dataInputId": {
+          "type": "string",
+          "required": true
+        },
+        "dataInputName": {
+          "type": "string",
+          "required": true
+        },
+        "dataInputType": {
+          "type": "string",
+          "required": true
+        },
+        "semanticDefinition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false
+        },
+        "definitionStatus": {
+          "type": "string",
+          "required": false
+        },
+        "conceptStatus": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "DataSource": {
+      "label": "数据源",
+      "definition": "已定位的物理取数来源；按稳定来源标识引用，允许一个业务输入绑定多个来源。",
+      "identityField": "dataSourceId",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "required": true
+        },
+        "sourceSystem": {
+          "type": "string",
+          "required": true
+        },
+        "storageType": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "RELATIONAL_DATABASE",
+            "MPP_WAREHOUSE",
+            "HIVE_TABLE",
+            "HBASE",
+            "ELASTICSEARCH",
+            "API",
+            "FILE",
+            "OTHER"
+          ]
+        },
+        "connectionRef": {
+          "type": "string",
+          "required": false
+        },
+        "database": {
+          "type": "string",
+          "required": false
+        },
+        "schema": {
+          "type": "string",
+          "required": false
+        },
+        "table": {
+          "type": "string",
+          "required": false
+        },
+        "column": {
+          "type": "string",
+          "required": false
+        },
+        "apiEndpointRef": {
+          "type": "string",
+          "required": false
+        },
+        "filePathRef": {
+          "type": "string",
+          "required": false
+        },
+        "queryRef": {
+          "type": "string",
+          "required": false
+        },
+        "semanticProfileRef": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constraints": [
+        "至少提供 table、apiEndpointRef、filePathRef、queryRef 中的一项。空绑定不生成实体。"
+      ]
+    },
+    "SpecificationSourceBinding": {
+      "label": "规格技术查询绑定",
+      "definition": "原始盘点表记录的一条规格取数路径，保持文档未连接状态；不等同于已连接的物理数据源。",
+      "identityField": "bindingId",
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "required": true
+        },
+        "bindingStatus": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "object",
+          "required": true
+        },
+        "technicalQuery": {
+          "type": "string",
+          "required": true
+        },
+        "organizationLevels": {
+          "type": "array",
+          "required": true
+        },
+        "queryParameters": {
+          "type": "array",
+          "required": true
+        }
+      }
+    },
+    "OperandSpecificationBinding": {
+      "label": "操作数规格绑定",
+      "definition": "具体来源指标规格使用表达式中明确指标操作数时的目标规格解析记录；结构匹配不等于业务确认、公式可执行或数据库连接。",
+      "identityField": "bindingId",
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^OSB__SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*__EXPR_[0-9]+__EXPR_[0-9]+_N[0-9]+$",
+          "required": true
+        },
+        "ownerSpecificationId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$",
+          "required": true
+        },
+        "expressionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^EXPR_[0-9]+$",
+          "required": true
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^EXPR_[0-9]+_N[0-9]+$",
+          "required": true
+        },
+        "targetIndicatorId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^IND_[0-9]+$",
+          "required": true
+        },
+        "targetSpecificationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$",
+          "required": true
+        },
+        "matchStatus": {
+          "enum": [
+            "UNIQUE_DIMENSION_MATCH",
+            "NO_COMPATIBLE_SPECIFICATION",
+            "MULTIPLE_COMPATIBLE_SPECIFICATIONS"
+          ],
+          "required": true,
+          "type": "string"
+        },
+        "candidateEvaluations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "specificationId",
+              "failedConstraints"
+            ],
+            "properties": {
+              "specificationId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$"
+              },
+              "failedConstraints": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "SPECIFICATION_TYPE",
+                    "BUSINESS_SCENARIO",
+                    "PERIOD_TYPE",
+                    "TIME_GRANULARITY",
+                    "UNCONFIRMED_PERIOD",
+                    "ORGANIZATION_COVERAGE"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "uniqueItems": true,
+          "required": true
+        },
+        "matchingPolicyVersion": {
+          "const": "P2.2-v0.1",
+          "required": true,
+          "type": "string"
+        },
+        "sourceDraftId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^BR-DRAFT-[0-9]+$",
+          "required": true
+        },
+        "confirmationStatus": {
+          "enum": [
+            "PENDING_BUSINESS_CONFIRMATION",
+            "CONFIRMED",
+            "REJECTED",
+            "SUPERSEDED"
+          ],
+          "required": true,
+          "type": "string"
+        },
+        "confirmationEvidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "required": true
+        }
+      },
+      "constraints": [
+        "来源规格ID、表达式ID、nodeId组成唯一上下文。",
+        "目标规格仅在唯一兼容匹配时登记；待确认状态保留。",
+        "基础输入及未解析术语不生成此类型。",
+        "适用性、候选维度和引用完整性由校验工具验证。"
+      ]
+    }
+  }
+}

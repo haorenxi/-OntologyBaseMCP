@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "indicator_metadata.schema.json",
+  "title": "Indicator Metadata",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "metadataPolicy",
+    "statistics",
+    "indicators"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "datasetId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "metadataPolicy": {
+      "type": "object"
+    },
+    "statistics": {
+      "type": "object"
+    },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "indicatorId",
+          "indicatorName",
+          "indicatorType",
+          "introducedInYear",
+          "lifecycleStatus"
+        ],
+        "properties": {
+          "indicatorId": {
+            "type": "string"
+          },
+          "indicatorName": {
+            "type": "string"
+          },
+          "indicatorType": {
+            "enum": [
+              "BASIC",
+              "CALCULATED",
+              "UNCLASSIFIED"
+            ]
+          },
+          "introducedInYear": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lifecycleStatus": {
+            "enum": [
+              "ACTIVE",
+              "RETIRED"
+            ]
+          },
+          "lifecycleNote": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.1.0",
+  "completion_rate_formula": "actual_value / target_value",
+  "indicator_score_formula": "max(score_minimum, min(completion_rate * target_score, score_maximum))",
+  "score_bounds": {
+    "minimum": 0,
+    "maximum": 120
+  },
+  "negative_actual_value": {
+    "handling": "preserve_signed_value_then_apply_formula",
+    "absolute_value_conversion": false
+  },
+  "zero_target": {
+    "handling": "raise_validation_error",
+    "note": "目标值为0时不得直接除法；须确认专项规则后计算。"
+  },
+  "missing_data": {
+    "actual_value": "raise_validation_error",
+    "target_value": "raise_validation_error",
+    "note": "缺失值不得自动填0或静默跳过。"
+  },
+  "participation": {
+    "conditional_indicator": "execute_approved_business_rule_before_scoring",
+    "excluded_indicator": "omit_from_group_and_renormalize_remaining_weights"
+  },
+  "group_aggregation": {
+    "formula": "sum(indicator_score * normalized_within_group_weight)",
+    "normalize_dynamic_weights": true
+  },
+  "overall_aggregation": {
+    "formula": "sum(group_score * group_weight)",
+    "group_weights_must_sum_to": 1.0
+  },
+  "final_conversion": {
+    "factor": 0.67,
+    "formula": "overall_specialized_score * conversion_factor"
+  },
+  "rounding": {
+    "retain_precision_during_calculation": true,
+    "display_decimal_places": 2,
+    "round_only_for_display": true
+  },
+  "target_score": 100,
+  "negative_target": {
+    "handling": "raise_validation_error",
+    "note": "负目标的考核规则尚未确认，不采用普通完成率。"
+  }
+}

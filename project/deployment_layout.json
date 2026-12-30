@@ -1,0 +1,214 @@
+{
+  "layoutVersion": "I7.2-1.0",
+  "project": "branch-indicator-ontology",
+  "entryPoint": "本体/performance_mcp.py",
+  "groups": [
+    {
+      "name": "ontology_knowledge",
+      "description": "Existing authoritative ontology model, mapping, indicator definitions and validation knowledge",
+      "distribution": "BASE",
+      "paths": [
+        "本体/01_模型定义/entity_types.json",
+        "本体/01_模型定义/relation_types.json",
+        "本体/data_semantic_profiles.json",
+        "本体/indicator_id_mapping.json",
+        "本体/validation_ontology/entity_types.json",
+        "本体/validation_ontology/kg_mapping_spec.json",
+        "本体/validation_ontology/relation_types.json",
+        "本体/validation_ontology/validation_knowledge.json",
+        "本体/计算定义/calculation_data_inputs.json",
+        "本体/计算定义/indicator_calculation_expressions.json",
+        "本体/计算定义/indicator_relationships.json",
+        "本体/计算定义/operand_specification_bindings.json",
+        "指标/01_指标本体与基础元数据/business_domains.json",
+        "指标/01_指标本体与基础元数据/indicator_concepts.json",
+        "指标/01_指标本体与基础元数据/indicator_domain_mapping.json",
+        "指标/01_指标本体与基础元数据/indicator_metadata.json",
+        "指标/Schema定义/business_domains.schema.json",
+        "指标/Schema定义/business_rules.schema.json",
+        "指标/Schema定义/calculation_data_inputs.schema.json",
+        "指标/Schema定义/data_source_bindings.schema.json",
+        "指标/Schema定义/indicator_calculation_expressions.schema.json",
+        "指标/Schema定义/indicator_concepts.schema.json",
+        "指标/Schema定义/indicator_metadata.schema.json",
+        "指标/Schema定义/indicator_relationships.schema.json",
+        "指标/Schema定义/indicator_specifications.schema.v1.4.json",
+        "指标/Schema定义/kg_mapping_spec.schema.json",
+        "指标/Schema定义/operand_specification_bindings.schema.json",
+        "指标/manifest.json",
+        "指标/指标业务语义与规则/business_rules.json",
+        "指标/指标业务语义与规则/indicator_specifications_v1.4_core.json",
+        "指标/数据源映射/data_source_bindings.json",
+        "指标/知识图谱映射/kg_mapping_spec.json"
+      ]
+    },
+    {
+      "name": "mcp_runtime",
+      "description": "Current MCP entry and imported knowledge, matching, resource and execution implementations. Compatibility modules are retained.",
+      "distribution": "BASE",
+      "paths": [
+        "本体/business_view.py",
+        "本体/data_discovery.py",
+        "本体/data_discovery_service.py",
+        "本体/data_source.py",
+        "本体/dependency_view.py",
+        "本体/mapping_loader.py",
+        "本体/mysql_query.py",
+        "本体/mysql_source.py",
+        "本体/ontology_mcp.py",
+        "本体/performance_mcp.py",
+        "本体/resource_binding.py",
+        "本体/semantic_analysis/__init__.py",
+        "本体/semantic_analysis/conclusion.py",
+        "本体/semantic_analysis/entity_matching.py",
+        "本体/semantic_analysis/evidence.py",
+        "本体/semantic_analysis/execution.py",
+        "本体/semantic_analysis/intent.py",
+        "本体/semantic_analysis/mcp_service.py",
+        "本体/semantic_analysis/models.py",
+        "本体/semantic_analysis/mysql_recipe.py",
+        "本体/semantic_analysis/open_semantics.py",
+        "本体/semantic_analysis/plan.py",
+        "本体/semantic_analysis/proposal.py",
+        "本体/semantic_analysis/resolution.py",
+        "本体/semantic_analysis/retrieval.py",
+        "本体/spec_calculation.py",
+        "本体/subgraph.py",
+        "本体/tidb_calculation.py",
+        "本体/tidb_facts.py",
+        "本体/tidb_source.py",
+        "本体/validation_ontology/__init__.py",
+        "本体/validation_ontology/catalog.py",
+        "本体/validation_ontology/service.py",
+        "本体/校验工具/validate_operand_bindings.py"
+      ]
+    },
+    {
+      "name": "evaluation_compatibility",
+      "description": "Existing branch scoring configurations and implementations. Still imported by MCP.",
+      "distribution": "BASE",
+      "paths": [
+        "分公司评价/config/evaluation_groups.json",
+        "分公司评价/config/evaluation_input_bindings.json",
+        "分公司评价/config/scoring_rules.json",
+        "分公司评价/engine/data_provider.py",
+        "分公司评价/engine/derived_evaluation.py",
+        "分公司评价/engine/expression_engine.py",
+        "分公司评价/engine/indicator_registry.json",
+        "分公司评价/engine/scoring.py",
+        "分公司评价/run_provider.py",
+        "分公司评价/模拟经营数据.csv"
+      ]
+    },
+    {
+      "name": "analyst_and_review",
+      "description": "Current Cline instructions and independent review app",
+      "distribution": "BASE",
+      "paths": [
+        ".clinerules/ontology_response_rules.md",
+        "analysis_app/review_finalize.py",
+        "analysis_app/review_handoff.py",
+        "analysis_app/review_knowledge.py"
+      ]
+    },
+    {
+      "name": "deployment_and_docs",
+      "description": "Dependency list, canonical current instructions and publishing layout",
+      "distribution": "BASE",
+      "paths": [
+        "requirements-mcp.txt",
+        "deployment_layout.json",
+        "本体/README.md",
+        "本体/校验工具/check_project_layout.py",
+        "deployment_config.py"
+      ]
+    },
+    {
+      "name": "development_and_audit",
+      "description": "Optional engineering tests and historical knowledge audit material",
+      "distribution": "DEVELOPMENT",
+      "paths": [
+        "tests/test_analysis_proposal.py",
+        "tests/test_data_discovery.py",
+        "tests/test_data_discovery_service.py",
+        "tests/test_decision_evidence.py",
+        "tests/test_i2_subgraph_resource.py",
+        "tests/test_i31_analysis_flow.py",
+        "tests/test_i3_analysis_plan.py",
+        "tests/test_i41_fact_execution.py",
+        "tests/test_i42_multimetric.py",
+        "tests/test_i43_conclusion_trace.py",
+        "tests/test_i5_open_semantics.py",
+        "tests/test_i631_validation_ontology.py",
+        "tests/test_i632_validation.py",
+        "tests/test_i641_review_handoff.py",
+        "tests/test_i642_targeted_review.py",
+        "tests/test_i643_review_closure.py",
+        "tests/test_mapping_loader.py",
+        "tests/test_mysql_mcp_stdio.py",
+        "tests/test_mysql_query.py",
+        "tests/test_mysql_source.py",
+        "tests/test_resource_binding.py",
+        "tests/test_s45_mcp.py",
+        "tests/test_semantic_matching.py",
+        "tests/test_semantic_models.py",
+        "tests/test_semantic_resolution.py",
+        "tests/test_semantic_retrieval.py",
+        "tests/test_subgraph.py",
+        "tests/test_tidb_facts.py",
+        "tests/test_tidb_source_diagnostics.py",
+        "本体/指标本体文件关系图.svg",
+        "tests/test_i72_project_layout.py",
+        "本体审计/P2.5_业务待确认事项.json",
+        "tests/test_i73_deployment.py"
+      ]
+    },
+    {
+      "name": "historical_migration",
+      "description": "Old migration records and scripts, not an authority for current deployment",
+      "distribution": "RETAIN_ONLY",
+      "paths": [
+        "Apply-Migration.ps1",
+        "manifest.json",
+        "G2_FILE_MANIFEST.json",
+        "G2_ACCEPTANCE.json"
+      ]
+    }
+  ],
+  "localState": {
+    "paths": [
+      "g3_evidence.sqlite3",
+      "g3_evidence.sqlite3-wal",
+      "g3_evidence.sqlite3-shm",
+      "g3_evidence.sqlite3-journal"
+    ],
+    "directories": [
+      "review_receipts"
+    ],
+    "policy": "Retain locally; migrate only as a separate explicitly selected consistent backup. Never silently copy live SQLite or previous authorizations."
+  },
+  "excludedLocal": {
+    "directories": [
+      ".github",
+      ".git",
+      ".venv",
+      "venv",
+      ".cline",
+      ".vscode",
+      ".codex",
+      ".agents",
+      ".aws",
+      "__pycache__",
+      "node_modules"
+    ],
+    "filenamePrefixes": [
+      "_review_",
+      ".env"
+    ],
+    "extensions": [
+      ".pyc",
+      ".pyo"
+    ],
+    "policy": "Local diagnostics, editor/agent settings, secrets, cache and unclassified files never included in BASE."
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.1.0",
+  "evaluation_scope": "key_performance_indicators",
+  "evaluation_period": 2026,
+  "groups": [
+    {
+      "group_id": "EG_01",
+      "group_name": "财富管理业务规模和收入",
+      "group_weight": 0.28,
+      "indicators": [
+        {
+          "indicator_id": "IND_052",
+          "indicator_name": "产品类资产日均保有规模",
+          "within_group_weight": 0.5,
+          "participation": "required"
+        },
+        {
+          "indicator_id": "IND_062",
+          "indicator_name": "财富管理业务净收入",
+          "within_group_weight": 0.5,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_02",
+      "group_name": "综合金融服务净收入",
+      "group_weight": 0.05,
+      "indicators": [
+        {
+          "indicator_id": "IND_063",
+          "indicator_name": "综合金融服务净收入",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_03",
+      "group_name": "净增托管外包规模",
+      "group_weight": 0.02,
+      "indicators": [
+        {
+          "indicator_id": "IND_071",
+          "indicator_name": "净增托管外包规模",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_04",
+      "group_name": "净增机构经纪客户资产",
+      "group_weight": 0.02,
+      "indicators": [
+        {
+          "indicator_id": "IND_072",
+          "indicator_name": "净增机构经纪客户资产",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_05",
+      "group_name": "交易佣金净收入份额",
+      "group_weight": 0.12,
+      "indicators": [
+        {
+          "indicator_id": "IND_043",
+          "indicator_name": "交易佣金净收入份额",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_06",
+      "group_name": "融资融券利息收入",
+      "group_weight": 0.14,
+      "indicators": [
+        {
+          "indicator_id": "IND_044",
+          "indicator_name": "融资融券利息收入",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_07",
+      "group_name": "利润总额",
+      "group_weight": 0.14,
+      "indicators": [
+        {
+          "indicator_id": "IND_001",
+          "indicator_name": "利润总额",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    },
+    {
+      "group_id": "EG_08",
+      "group_name": "新增客户及资产",
+      "group_weight": 0.18,
+      "indicators": [
+        {
+          "indicator_id": "IND_074",
+          "indicator_name": "新增客户数",
+          "within_group_weight": null,
+          "participation": "dynamic_equal"
+        },
+        {
+          "indicator_id": "IND_075",
+          "indicator_name": "新增有效户数",
+          "within_group_weight": null,
+          "participation": "dynamic_equal"
+        },
+        {
+          "indicator_id": "IND_076",
+          "indicator_name": "新增信用客户数",
+          "within_group_weight": null,
+          "participation": "dynamic_equal"
+        },
+        {
+          "indicator_id": "IND_077",
+          "indicator_name": "新增富裕户数",
+          "within_group_weight": null,
+          "participation": "dynamic_equal"
+        },
+        {
+          "indicator_id": "IND_078",
+          "indicator_name": "新增产品有效户数",
+          "within_group_weight": null,
+          "participation": "business_rule_conditional",
+          "participation_rule_id": "BR-DRAFT-073",
+          "participation_note": "IND_078元数据生命周期状态为RETIRED；是否纳入当前评价须先核对并确认适用BusinessRule，不得仅凭注册表预设运行时参与结果。"
+        }
+      ],
+      "aggregation": "dynamic_equal_weight"
+    },
+    {
+      "group_id": "EG_09",
+      "group_name": "净增资产",
+      "group_weight": 0.05,
+      "indicators": [
+        {
+          "indicator_id": "EVAL_NET_ASSET",
+          "indicator_name": "净增资产（评价层派生项）",
+          "within_group_weight": 1.0,
+          "participation": "required"
+        }
+      ],
+      "aggregation": "weighted_average"
+    }
+  ],
+  "evaluation_derived_items": {
+    "EVAL_NET_ASSET": {
+      "item_id": "EVAL_NET_ASSET",
+      "item_name": "净增资产（评价层派生项）",
+      "item_type": "EVALUATION_DERIVED_METRIC",
+      "source_data_input_ref": "DI_012",
+      "source_data_input_name": "客户资产",
+      "calculation": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "data_input_ref": "DI_012",
+            "time_role": "PERIOD_END"
+          },
+          {
+            "data_input_ref": "DI_012",
+            "time_role": "PERIOD_BEGIN"
+          }
+        ]
+      },
+      "data_source_binding_ref": "data_source_bindings.json#/bindings/DI_012",
+      "new_data_input_required": false,
+      "DI_013_used": false,
+      "readiness": "PENDING_DATA_SOURCE_MAPPING",
+      "notes": [
+        "复用现有DI_012，按期末和期初日期分别取值，期末减期初。",
+        "不得将该派生项注册为IndicatorConcept。",
+        "DI_013继续仅用于IND_073资产份额计算。"
+      ]
+    }
+  }
+}

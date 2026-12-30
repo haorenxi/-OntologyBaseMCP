@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "indicator_relationships.schema.json",
+  "title": "indicator_relationships",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "datasetId": {
+      "const": "indicator_relationships"
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relationshipId": {
+            "type": "string",
+            "pattern": "^REL_[0-9]+$"
+          },
+          "expressionId": {
+            "type": "string",
+            "pattern": "^EXPR_[0-9]+$"
+          },
+          "sourceIndicatorId": {
+            "type": "string",
+            "pattern": "^IND_[0-9]+$"
+          },
+          "targetIndicatorId": {
+            "type": "string",
+            "pattern": "^IND_[0-9]+$"
+          },
+          "expressionPath": {
+            "type": "string",
+            "pattern": "^ROOT/"
+          }
+        },
+        "required": [
+          "relationshipId",
+          "expressionId",
+          "sourceIndicatorId",
+          "targetIndicatorId",
+          "expressionPath"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "relationships"
+  ],
+  "additionalProperties": false
+}

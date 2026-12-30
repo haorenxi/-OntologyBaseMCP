@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "business_rules.schema.v1.0.json",
+  "title": "BusinessRules Schema v1.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "title",
+    "description",
+    "modelingPolicy",
+    "enumerations",
+    "statistics",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "datasetId": {
+      "const": "business_rules"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "modelingPolicy": {
+      "type": "object",
+      "required": [
+        "ruleGranularity",
+        "bindingPolicy",
+        "formulaBoundary",
+        "sourceTraceability",
+        "confirmationPolicy",
+        "metadataPolicy"
+      ],
+      "properties": {
+        "ruleGranularity": {
+          "type": "string"
+        },
+        "bindingPolicy": {
+          "type": "string"
+        },
+        "formulaBoundary": {
+          "type": "string"
+        },
+        "sourceTraceability": {
+          "type": "string"
+        },
+        "confirmationPolicy": {
+          "type": "string"
+        },
+        "metadataPolicy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "enumerations": {
+      "type": "object",
+      "required": [
+        "ruleCategory",
+        "ruleStatus"
+      ],
+      "properties": {
+        "ruleCategory": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ruleStatus": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "statistics": {
+      "type": "object",
+      "required": [
+        "businessRuleCount",
+        "uniqueIndicatorCount",
+        "specificationBindingCount",
+        "rulesWithStructuredParameters",
+        "rulesWithExpressionFormalizationRefs"
+      ],
+      "properties": {
+        "businessRuleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueIndicatorCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "specificationBindingCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rulesWithStructuredParameters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rulesWithExpressionFormalizationRefs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ruleId",
+          "indicatorId",
+          "indicatorName",
+          "applicableSpecificationIds",
+          "ruleCategory",
+          "sourceRuleCategory",
+          "ruleContent",
+          "parameters",
+          "ruleStatus"
+        ],
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^BR-DRAFT-[0-9]{3}$"
+          },
+          "indicatorId": {
+            "type": "string",
+            "pattern": "^IND_[0-9]{3}$"
+          },
+          "indicatorName": {
+            "type": "string"
+          },
+          "applicableSpecificationIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "ruleCategory": {
+            "type": "string",
+            "enum": [
+              "DEDUCTION_AND_CLASSIFICATION",
+              "DEDUPLICATION",
+              "DEFINITION_AND_CALIBER",
+              "DYNAMIC_ADJUSTMENT",
+              "LIFECYCLE",
+              "SCOPE_EXCLUSION",
+              "SCOPE_INCLUSION",
+              "TARGET_SETTING",
+              "THRESHOLD_AND_ELIGIBILITY",
+              "WEIGHTING_AND_CONVERSION",
+              "STATISTICAL_CALIBER_RULE",
+              "EXCEPTION_RULE"
+            ]
+          },
+          "sourceRuleCategory": {
+            "type": "string"
+          },
+          "ruleContent": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "parameterName"
+              ],
+              "properties": {
+                "parameterName": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "ruleStatus": {
+            "type": "string",
+            "enum": [
+              "PENDING_BUSINESS_CONFIRMATION",
+              "CONFIRMED",
+              "REJECTED",
+              "SUPERSEDED"
+            ]
+          },
+          "formalizationRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]{3}$"
+            }
+          },
+          "confirmationNotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ruleEffect": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

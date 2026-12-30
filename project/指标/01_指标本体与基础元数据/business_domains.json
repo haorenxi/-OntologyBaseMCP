@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "management_business_domains",
+  "title": "管会五大业务领域目录",
+  "description": "领域ID沿用indicator_domain_mapping.json中的冻结映射。名称依据指标映射内容整理为工作标签；需与用户此前冻结的正式名称做最终逐字核对。",
+  "domainNameStatus": "PROVISIONAL_INFERRED_FROM_INDICATOR_MAPPING",
+  "domains": [
+  {
+    "domainId": "D01",
+    "domainName": "财务经营与利润",
+    "domainDefinition": "描述分支机构整体财务经营成果、收入与支出结构、成本费用、利润形成及经营效能的业务领域，用于评价分支机构的盈利能力、成本控制能力和经营产出水平。",
+    "status": "PROVISIONAL"
+  },
+  {
+    "domainId": "D02",
+    "domainName": "传统业务",
+    "domainDefinition": "描述分支机构传统证券经纪与信用业务的业务领域，涵盖证券代理买卖、交易佣金、股基交易、融资融券、客户保证金息差及相关交易服务，用于评价传统业务收入、业务规模和市场竞争力。",
+    "status": "PROVISIONAL"
+  },
+  {
+    "domainId": "D03",
+    "domainName": "财富管理业务",
+    "domainDefinition": "描述分支机构围绕客户投资与财富管理需求开展的业务领域，涵盖金融产品销售与保有、投资顾问、基金投顾、增值服务及投资者盈利体验，用于评价财富管理业务规模、收入及客户服务成效。",
+    "status": "PROVISIONAL"
+  },
+  {
+    "domainId": "D04",
+    "domainName": "综合金融服务",
+    "domainDefinition": "描述分支机构开展机构业务、专业金融服务及跨业务协同的业务领域，涵盖投行协同、期权、股票质押回购、IB业务、托管外包、区域股权及机构经纪客户资产拓展，用于评价综合金融业务收入结构、服务能力和业务拓展规模。",
+    "status": "PROVISIONAL"
+  },
+  {
+    "domainId": "D05",
+    "domainName": "客户与资产增长",
+    "domainDefinition": "描述分支机构客户基础、客户结构拓展及整体客户资产发展的业务领域，涵盖客户资产份额、新增客户、新增有效客户、新增信用客户、新增富裕客户及产品有效客户等指标，用于评价客户获取、客群拓展和客户资产发展成效。",
+    "status": "PROVISIONAL"
+  }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "2.0.0",
+  "datasetId": "indicator_relationships",
+  "relationships": [
+    {
+      "relationshipId": "REL_001",
+      "expressionId": "EXPR_082",
+      "sourceIndicatorId": "IND_042",
+      "targetIndicatorId": "IND_002",
+      "expressionPath": "ROOT/DIVIDE[1]"
+    },
+    {
+      "relationshipId": "REL_002",
+      "expressionId": "EXPR_088",
+      "sourceIndicatorId": "IND_046",
+      "targetIndicatorId": "IND_047",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_003",
+      "expressionId": "EXPR_088",
+      "sourceIndicatorId": "IND_046",
+      "targetIndicatorId": "IND_049",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_004",
+      "expressionId": "EXPR_089",
+      "sourceIndicatorId": "IND_062",
+      "targetIndicatorId": "IND_059",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_005",
+      "expressionId": "EXPR_089",
+      "sourceIndicatorId": "IND_062",
+      "targetIndicatorId": "IND_057",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_006",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_064",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_007",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_065",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_008",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_066",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_009",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_067",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_010",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_068",
+      "expressionPath": "ROOT/ADD[5]"
+    },
+    {
+      "relationshipId": "REL_011",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_069",
+      "expressionPath": "ROOT/ADD[6]"
+    },
+    {
+      "relationshipId": "REL_012",
+      "expressionId": "EXPR_090",
+      "sourceIndicatorId": "IND_063",
+      "targetIndicatorId": "IND_070",
+      "expressionPath": "ROOT/ADD[7]"
+    },
+    {
+      "relationshipId": "REL_013",
+      "expressionId": "EXPR_091",
+      "sourceIndicatorId": "IND_004",
+      "targetIndicatorId": "IND_005",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_014",
+      "expressionId": "EXPR_091",
+      "sourceIndicatorId": "IND_004",
+      "targetIndicatorId": "IND_008",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_015",
+      "expressionId": "EXPR_091",
+      "sourceIndicatorId": "IND_004",
+      "targetIndicatorId": "IND_034",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_016",
+      "expressionId": "EXPR_091",
+      "sourceIndicatorId": "IND_004",
+      "targetIndicatorId": "IND_035",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_017",
+      "expressionId": "EXPR_091",
+      "sourceIndicatorId": "IND_004",
+      "targetIndicatorId": "IND_036",
+      "expressionPath": "ROOT/ADD[5]"
+    },
+    {
+      "relationshipId": "REL_018",
+      "expressionId": "EXPR_092",
+      "sourceIndicatorId": "IND_005",
+      "targetIndicatorId": "IND_006",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_019",
+      "expressionId": "EXPR_092",
+      "sourceIndicatorId": "IND_005",
+      "targetIndicatorId": "IND_007",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_020",
+      "expressionId": "EXPR_093",
+      "sourceIndicatorId": "IND_008",
+      "targetIndicatorId": "IND_009",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_021",
+      "expressionId": "EXPR_093",
+      "sourceIndicatorId": "IND_008",
+      "targetIndicatorId": "IND_013",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_022",
+      "expressionId": "EXPR_093",
+      "sourceIndicatorId": "IND_008",
+      "targetIndicatorId": "IND_028",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_023",
+      "expressionId": "EXPR_093",
+      "sourceIndicatorId": "IND_008",
+      "targetIndicatorId": "IND_033",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_024",
+      "expressionId": "EXPR_094",
+      "sourceIndicatorId": "IND_009",
+      "targetIndicatorId": "IND_010",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_025",
+      "expressionId": "EXPR_094",
+      "sourceIndicatorId": "IND_009",
+      "targetIndicatorId": "IND_011",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_026",
+      "expressionId": "EXPR_094",
+      "sourceIndicatorId": "IND_009",
+      "targetIndicatorId": "IND_012",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_027",
+      "expressionId": "EXPR_095",
+      "sourceIndicatorId": "IND_013",
+      "targetIndicatorId": "IND_014",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_028",
+      "expressionId": "EXPR_095",
+      "sourceIndicatorId": "IND_013",
+      "targetIndicatorId": "IND_024",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_029",
+      "expressionId": "EXPR_095",
+      "sourceIndicatorId": "IND_013",
+      "targetIndicatorId": "IND_025",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_030",
+      "expressionId": "EXPR_095",
+      "sourceIndicatorId": "IND_013",
+      "targetIndicatorId": "IND_026",
+      "expressionPath": "ROOT/ADD[5]"
+    },
+    {
+      "relationshipId": "REL_031",
+      "expressionId": "EXPR_095",
+      "sourceIndicatorId": "IND_013",
+      "targetIndicatorId": "IND_027",
+      "expressionPath": "ROOT/ADD[6]"
+    },
+    {
+      "relationshipId": "REL_032",
+      "expressionId": "EXPR_096",
+      "sourceIndicatorId": "IND_014",
+      "targetIndicatorId": "IND_015",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_033",
+      "expressionId": "EXPR_096",
+      "sourceIndicatorId": "IND_014",
+      "targetIndicatorId": "IND_016",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_034",
+      "expressionId": "EXPR_096",
+      "sourceIndicatorId": "IND_014",
+      "targetIndicatorId": "IND_017",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_035",
+      "expressionId": "EXPR_096",
+      "sourceIndicatorId": "IND_014",
+      "targetIndicatorId": "IND_021",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_036",
+      "expressionId": "EXPR_097",
+      "sourceIndicatorId": "IND_017",
+      "targetIndicatorId": "IND_018",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_037",
+      "expressionId": "EXPR_097",
+      "sourceIndicatorId": "IND_017",
+      "targetIndicatorId": "IND_019",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_038",
+      "expressionId": "EXPR_097",
+      "sourceIndicatorId": "IND_017",
+      "targetIndicatorId": "IND_020",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_039",
+      "expressionId": "EXPR_098",
+      "sourceIndicatorId": "IND_028",
+      "targetIndicatorId": "IND_029",
+      "expressionPath": "ROOT/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_040",
+      "expressionId": "EXPR_098",
+      "sourceIndicatorId": "IND_028",
+      "targetIndicatorId": "IND_030",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_041",
+      "expressionId": "EXPR_098",
+      "sourceIndicatorId": "IND_028",
+      "targetIndicatorId": "IND_031",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_042",
+      "expressionId": "EXPR_098",
+      "sourceIndicatorId": "IND_028",
+      "targetIndicatorId": "IND_032",
+      "expressionPath": "ROOT/ADD[4]"
+    },
+    {
+      "relationshipId": "REL_043",
+      "expressionId": "EXPR_099",
+      "sourceIndicatorId": "IND_037",
+      "targetIndicatorId": "IND_002",
+      "expressionPath": "ROOT/SUBTRACT[1]"
+    },
+    {
+      "relationshipId": "REL_044",
+      "expressionId": "EXPR_099",
+      "sourceIndicatorId": "IND_037",
+      "targetIndicatorId": "IND_004",
+      "expressionPath": "ROOT/SUBTRACT[2]"
+    },
+    {
+      "relationshipId": "REL_045",
+      "expressionId": "EXPR_100",
+      "sourceIndicatorId": "IND_001",
+      "targetIndicatorId": "IND_037",
+      "expressionPath": "ROOT/SUBTRACT[1]/ADD[1]"
+    },
+    {
+      "relationshipId": "REL_046",
+      "expressionId": "EXPR_100",
+      "sourceIndicatorId": "IND_001",
+      "targetIndicatorId": "IND_038",
+      "expressionPath": "ROOT/SUBTRACT[1]/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_047",
+      "expressionId": "EXPR_100",
+      "sourceIndicatorId": "IND_001",
+      "targetIndicatorId": "IND_039",
+      "expressionPath": "ROOT/SUBTRACT[2]"
+    },
+    {
+      "relationshipId": "REL_048",
+      "expressionId": "EXPR_101",
+      "sourceIndicatorId": "IND_041",
+      "targetIndicatorId": "IND_001",
+      "expressionPath": "ROOT/SUBTRACT[1]"
+    },
+    {
+      "relationshipId": "REL_049",
+      "expressionId": "EXPR_101",
+      "sourceIndicatorId": "IND_041",
+      "targetIndicatorId": "IND_040",
+      "expressionPath": "ROOT/SUBTRACT[2]"
+    },
+    {
+      "relationshipId": "REL_050",
+      "expressionId": "EXPR_102",
+      "sourceIndicatorId": "IND_062",
+      "targetIndicatorId": "IND_059",
+      "expressionPath": "ROOT/ADD[2]"
+    },
+    {
+      "relationshipId": "REL_051",
+      "expressionId": "EXPR_102",
+      "sourceIndicatorId": "IND_062",
+      "targetIndicatorId": "IND_057",
+      "expressionPath": "ROOT/ADD[3]"
+    },
+    {
+      "relationshipId": "REL_052",
+      "expressionId": "EXPR_102",
+      "sourceIndicatorId": "IND_062",
+      "targetIndicatorId": "IND_058",
+      "expressionPath": "ROOT/ADD[4]"
+    }
+  ]
+}

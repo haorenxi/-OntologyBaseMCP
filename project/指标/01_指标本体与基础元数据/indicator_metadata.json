@@ -1,0 +1,568 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "management_indicator_metadata_2026",
+  "title": "管会指标元数据",
+  "description": "从原始指标标记提取基础指标、2026年新增及生命周期信息；未标记的指标类型保持UNCLASSIFIED，不做推断。",
+  "metadataPolicy": {
+    "basicIndicatorSource": "原始工作簿06_指标标记",
+    "introducedInYearSource": "原始工作簿06_指标标记",
+    "calculatedTypeRule": "指标作为已定义计算表达式的指标值输出时标记为CALCULATED",
+    "unclassifiedPolicy": "未被原始标记且没有可确认的表达式输出时保持UNCLASSIFIED"
+  },
+  "statistics": {
+    "indicatorCount": 78,
+    "basicCount": 10,
+    "calculatedCount": 23,
+    "unclassifiedCount": 45,
+    "introducedIn2026Count": 2
+  },
+  "indicators": [
+    {
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_002",
+      "indicatorName": "营业收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_003",
+      "indicatorName": "其他收支（租赁负债利息支出及汇兑损益）",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_004",
+      "indicatorName": "营业支出",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_005",
+      "indicatorName": "税金及附加",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_006",
+      "indicatorName": "城建税、教育费附加、水利建设基金",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_007",
+      "indicatorName": "房产税、土地使用税、印花税等",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_008",
+      "indicatorName": "业务及管理费",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_009",
+      "indicatorName": "固定费用",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_010",
+      "indicatorName": "刚性费用（固定）",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_011",
+      "indicatorName": "交易所会员年费",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_012",
+      "indicatorName": "车辆租赁费",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_013",
+      "indicatorName": "人工费用",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_014",
+      "indicatorName": "职工工资",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_015",
+      "indicatorName": "岗位工资",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_016",
+      "indicatorName": "绩效工资",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_017",
+      "indicatorName": "业绩奖励",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_018",
+      "indicatorName": "个人业绩奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_019",
+      "indicatorName": "其他单项奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_020",
+      "indicatorName": "营销活动奖励",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_021",
+      "indicatorName": "绩效奖金",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_022",
+      "indicatorName": "职工工资补贴",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_023",
+      "indicatorName": "人工费用福利费",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_024",
+      "indicatorName": "五险一金",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_025",
+      "indicatorName": "企业年金",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_026",
+      "indicatorName": "两项经费",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_027",
+      "indicatorName": "其他人工费用",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_028",
+      "indicatorName": "变动费用",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_029",
+      "indicatorName": "刚性费用（变动）",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_030",
+      "indicatorName": "营销费用",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_031",
+      "indicatorName": "党组织工作经费",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_032",
+      "indicatorName": "投资者保护基金",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_033",
+      "indicatorName": "其他专项费用",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_034",
+      "indicatorName": "信用减值损失",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_035",
+      "indicatorName": "其他资产减值损失",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_036",
+      "indicatorName": "其他业务成本",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_037",
+      "indicatorName": "营业利润",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_038",
+      "indicatorName": "营业外收入",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_039",
+      "indicatorName": "营业外支出",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_040",
+      "indicatorName": "所得税费用",
+      "indicatorType": "BASIC",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_041",
+      "indicatorName": "净利润",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_042",
+      "indicatorName": "人均创收",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": 2026,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_045",
+      "indicatorName": "融资融券日均余额市场份额",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_046",
+      "indicatorName": "传统业务净收入",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_047",
+      "indicatorName": "代理买卖业务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_048",
+      "indicatorName": "融资融券业务息差收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_049",
+      "indicatorName": "保证金息差净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_055",
+      "indicatorName": "私募产品销售额",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_058",
+      "indicatorName": "增值服务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_059",
+      "indicatorName": "投顾业务净收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_060",
+      "indicatorName": "公募基金投顾日均保有规模",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": 2026,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_062",
+      "indicatorName": "财富管理业务净收入",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_064",
+      "indicatorName": "投行等协同收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_065",
+      "indicatorName": "期权业务收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_066",
+      "indicatorName": "股票质押回购利差收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_067",
+      "indicatorName": "IB 收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_068",
+      "indicatorName": "托管外包收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_069",
+      "indicatorName": "区域股权收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_070",
+      "indicatorName": "其他综合金融收入",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_071",
+      "indicatorName": "净增托管外包规模",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_074",
+      "indicatorName": "新增客户数",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "indicatorType": "CALCULATED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "indicatorId": "IND_078",
+      "indicatorName": "新增产品有效户数",
+      "indicatorType": "UNCLASSIFIED",
+      "introducedInYear": null,
+      "lifecycleStatus": "RETIRED",
+      "lifecycleNote": "原始资料标记该指标于2026年已取消；保留历史概念，不纳入当前执行。"
+    }
+  ]
+}

@@ -1,0 +1,4564 @@
+{
+  "schemaVersion": "2.0.0",
+  "datasetId": "indicator_calculation_expressions",
+  "calculationMethods": [
+    {
+      "specificationId": "SPEC_IND_001_ASSESSMENT_ANNUAL",
+      "method": "QUERY_AGGREGATION",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 15,
+          "organization": "分公司",
+          "reportedSource": "考核报表（暂定kh501）",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 40,
+          "organization": "营业部",
+          "reportedSource": "考核报表（暂定kh501）",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_001_BRANCH",
+        "BIND_IND_001_BUSINESS_DEPARTMENT"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_100"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 106,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_001_REVENUE_MONTHLY_ROW_106"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_001_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_100"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 163,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_001_REVENUE_YTD_ROW_163"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_002_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 22,
+          "organization": "分公司",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 47,
+          "organization": "营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_002_ASSESSMENT_ANNUAL_ROW_022",
+        "BIND_IND_002_ASSESSMENT_ANNUAL_ROW_047"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_003_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 69,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_003_REVENUE_MONTHLY_ROW_069"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_003_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 126,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_003_REVENUE_YTD_ROW_126"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_091"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 70,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_004_REVENUE_MONTHLY_ROW_070"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_004_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_091"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 127,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_004_REVENUE_YTD_ROW_127"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_092"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 71,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_005_REVENUE_MONTHLY_ROW_071"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_005_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_092"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 128,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_005_REVENUE_YTD_ROW_128"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_006_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 72,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_006_REVENUE_MONTHLY_ROW_072"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_006_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 129,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_006_REVENUE_YTD_ROW_129"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_007_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 73,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_007_REVENUE_MONTHLY_ROW_073"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_007_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 130,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_007_REVENUE_YTD_ROW_130"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_093"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 74,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_008_REVENUE_MONTHLY_ROW_074"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_008_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_093"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 131,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_008_REVENUE_YTD_ROW_131"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_094"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 75,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_009_REVENUE_MONTHLY_ROW_075"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_009_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_094"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 132,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_009_REVENUE_YTD_ROW_132"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_010_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 76,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_010_REVENUE_MONTHLY_ROW_076"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_010_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 133,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_010_REVENUE_YTD_ROW_133"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_011_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 77,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_011_REVENUE_MONTHLY_ROW_077"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_011_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 134,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_011_REVENUE_YTD_ROW_134"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_012_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 78,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_012_REVENUE_MONTHLY_ROW_078"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_012_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 135,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_012_REVENUE_YTD_ROW_135"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_095"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 79,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_013_REVENUE_MONTHLY_ROW_079"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_013_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_095"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 136,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_013_REVENUE_YTD_ROW_136"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_096"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 80,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_014_REVENUE_MONTHLY_ROW_080"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_014_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_096"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 137,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_014_REVENUE_YTD_ROW_137"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_015_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 81,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_015_REVENUE_MONTHLY_ROW_081"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_015_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 138,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_015_REVENUE_YTD_ROW_138"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_016_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 82,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_016_REVENUE_MONTHLY_ROW_082"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_016_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 139,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_016_REVENUE_YTD_ROW_139"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_097"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 83,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_017_REVENUE_MONTHLY_ROW_083"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_017_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_097"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 140,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_017_REVENUE_YTD_ROW_140"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_018_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 84,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_018_REVENUE_MONTHLY_ROW_084"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_018_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 141,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_018_REVENUE_YTD_ROW_141"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_019_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 85,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_019_REVENUE_MONTHLY_ROW_085"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_019_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 142,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_019_REVENUE_YTD_ROW_142"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_020_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 86,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_020_REVENUE_MONTHLY_ROW_086"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_020_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 143,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_020_REVENUE_YTD_ROW_143"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_021_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 87,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_021_REVENUE_MONTHLY_ROW_087"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_021_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 144,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_021_REVENUE_YTD_ROW_144"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_022_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 88,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_022_REVENUE_MONTHLY_ROW_088"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_022_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 145,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_022_REVENUE_YTD_ROW_145"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_023_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 89,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_023_REVENUE_MONTHLY_ROW_089"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_023_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 146,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_023_REVENUE_YTD_ROW_146"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_024_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 90,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_024_REVENUE_MONTHLY_ROW_090"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_024_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 147,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_024_REVENUE_YTD_ROW_147"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_025_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 91,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_025_REVENUE_MONTHLY_ROW_091"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_025_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 148,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_025_REVENUE_YTD_ROW_148"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_026_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 92,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_026_REVENUE_MONTHLY_ROW_092"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_026_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 149,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_026_REVENUE_YTD_ROW_149"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_027_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 93,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_027_REVENUE_MONTHLY_ROW_093"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_027_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 150,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_027_REVENUE_YTD_ROW_150"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_098"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 94,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_028_REVENUE_MONTHLY_ROW_094"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_028_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_098"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 151,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_028_REVENUE_YTD_ROW_151"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_029_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 95,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_029_REVENUE_MONTHLY_ROW_095"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_029_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 152,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_029_REVENUE_YTD_ROW_152"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_030_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 96,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_030_REVENUE_MONTHLY_ROW_096"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_030_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 153,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_030_REVENUE_YTD_ROW_153"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_031_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 97,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_031_REVENUE_MONTHLY_ROW_097"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_031_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 154,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_031_REVENUE_YTD_ROW_154"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_032_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 98,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_032_REVENUE_MONTHLY_ROW_098"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_032_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 155,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_032_REVENUE_YTD_ROW_155"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_033_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 99,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_033_REVENUE_MONTHLY_ROW_099"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_033_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 156,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_033_REVENUE_YTD_ROW_156"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_034_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 100,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_034_REVENUE_MONTHLY_ROW_100"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_034_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 157,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_034_REVENUE_YTD_ROW_157"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_035_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 101,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_035_REVENUE_MONTHLY_ROW_101"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_035_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 158,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_035_REVENUE_YTD_ROW_158"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_036_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 102,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_036_REVENUE_MONTHLY_ROW_102"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_036_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 159,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_036_REVENUE_YTD_ROW_159"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_099"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 103,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_037_REVENUE_MONTHLY_ROW_103"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_037_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_099"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 160,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_037_REVENUE_YTD_ROW_160"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_038_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 104,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_038_REVENUE_MONTHLY_ROW_104"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_038_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 161,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_038_REVENUE_YTD_ROW_161"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_039_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 105,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_039_REVENUE_MONTHLY_ROW_105"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_039_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 162,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_039_REVENUE_YTD_ROW_162"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_040_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 107,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_040_REVENUE_MONTHLY_ROW_107"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_040_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 164,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_040_REVENUE_YTD_ROW_164"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_041_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_101"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 108,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_041_REVENUE_MONTHLY_ROW_108"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_041_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_101"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 165,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_041_REVENUE_YTD_ROW_165"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_042_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_082"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 25,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": false
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 50,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": false
+        }
+      ],
+      "sourceBindingIds": []
+    },
+    {
+      "specificationId": "SPEC_IND_043_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_001"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 2,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 27,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_043_ASSESSMENT_ANNUAL_ROW_002",
+        "BIND_IND_043_ASSESSMENT_ANNUAL_ROW_027"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_044_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 3,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 28,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_044_ASSESSMENT_ANNUAL_ROW_003",
+        "BIND_IND_044_ASSESSMENT_ANNUAL_ROW_028"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_045_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 4,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 29,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_045_ASSESSMENT_ANNUAL_ROW_004",
+        "BIND_IND_045_ASSESSMENT_ANNUAL_ROW_029"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_046_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_088"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 52,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_046_REVENUE_MONTHLY_ROW_052"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_046_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_088"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 109,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_046_REVENUE_YTD_ROW_109"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_047_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 53,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_047_REVENUE_MONTHLY_ROW_053"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_047_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 110,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_047_REVENUE_YTD_ROW_110"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_048_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 54,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月（融资融券业务净收入）",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_048_REVENUE_MONTHLY_ROW_054"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_048_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 111,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年（融资融券业务净收入）",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_048_REVENUE_YTD_ROW_111"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_049_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 55,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_049_REVENUE_MONTHLY_ROW_055"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_049_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 112,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_049_REVENUE_YTD_ROW_112"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_050_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_077"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 23,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 48,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_050_ASSESSMENT_ANNUAL_ROW_023",
+        "BIND_IND_050_ASSESSMENT_ANNUAL_ROW_048"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_051_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 24,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 49,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_051_ASSESSMENT_ANNUAL_ROW_024",
+        "BIND_IND_051_ASSESSMENT_ANNUAL_ROW_049"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_052_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 5,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 30,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_052_ASSESSMENT_ANNUAL_ROW_005",
+        "BIND_IND_052_ASSESSMENT_ANNUAL_ROW_030"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_053_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 6,
+          "organization": "分公司",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 31,
+          "organization": "营业部",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_053_ASSESSMENT_ANNUAL_ROW_006",
+        "BIND_IND_053_ASSESSMENT_ANNUAL_ROW_031"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_053_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 57,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月（产品销售净收入）",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_053_REVENUE_MONTHLY_ROW_057"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_053_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 114,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年（产品销售净收入）",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_053_REVENUE_YTD_ROW_114"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_054_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 7,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 32,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_054_ASSESSMENT_ANNUAL_ROW_007",
+        "BIND_IND_054_ASSESSMENT_ANNUAL_ROW_032"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_055_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 8,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 33,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_055_ASSESSMENT_ANNUAL_ROW_008",
+        "BIND_IND_055_ASSESSMENT_ANNUAL_ROW_033"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_056_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 9,
+          "organization": "分公司",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 34,
+          "organization": "营业部",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_056_ASSESSMENT_ANNUAL_ROW_009",
+        "BIND_IND_056_ASSESSMENT_ANNUAL_ROW_034"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 11,
+          "organization": "分公司",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 36,
+          "organization": "营业部",
+          "reportedSource": "考核报表财富管理业务考核报表",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_057_ASSESSMENT_ANNUAL_ROW_011",
+        "BIND_IND_057_ASSESSMENT_ANNUAL_ROW_036"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 59,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_057_REVENUE_MONTHLY_ROW_059"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_057_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 116,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_057_REVENUE_YTD_ROW_116"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_058_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 60,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_058_REVENUE_MONTHLY_ROW_060"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_058_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 117,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_058_REVENUE_YTD_ROW_117"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 58,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_059_REVENUE_MONTHLY_ROW_058"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_059_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 115,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_059_REVENUE_YTD_ROW_115"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_060_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 10,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 35,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_060_ASSESSMENT_ANNUAL_ROW_010",
+        "BIND_IND_060_ASSESSMENT_ANNUAL_ROW_035"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_061_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_085"
+      ],
+      "supportingExpressionIds": [
+        "EXPR_087"
+      ],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 26,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": false
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 51,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": false
+        }
+      ],
+      "sourceBindingIds": []
+    },
+    {
+      "specificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_089",
+        "EXPR_102"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 56,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_062_REVENUE_MONTHLY_ROW_056"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_062_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_089",
+        "EXPR_102"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 113,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_062_REVENUE_YTD_ROW_113"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_063_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 12,
+          "organization": "分公司",
+          "reportedSource": "kh112综合金融服务指标收入合计",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 37,
+          "organization": "营业部",
+          "reportedSource": "kh112综合金融服务指标收入合计",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_063_ASSESSMENT_ANNUAL_ROW_012",
+        "BIND_IND_063_ASSESSMENT_ANNUAL_ROW_037"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_090"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 61,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_063_REVENUE_MONTHLY_ROW_061"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_063_REVENUE_YTD",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_090"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 118,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_063_REVENUE_YTD_ROW_118"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_064_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 62,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_064_REVENUE_MONTHLY_ROW_062"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_064_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 119,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_064_REVENUE_YTD_ROW_119"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_065_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 63,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_065_REVENUE_MONTHLY_ROW_063"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_065_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 120,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_065_REVENUE_YTD_ROW_120"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_066_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 64,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_066_REVENUE_MONTHLY_ROW_064"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_066_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 121,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_066_REVENUE_YTD_ROW_121"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_067_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 65,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_067_REVENUE_MONTHLY_ROW_065"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_067_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 122,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_067_REVENUE_YTD_ROW_122"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_068_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 66,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_068_REVENUE_MONTHLY_ROW_066"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_068_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 123,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_068_REVENUE_YTD_ROW_123"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_069_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 67,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_069_REVENUE_MONTHLY_ROW_067"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_069_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 124,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_069_REVENUE_YTD_ROW_124"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_070_REVENUE_MONTHLY",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 68,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本月",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_070_REVENUE_MONTHLY_ROW_068"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_070_REVENUE_YTD",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 125,
+          "organization": "分公司、营业部",
+          "reportedSource": "KH501分业务类别利润考核表-考核后本年",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_070_REVENUE_YTD_ROW_125"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_071_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_044"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 13,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 38,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_071_ASSESSMENT_ANNUAL_ROW_013",
+        "BIND_IND_071_ASSESSMENT_ANNUAL_ROW_038"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_072_ASSESSMENT_ANNUAL",
+      "method": "QUERY_AGGREGATION",
+      "expressionIds": [],
+      "supportingExpressionIds": [
+        "EXPR_047"
+      ],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 14,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 39,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_072_ASSESSMENT_ANNUAL_ROW_014",
+        "BIND_IND_072_ASSESSMENT_ANNUAL_ROW_039"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_073_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_074"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 21,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 46,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_073_ASSESSMENT_ANNUAL_ROW_021",
+        "BIND_IND_073_ASSESSMENT_ANNUAL_ROW_046"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_074_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_051"
+      ],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 16,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 41,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_074_ASSESSMENT_ANNUAL_ROW_016",
+        "BIND_IND_074_ASSESSMENT_ANNUAL_ROW_041"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_075_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 17,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 42,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_075_ASSESSMENT_ANNUAL_ROW_017",
+        "BIND_IND_075_ASSESSMENT_ANNUAL_ROW_042"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_076_ASSESSMENT_ANNUAL",
+      "method": "EXPRESSION",
+      "expressionIds": [
+        "EXPR_064"
+      ],
+      "supportingExpressionIds": [
+        "EXPR_066"
+      ],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 18,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 43,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_076_ASSESSMENT_ANNUAL_ROW_018",
+        "BIND_IND_076_ASSESSMENT_ANNUAL_ROW_043"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_077_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 19,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 44,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_077_ASSESSMENT_ANNUAL_ROW_019",
+        "BIND_IND_077_ASSESSMENT_ANNUAL_ROW_044"
+      ]
+    },
+    {
+      "specificationId": "SPEC_IND_078_ASSESSMENT_ANNUAL",
+      "method": "DOCUMENTED_QUERY",
+      "expressionIds": [],
+      "supportingExpressionIds": [],
+      "sourceRecords": [
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 20,
+          "organization": "分公司",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        },
+        {
+          "workbook": "管会分支指标盘点.xlsx",
+          "sheet": "Sheet1",
+          "row": 45,
+          "organization": "营业部",
+          "reportedSource": "考核数据报送",
+          "hasTechnicalQuery": true
+        }
+      ],
+      "sourceBindingIds": [
+        "BIND_IND_078_ASSESSMENT_ANNUAL_ROW_020",
+        "BIND_IND_078_ASSESSMENT_ANNUAL_ROW_045"
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "expressionId": "EXPR_001",
+      "indicatorId": "IND_043",
+      "applicableSpecificationIds": [
+        "SPEC_IND_043_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_001",
+          "nodeId": "EXPR_001_N02",
+          "sourceRuleId": "BR-DRAFT-001"
+        },
+        {
+          "dataInputId": "DI_002",
+          "nodeId": "EXPR_001_N04",
+          "sourceRuleId": "BR-DRAFT-001"
+        },
+        {
+          "dataInputId": "DI_003",
+          "nodeId": "EXPR_001_N05",
+          "sourceRuleId": "BR-DRAFT-001"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "交易佣金净收入份额 = 交易佣金净收入 ÷（沪深两市股基交易量 × 行业净佣金费率）。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 2,
+        "draftId": "BR-DRAFT-001",
+        "originalRows": "2、27",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "dataInputId": "DI_001",
+            "nodeId": "EXPR_001_N02"
+          },
+          {
+            "operator": "MULTIPLY",
+            "operands": [
+              {
+                "dataInputId": "DI_002",
+                "nodeId": "EXPR_001_N04"
+              },
+              {
+                "dataInputId": "DI_003",
+                "nodeId": "EXPR_001_N05"
+              }
+            ]
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_044",
+      "indicatorId": "IND_071",
+      "applicableSpecificationIds": [
+        "SPEC_IND_071_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_004",
+          "nodeId": "EXPR_044_N02",
+          "sourceRuleId": "BR-DRAFT-044"
+        },
+        {
+          "dataInputId": "DI_005",
+          "nodeId": "EXPR_044_N03",
+          "sourceRuleId": "BR-DRAFT-044"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "净增托管外包规模 = 剔除前述产品后的期末托管外包规模 − 期初托管外包规模。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 45,
+        "draftId": "BR-DRAFT-044",
+        "originalRows": "13、38",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "dataInputId": "DI_004",
+            "nodeId": "EXPR_044_N02"
+          },
+          {
+            "dataInputId": "DI_005",
+            "nodeId": "EXPR_044_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_047",
+      "indicatorId": "IND_072",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_026",
+          "nodeId": "EXPR_047_N02",
+          "sourceRuleId": "BR-DRAFT-047"
+        },
+        {
+          "dataInputId": "DI_027",
+          "nodeId": "EXPR_047_N03",
+          "sourceRuleId": "BR-DRAFT-047"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "年度资产交易倍数按交易量÷资产计算；年度资产交易倍数为0的不计入。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 48,
+        "draftId": "BR-DRAFT-047",
+        "originalRows": "14、39",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "RULE_SUPPORT",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "dataInputId": "DI_026",
+            "nodeId": "EXPR_047_N02"
+          },
+          {
+            "dataInputId": "DI_027",
+            "nodeId": "EXPR_047_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_051",
+      "indicatorId": "IND_074",
+      "applicableSpecificationIds": [
+        "SPEC_IND_074_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_006",
+          "nodeId": "EXPR_051_N03",
+          "sourceRuleId": "BR-DRAFT-051"
+        },
+        {
+          "dataInputId": "DI_007",
+          "nodeId": "EXPR_051_N04",
+          "sourceRuleId": "BR-DRAFT-051"
+        },
+        {
+          "dataInputId": "DI_008",
+          "nodeId": "EXPR_051_N05",
+          "sourceRuleId": "BR-DRAFT-051"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "新增客户数 = 期末客户数 − 期初客户数 + 南向通开户数。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 52,
+        "draftId": "BR-DRAFT-051",
+        "originalRows": "16、41",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "operator": "SUBTRACT",
+            "operands": [
+              {
+                "dataInputId": "DI_006",
+                "nodeId": "EXPR_051_N03"
+              },
+              {
+                "dataInputId": "DI_007",
+                "nodeId": "EXPR_051_N04"
+              }
+            ]
+          },
+          {
+            "dataInputId": "DI_008",
+            "nodeId": "EXPR_051_N05"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_064",
+      "indicatorId": "IND_076",
+      "applicableSpecificationIds": [
+        "SPEC_IND_076_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_028",
+          "nodeId": "EXPR_064_N02",
+          "sourceRuleId": "BR-DRAFT-064"
+        },
+        {
+          "dataInputId": "DI_029",
+          "nodeId": "EXPR_064_N03",
+          "sourceRuleId": "BR-DRAFT-064"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "新增信用客户数按分支机构2026年度融资融券新开户数减去销户数后的净增数统计。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 65,
+        "draftId": "BR-DRAFT-064",
+        "originalRows": "18、43",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "dataInputId": "DI_028",
+            "nodeId": "EXPR_064_N02"
+          },
+          {
+            "dataInputId": "DI_029",
+            "nodeId": "EXPR_064_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_066",
+      "indicatorId": "IND_076",
+      "applicableSpecificationIds": [
+        "SPEC_IND_076_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_009",
+          "nodeId": "EXPR_066_N03",
+          "sourceRuleId": "BR-DRAFT-066"
+        },
+        {
+          "dataInputId": "DI_010",
+          "nodeId": "EXPR_066_N04",
+          "sourceRuleId": "BR-DRAFT-066"
+        },
+        {
+          "dataInputId": "DI_011",
+          "nodeId": "EXPR_066_N06",
+          "sourceRuleId": "BR-DRAFT-066"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "分支机构实际净增开户数考核目标 = 分支机构净增开户数考核目标 ÷ 各分支机构考核目标合计 ×（考核期市场净增融资融券客户数 × 3%）。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 67,
+        "draftId": "BR-DRAFT-066",
+        "originalRows": "18、43",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "TARGET_ALLOCATION",
+      "expressionTree": {
+        "operator": "MULTIPLY",
+        "operands": [
+          {
+            "operator": "DIVIDE",
+            "operands": [
+              {
+                "dataInputId": "DI_009",
+                "nodeId": "EXPR_066_N03"
+              },
+              {
+                "dataInputId": "DI_010",
+                "nodeId": "EXPR_066_N04"
+              }
+            ]
+          },
+          {
+            "operator": "MULTIPLY",
+            "operands": [
+              {
+                "dataInputId": "DI_011",
+                "nodeId": "EXPR_066_N06"
+              },
+              {
+                "value": 0.03
+              }
+            ]
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_074",
+      "indicatorId": "IND_073",
+      "applicableSpecificationIds": [
+        "SPEC_IND_073_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_012",
+          "nodeId": "EXPR_074_N02",
+          "sourceRuleId": "BR-DRAFT-074"
+        },
+        {
+          "dataInputId": "DI_013",
+          "nodeId": "EXPR_074_N03",
+          "sourceRuleId": "BR-DRAFT-074"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "资产份额 = 客户资产 ÷ 行业客户资产总值。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 75,
+        "draftId": "BR-DRAFT-074",
+        "originalRows": "21、46",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "dataInputId": "DI_012",
+            "nodeId": "EXPR_074_N02"
+          },
+          {
+            "dataInputId": "DI_013",
+            "nodeId": "EXPR_074_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_077",
+      "indicatorId": "IND_050",
+      "applicableSpecificationIds": [
+        "SPEC_IND_050_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_014",
+          "nodeId": "EXPR_077_N02",
+          "sourceRuleId": "BR-DRAFT-077"
+        },
+        {
+          "dataInputId": "DI_015",
+          "nodeId": "EXPR_077_N03",
+          "sourceRuleId": "BR-DRAFT-077"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "股基市场份额 = 分支机构股基交易量 ÷ 沪深市场股基交易量。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 78,
+        "draftId": "BR-DRAFT-077",
+        "originalRows": "23、48",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "dataInputId": "DI_014",
+            "nodeId": "EXPR_077_N02"
+          },
+          {
+            "dataInputId": "DI_015",
+            "nodeId": "EXPR_077_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_082",
+      "indicatorId": "IND_042",
+      "applicableSpecificationIds": [
+        "SPEC_IND_042_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {
+        "ROOT/DIVIDE[1]": {
+          "indicatorId": "IND_002",
+          "nodeId": "EXPR_082_N02"
+        }
+      },
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_016",
+          "nodeId": "EXPR_082_N03",
+          "sourceRuleId": "BR-DRAFT-082"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "人均创收 = 营业收入 ÷ 平均人数。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 83,
+        "draftId": "BR-DRAFT-082",
+        "originalRows": "25、50",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "indicatorId": "IND_002",
+            "nodeId": "EXPR_082_N02"
+          },
+          {
+            "dataInputId": "DI_016",
+            "nodeId": "EXPR_082_N03"
+          }
+        ]
+      }
+    },
+    {
+      "expressionId": "EXPR_085",
+      "indicatorId": "IND_061",
+      "applicableSpecificationIds": [
+        "SPEC_IND_061_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_017",
+          "nodeId": "EXPR_085_N02",
+          "sourceRuleId": "BR-DRAFT-085"
+        },
+        {
+          "dataInputId": "DI_018",
+          "nodeId": "EXPR_085_N03",
+          "sourceRuleId": "BR-DRAFT-085"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "盈利投资者占比 = 盈利投资者数量 ÷ 投资者总数。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 86,
+        "draftId": "BR-DRAFT-085",
+        "originalRows": "26、51",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "DIVIDE",
+        "operands": [
+          {
+            "dataInputId": "DI_017",
+            "nodeId": "EXPR_085_N02"
+          },
+          {
+            "dataInputId": "DI_018",
+            "nodeId": "EXPR_085_N03"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_087",
+      "indicatorId": "IND_061",
+      "applicableSpecificationIds": [
+        "SPEC_IND_061_ASSESSMENT_ANNUAL"
+      ],
+      "operandPaths": {},
+      "dataInputRefs": [
+        {
+          "dataInputId": "DI_019",
+          "nodeId": "EXPR_087_N06",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_020",
+          "nodeId": "EXPR_087_N07",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_021",
+          "nodeId": "EXPR_087_N08",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_022",
+          "nodeId": "EXPR_087_N09",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_023",
+          "nodeId": "EXPR_087_N10",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_024",
+          "nodeId": "EXPR_087_N12",
+          "sourceRuleId": "BR-DRAFT-087"
+        },
+        {
+          "dataInputId": "DI_025",
+          "nodeId": "EXPR_087_N13",
+          "sourceRuleId": "BR-DRAFT-087"
+        }
+      ],
+      "unresolvedRefs": [],
+      "structureStatus": "STRUCTURED_FROM_WORKBOOK",
+      "sourceExpression": "投资者区间收益 = 流出市值 + 分红 + 当日持有市值 − 流出市值手续费 − 流入市值 − 昨日持有市值 − 流入市值手续费。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 88,
+        "draftId": "BR-DRAFT-087",
+        "originalRows": "26、51",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INTERMEDIATE_VALUE",
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "operator": "SUBTRACT",
+            "operands": [
+              {
+                "operator": "SUBTRACT",
+                "operands": [
+                  {
+                    "operator": "SUBTRACT",
+                    "operands": [
+                      {
+                        "operator": "ADD",
+                        "operands": [
+                          {
+                            "dataInputId": "DI_019",
+                            "nodeId": "EXPR_087_N06"
+                          },
+                          {
+                            "dataInputId": "DI_020",
+                            "nodeId": "EXPR_087_N07"
+                          },
+                          {
+                            "dataInputId": "DI_021",
+                            "nodeId": "EXPR_087_N08"
+                          }
+                        ]
+                      },
+                      {
+                        "dataInputId": "DI_022",
+                        "nodeId": "EXPR_087_N09"
+                      }
+                    ]
+                  },
+                  {
+                    "dataInputId": "DI_023",
+                    "nodeId": "EXPR_087_N10"
+                  }
+                ]
+              },
+              {
+                "dataInputId": "DI_024",
+                "nodeId": "EXPR_087_N12"
+              }
+            ]
+          },
+          {
+            "dataInputId": "DI_025",
+            "nodeId": "EXPR_087_N13"
+          }
+        ]
+      },
+      "specificationBindingBasis": "MATCHED_ASSESSMENT_DRAFT_AND_SPECIFICATION"
+    },
+    {
+      "expressionId": "EXPR_088",
+      "indicatorId": "IND_046",
+      "applicableSpecificationIds": [
+        "SPEC_IND_046_REVENUE_MONTHLY",
+        "SPEC_IND_046_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_047",
+          "nodeId": "EXPR_088_N02"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_049",
+          "nodeId": "EXPR_088_N04"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [
+        {
+          "unresolvedReferenceId": "UR_001",
+          "nodeId": "EXPR_088_N03"
+        }
+      ],
+      "structureStatus": "UNRESOLVED_OPERANDS",
+      "sourceExpression": "传统业务净收入 = 代理买卖业务净收入 + 融资融券业务净收入 + 保证金息差净收入。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 89,
+        "draftId": "BR-DRAFT-088",
+        "originalRows": "52、109",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_047",
+            "nodeId": "EXPR_088_N02"
+          },
+          {
+            "unresolvedReferenceId": "UR_001",
+            "nodeId": "EXPR_088_N03"
+          },
+          {
+            "indicatorId": "IND_049",
+            "nodeId": "EXPR_088_N04"
+          }
+        ]
+      }
+    },
+    {
+      "expressionId": "EXPR_089",
+      "indicatorId": "IND_062",
+      "applicableSpecificationIds": [
+        "SPEC_IND_062_REVENUE_MONTHLY",
+        "SPEC_IND_062_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_059",
+          "nodeId": "EXPR_089_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_057",
+          "nodeId": "EXPR_089_N04"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [
+        {
+          "unresolvedReferenceId": "UR_002",
+          "nodeId": "EXPR_089_N02"
+        },
+        {
+          "unresolvedReferenceId": "UR_003",
+          "nodeId": "EXPR_089_N05"
+        }
+      ],
+      "structureStatus": "UNRESOLVED_OPERANDS",
+      "sourceExpression": "财富管理业务净收入 = 产品销售净收入 + 投顾业务净收入 + 公募基金投顾收入 + 增置服务净收入。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 90,
+        "draftId": "BR-DRAFT-089",
+        "originalRows": "56、113",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "unresolvedReferenceId": "UR_002",
+            "nodeId": "EXPR_089_N02"
+          },
+          {
+            "indicatorId": "IND_059",
+            "nodeId": "EXPR_089_N03"
+          },
+          {
+            "indicatorId": "IND_057",
+            "nodeId": "EXPR_089_N04"
+          },
+          {
+            "unresolvedReferenceId": "UR_003",
+            "nodeId": "EXPR_089_N05"
+          }
+        ]
+      }
+    },
+    {
+      "expressionId": "EXPR_090",
+      "indicatorId": "IND_063",
+      "applicableSpecificationIds": [
+        "SPEC_IND_063_REVENUE_MONTHLY",
+        "SPEC_IND_063_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_064",
+          "nodeId": "EXPR_090_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_065",
+          "nodeId": "EXPR_090_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_066",
+          "nodeId": "EXPR_090_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_067",
+          "nodeId": "EXPR_090_N05"
+        },
+        "ROOT/ADD[5]": {
+          "indicatorId": "IND_068",
+          "nodeId": "EXPR_090_N06"
+        },
+        "ROOT/ADD[6]": {
+          "indicatorId": "IND_069",
+          "nodeId": "EXPR_090_N07"
+        },
+        "ROOT/ADD[7]": {
+          "indicatorId": "IND_070",
+          "nodeId": "EXPR_090_N08"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_064",
+            "nodeId": "EXPR_090_N02"
+          },
+          {
+            "indicatorId": "IND_065",
+            "nodeId": "EXPR_090_N03"
+          },
+          {
+            "indicatorId": "IND_066",
+            "nodeId": "EXPR_090_N04"
+          },
+          {
+            "indicatorId": "IND_067",
+            "nodeId": "EXPR_090_N05"
+          },
+          {
+            "indicatorId": "IND_068",
+            "nodeId": "EXPR_090_N06"
+          },
+          {
+            "indicatorId": "IND_069",
+            "nodeId": "EXPR_090_N07"
+          },
+          {
+            "indicatorId": "IND_070",
+            "nodeId": "EXPR_090_N08"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "综合金融服务净收入 = 投行等协同收入 + 期权业务收入 + 股票质押回购利差收入 + IB收入 + 托管外包收入 + 区域股权收入 + 其他综合金融收入。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 91,
+        "draftId": "BR-DRAFT-090",
+        "originalRows": "61、118",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_091",
+      "indicatorId": "IND_004",
+      "applicableSpecificationIds": [
+        "SPEC_IND_004_REVENUE_MONTHLY",
+        "SPEC_IND_004_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_005",
+          "nodeId": "EXPR_091_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_008",
+          "nodeId": "EXPR_091_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_034",
+          "nodeId": "EXPR_091_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_035",
+          "nodeId": "EXPR_091_N05"
+        },
+        "ROOT/ADD[5]": {
+          "indicatorId": "IND_036",
+          "nodeId": "EXPR_091_N06"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_005",
+            "nodeId": "EXPR_091_N02"
+          },
+          {
+            "indicatorId": "IND_008",
+            "nodeId": "EXPR_091_N03"
+          },
+          {
+            "indicatorId": "IND_034",
+            "nodeId": "EXPR_091_N04"
+          },
+          {
+            "indicatorId": "IND_035",
+            "nodeId": "EXPR_091_N05"
+          },
+          {
+            "indicatorId": "IND_036",
+            "nodeId": "EXPR_091_N06"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "营业支出 = 税金及附加 + 业务及管理费 + 信用减值损失 + 其他资产减值损失 + 其他业务成本。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 92,
+        "draftId": "BR-DRAFT-091",
+        "originalRows": "70、127",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_092",
+      "indicatorId": "IND_005",
+      "applicableSpecificationIds": [
+        "SPEC_IND_005_REVENUE_MONTHLY",
+        "SPEC_IND_005_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_006",
+          "nodeId": "EXPR_092_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_007",
+          "nodeId": "EXPR_092_N03"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_006",
+            "nodeId": "EXPR_092_N02"
+          },
+          {
+            "indicatorId": "IND_007",
+            "nodeId": "EXPR_092_N03"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "税金及附加 = 城建税、教育费附加、水利建设基金 + 房产税、土地使用税、印花税等。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 93,
+        "draftId": "BR-DRAFT-092",
+        "originalRows": "71、128",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_093",
+      "indicatorId": "IND_008",
+      "applicableSpecificationIds": [
+        "SPEC_IND_008_REVENUE_MONTHLY",
+        "SPEC_IND_008_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_009",
+          "nodeId": "EXPR_093_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_013",
+          "nodeId": "EXPR_093_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_028",
+          "nodeId": "EXPR_093_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_033",
+          "nodeId": "EXPR_093_N05"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_009",
+            "nodeId": "EXPR_093_N02"
+          },
+          {
+            "indicatorId": "IND_013",
+            "nodeId": "EXPR_093_N03"
+          },
+          {
+            "indicatorId": "IND_028",
+            "nodeId": "EXPR_093_N04"
+          },
+          {
+            "indicatorId": "IND_033",
+            "nodeId": "EXPR_093_N05"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "业务及管理费 = 固定费用 + 人工费用 + 变动费用 + 其他专项费用。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 94,
+        "draftId": "BR-DRAFT-093",
+        "originalRows": "74、131",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_094",
+      "indicatorId": "IND_009",
+      "applicableSpecificationIds": [
+        "SPEC_IND_009_REVENUE_MONTHLY",
+        "SPEC_IND_009_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_010",
+          "nodeId": "EXPR_094_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_011",
+          "nodeId": "EXPR_094_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_012",
+          "nodeId": "EXPR_094_N04"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_010",
+            "nodeId": "EXPR_094_N02"
+          },
+          {
+            "indicatorId": "IND_011",
+            "nodeId": "EXPR_094_N03"
+          },
+          {
+            "indicatorId": "IND_012",
+            "nodeId": "EXPR_094_N04"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "固定费用 = 刚性费用（固定）+ 交易所会员年费 + 车辆租赁费。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 95,
+        "draftId": "BR-DRAFT-094",
+        "originalRows": "75、132",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_095",
+      "indicatorId": "IND_013",
+      "applicableSpecificationIds": [
+        "SPEC_IND_013_REVENUE_MONTHLY",
+        "SPEC_IND_013_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_014",
+          "nodeId": "EXPR_095_N02"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_024",
+          "nodeId": "EXPR_095_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_025",
+          "nodeId": "EXPR_095_N05"
+        },
+        "ROOT/ADD[5]": {
+          "indicatorId": "IND_026",
+          "nodeId": "EXPR_095_N06"
+        },
+        "ROOT/ADD[6]": {
+          "indicatorId": "IND_027",
+          "nodeId": "EXPR_095_N07"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [
+        {
+          "unresolvedReferenceId": "UR_004",
+          "nodeId": "EXPR_095_N03"
+        }
+      ],
+      "structureStatus": "UNRESOLVED_OPERANDS",
+      "sourceExpression": "人工费用 = 职工工资 + 福利费 + 五险一金 + 企业年金 + 两项经费 + 其他人工费用。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 96,
+        "draftId": "BR-DRAFT-095",
+        "originalRows": "79、136",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_014",
+            "nodeId": "EXPR_095_N02"
+          },
+          {
+            "unresolvedReferenceId": "UR_004",
+            "nodeId": "EXPR_095_N03"
+          },
+          {
+            "indicatorId": "IND_024",
+            "nodeId": "EXPR_095_N04"
+          },
+          {
+            "indicatorId": "IND_025",
+            "nodeId": "EXPR_095_N05"
+          },
+          {
+            "indicatorId": "IND_026",
+            "nodeId": "EXPR_095_N06"
+          },
+          {
+            "indicatorId": "IND_027",
+            "nodeId": "EXPR_095_N07"
+          }
+        ]
+      }
+    },
+    {
+      "expressionId": "EXPR_096",
+      "indicatorId": "IND_014",
+      "applicableSpecificationIds": [
+        "SPEC_IND_014_REVENUE_MONTHLY",
+        "SPEC_IND_014_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_015",
+          "nodeId": "EXPR_096_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_016",
+          "nodeId": "EXPR_096_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_017",
+          "nodeId": "EXPR_096_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_021",
+          "nodeId": "EXPR_096_N05"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [
+        {
+          "unresolvedReferenceId": "UR_005",
+          "nodeId": "EXPR_096_N06"
+        }
+      ],
+      "structureStatus": "UNRESOLVED_OPERANDS",
+      "sourceExpression": "职工工资 = 岗位工资 + 绩效工资 + 业绩奖励 + 绩效奖金 + 补贴。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 97,
+        "draftId": "BR-DRAFT-096",
+        "originalRows": "80、137",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_015",
+            "nodeId": "EXPR_096_N02"
+          },
+          {
+            "indicatorId": "IND_016",
+            "nodeId": "EXPR_096_N03"
+          },
+          {
+            "indicatorId": "IND_017",
+            "nodeId": "EXPR_096_N04"
+          },
+          {
+            "indicatorId": "IND_021",
+            "nodeId": "EXPR_096_N05"
+          },
+          {
+            "unresolvedReferenceId": "UR_005",
+            "nodeId": "EXPR_096_N06"
+          }
+        ]
+      }
+    },
+    {
+      "expressionId": "EXPR_097",
+      "indicatorId": "IND_017",
+      "applicableSpecificationIds": [
+        "SPEC_IND_017_REVENUE_MONTHLY",
+        "SPEC_IND_017_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_018",
+          "nodeId": "EXPR_097_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_019",
+          "nodeId": "EXPR_097_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_020",
+          "nodeId": "EXPR_097_N04"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_018",
+            "nodeId": "EXPR_097_N02"
+          },
+          {
+            "indicatorId": "IND_019",
+            "nodeId": "EXPR_097_N03"
+          },
+          {
+            "indicatorId": "IND_020",
+            "nodeId": "EXPR_097_N04"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "业绩奖励 = 个人业绩奖励 + 其他单项奖励 + 营销活动奖励。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 98,
+        "draftId": "BR-DRAFT-097",
+        "originalRows": "83、140",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_098",
+      "indicatorId": "IND_028",
+      "applicableSpecificationIds": [
+        "SPEC_IND_028_REVENUE_MONTHLY",
+        "SPEC_IND_028_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[1]": {
+          "indicatorId": "IND_029",
+          "nodeId": "EXPR_098_N02"
+        },
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_030",
+          "nodeId": "EXPR_098_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_031",
+          "nodeId": "EXPR_098_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_032",
+          "nodeId": "EXPR_098_N05"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "indicatorId": "IND_029",
+            "nodeId": "EXPR_098_N02"
+          },
+          {
+            "indicatorId": "IND_030",
+            "nodeId": "EXPR_098_N03"
+          },
+          {
+            "indicatorId": "IND_031",
+            "nodeId": "EXPR_098_N04"
+          },
+          {
+            "indicatorId": "IND_032",
+            "nodeId": "EXPR_098_N05"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "变动费用 = 刚性费用（变动）+ 营销费用 + 党组织工作经费 + 投资者保护基金。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 99,
+        "draftId": "BR-DRAFT-098",
+        "originalRows": "94、151",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_099",
+      "indicatorId": "IND_037",
+      "applicableSpecificationIds": [
+        "SPEC_IND_037_REVENUE_MONTHLY",
+        "SPEC_IND_037_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/SUBTRACT[1]": {
+          "indicatorId": "IND_002",
+          "nodeId": "EXPR_099_N02"
+        },
+        "ROOT/SUBTRACT[2]": {
+          "indicatorId": "IND_004",
+          "nodeId": "EXPR_099_N03"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "indicatorId": "IND_002",
+            "nodeId": "EXPR_099_N02"
+          },
+          {
+            "indicatorId": "IND_004",
+            "nodeId": "EXPR_099_N03"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "营业利润 = 营业收入 − 营业支出。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 100,
+        "draftId": "BR-DRAFT-099",
+        "originalRows": "103、160",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_100",
+      "indicatorId": "IND_001",
+      "applicableSpecificationIds": [
+        "SPEC_IND_001_REVENUE_MONTHLY",
+        "SPEC_IND_001_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/SUBTRACT[1]/ADD[1]": {
+          "indicatorId": "IND_037",
+          "nodeId": "EXPR_100_N03"
+        },
+        "ROOT/SUBTRACT[1]/ADD[2]": {
+          "indicatorId": "IND_038",
+          "nodeId": "EXPR_100_N04"
+        },
+        "ROOT/SUBTRACT[2]": {
+          "indicatorId": "IND_039",
+          "nodeId": "EXPR_100_N05"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "operator": "ADD",
+            "operands": [
+              {
+                "indicatorId": "IND_037",
+                "nodeId": "EXPR_100_N03"
+              },
+              {
+                "indicatorId": "IND_038",
+                "nodeId": "EXPR_100_N04"
+              }
+            ]
+          },
+          {
+            "indicatorId": "IND_039",
+            "nodeId": "EXPR_100_N05"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "利润总额 = 营业利润 + 营业外收入 − 营业外支出。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 101,
+        "draftId": "BR-DRAFT-100",
+        "originalRows": "106、163",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_101",
+      "indicatorId": "IND_041",
+      "applicableSpecificationIds": [
+        "SPEC_IND_041_REVENUE_MONTHLY",
+        "SPEC_IND_041_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/SUBTRACT[1]": {
+          "indicatorId": "IND_001",
+          "nodeId": "EXPR_101_N02"
+        },
+        "ROOT/SUBTRACT[2]": {
+          "indicatorId": "IND_040",
+          "nodeId": "EXPR_101_N03"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [],
+      "expressionTree": {
+        "operator": "SUBTRACT",
+        "operands": [
+          {
+            "indicatorId": "IND_001",
+            "nodeId": "EXPR_101_N02"
+          },
+          {
+            "indicatorId": "IND_040",
+            "nodeId": "EXPR_101_N03"
+          }
+        ]
+      },
+      "structureStatus": "RECONSTRUCTED_FROM_RECORDED_PATHS",
+      "sourceExpression": "净利润 = 利润总额 − 所得税费用。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 102,
+        "draftId": "BR-DRAFT-101",
+        "originalRows": "108、165",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL"
+    },
+    {
+      "expressionId": "EXPR_102",
+      "indicatorId": "IND_062",
+      "applicableSpecificationIds": [
+        "SPEC_IND_062_REVENUE_MONTHLY",
+        "SPEC_IND_062_REVENUE_YTD"
+      ],
+      "operandPaths": {
+        "ROOT/ADD[2]": {
+          "indicatorId": "IND_059",
+          "nodeId": "EXPR_102_N03"
+        },
+        "ROOT/ADD[3]": {
+          "indicatorId": "IND_057",
+          "nodeId": "EXPR_102_N04"
+        },
+        "ROOT/ADD[4]": {
+          "indicatorId": "IND_058",
+          "nodeId": "EXPR_102_N05"
+        }
+      },
+      "dataInputRefs": [],
+      "unresolvedRefs": [
+        {
+          "unresolvedReferenceId": "UR_002",
+          "nodeId": "EXPR_102_N02"
+        }
+      ],
+      "structureStatus": "UNRESOLVED_OPERANDS",
+      "sourceExpression": "财富管理业务净收入 = 产品销售净收入 + 投顾业务净收入 + 公募基金投顾收入 + 增值服务净收入。",
+      "source": {
+        "workbook": "管会分支指标_BusinessRule原始盘点与拆解草案_v1.xlsx",
+        "sheet": "04_原子规则拆解草案",
+        "row": 103,
+        "draftId": "BR-DRAFT-102",
+        "originalRows": "56、113",
+        "reviewStatus": "待业务确认"
+      },
+      "purpose": "INDICATOR_ACTUAL",
+      "expressionTree": {
+        "operator": "ADD",
+        "operands": [
+          {
+            "unresolvedReferenceId": "UR_002",
+            "nodeId": "EXPR_102_N02"
+          },
+          {
+            "indicatorId": "IND_059",
+            "nodeId": "EXPR_102_N03"
+          },
+          {
+            "indicatorId": "IND_057",
+            "nodeId": "EXPR_102_N04"
+          },
+          {
+            "indicatorId": "IND_058",
+            "nodeId": "EXPR_102_N05"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolvedReferences": [
+    {
+      "unresolvedReferenceId": "UR_001",
+      "sourceTerm": "融资融券业务净收入",
+      "candidateIndicatorIds": [
+        "IND_048",
+        "IND_044"
+      ],
+      "candidateIndicatorNames": [
+        "融资融券业务息差收入",
+        "融资融券利息收入"
+      ],
+      "reason": "与现有“融资融券业务息差收入”“融资融券利息收入”名称不同，需确认具体指向，不能自动合并。",
+      "occurrenceCount": 1,
+      "usages": [
+        {
+          "ruleId": "BR-DRAFT-088",
+          "expressionId": "EXPR_088",
+          "nodeId": "EXPR_088_N03",
+          "relatedIndicatorId": "IND_046"
+        }
+      ]
+    },
+    {
+      "unresolvedReferenceId": "UR_002",
+      "sourceTerm": "产品销售净收入",
+      "candidateIndicatorIds": [
+        "IND_053"
+      ],
+      "candidateIndicatorNames": [
+        "代理销售金融产品收入"
+      ],
+      "reason": "需确认收入构成口径中的“产品销售净收入”与现有指标“代理销售金融产品收入”是否同一概念。",
+      "occurrenceCount": 2,
+      "usages": [
+        {
+          "ruleId": "BR-DRAFT-089",
+          "expressionId": "EXPR_089",
+          "nodeId": "EXPR_089_N02",
+          "relatedIndicatorId": "IND_062"
+        },
+        {
+          "ruleId": "BR-DRAFT-102",
+          "expressionId": "EXPR_102",
+          "nodeId": "EXPR_102_N02",
+          "relatedIndicatorId": "IND_062"
+        }
+      ]
+    },
+    {
+      "unresolvedReferenceId": "UR_003",
+      "sourceTerm": "增置服务净收入",
+      "candidateIndicatorIds": [
+        "IND_058"
+      ],
+      "candidateIndicatorNames": [
+        "增值服务净收入"
+      ],
+      "reason": "与“增值服务净收入”存在文字差异，疑似笔误或历史别名，需业务确认。",
+      "occurrenceCount": 1,
+      "usages": [
+        {
+          "ruleId": "BR-DRAFT-089",
+          "expressionId": "EXPR_089",
+          "nodeId": "EXPR_089_N05",
+          "relatedIndicatorId": "IND_062"
+        }
+      ]
+    },
+    {
+      "unresolvedReferenceId": "UR_004",
+      "sourceTerm": "福利费",
+      "candidateIndicatorIds": [
+        "IND_023"
+      ],
+      "candidateIndicatorNames": [
+        "人工费用福利费"
+      ],
+      "reason": "需确认“福利费”与“人工费用福利费”是否同一概念。",
+      "occurrenceCount": 1,
+      "usages": [
+        {
+          "ruleId": "BR-DRAFT-095",
+          "expressionId": "EXPR_095",
+          "nodeId": "EXPR_095_N03",
+          "relatedIndicatorId": "IND_013"
+        }
+      ]
+    },
+    {
+      "unresolvedReferenceId": "UR_005",
+      "sourceTerm": "补贴",
+      "candidateIndicatorIds": [
+        "IND_022"
+      ],
+      "candidateIndicatorNames": [
+        "职工工资补贴"
+      ],
+      "reason": "需确认“补贴”与“职工工资补贴”是否同一概念。",
+      "occurrenceCount": 1,
+      "usages": [
+        {
+          "ruleId": "BR-DRAFT-096",
+          "expressionId": "EXPR_096",
+          "nodeId": "EXPR_096_N06",
+          "relatedIndicatorId": "IND_014"
+        }
+      ]
+    }
+  ]
+}

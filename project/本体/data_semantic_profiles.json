@@ -1,0 +1,784 @@
+{
+  "schemaVersion": "1.0.0",
+  "profiles": [
+    {
+      "resourceRef": "sim_branch_directory",
+      "businessName": "机构主数据",
+      "businessMeaning": "机构身份及上下级关系",
+      "recordGrain": "单个机构",
+      "businessObjects": [
+        "机构",
+        "分公司",
+        "总公司"
+      ],
+      "semanticTerms": [
+        "机构编码",
+        "机构名称",
+        "机构层级"
+      ],
+      "fieldAnnotations": {
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "branch_name": [
+          "机构名称",
+          "分公司名称"
+        ],
+        "organization_level": [
+          "机构层级"
+        ],
+        "parent_branch_code": [
+          "上级机构编码"
+        ]
+      },
+      "dataConstraints": [
+        "机构名称可能重名，实际身份需要核验编码。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "branch_name",
+          "role": "DISPLAY_NAME",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "organization_level",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "parent_branch_code",
+          "role": "PARENT_ID",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_brokerage_trade",
+      "businessName": "经纪交易明细",
+      "businessMeaning": "证券成交业务流水",
+      "recordGrain": "单笔成交记录",
+      "businessObjects": [
+        "交易",
+        "客户",
+        "机构",
+        "证券",
+        "市场"
+      ],
+      "semanticTerms": [
+        "成交金额",
+        "交易量",
+        "经纪业务",
+        "股基交易",
+        "证券交易"
+      ],
+      "fieldAnnotations": {
+        "trade_id": [
+          "交易编号"
+        ],
+        "trade_date": [
+          "交易日期",
+          "成交日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "customer_id": [
+          "客户身份",
+          "客户编号"
+        ],
+        "market_code": [
+          "交易市场",
+          "市场编码"
+        ],
+        "security_code": [
+          "证券编码"
+        ],
+        "security_type": [
+          "证券类别",
+          "证券类型"
+        ],
+        "side": [
+          "买卖方向"
+        ],
+        "trade_amount": [
+          "交易金额",
+          "成交金额",
+          "交易量",
+          "股基交易量"
+        ],
+        "currency_code": [
+          "币种"
+        ]
+      },
+      "dataConstraints": [
+        "交易金额为正数，买卖方向不是金额符号。",
+        "证券类别粒度不足以区分A股、B股及货币基金；市场份额计数口径需验证。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "trade_id",
+          "role": "RECORD_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "trade_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "market_code",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "security_code",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "security_type",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "side",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "trade_amount",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "currency_code",
+          "role": "UNIT",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_market_turnover",
+      "businessName": "市场成交量",
+      "businessMeaning": "市场每日分类成交量观测",
+      "recordGrain": "市场、日期、证券大类",
+      "businessObjects": [
+        "市场",
+        "证券"
+      ],
+      "semanticTerms": [
+        "市场成交量",
+        "市场交易量",
+        "沪深市场",
+        "股基交易量"
+      ],
+      "fieldAnnotations": {
+        "market_code": [
+          "市场编码",
+          "交易市场"
+        ],
+        "trade_date": [
+          "交易日期"
+        ],
+        "security_type": [
+          "证券类别",
+          "证券类型"
+        ],
+        "turnover_amount": [
+          "市场成交量",
+          "市场交易量",
+          "股基交易量"
+        ],
+        "currency_code": [
+          "币种"
+        ],
+        "turnover_basis": [
+          "市场成交量口径",
+          "计数口径"
+        ]
+      },
+      "dataConstraints": [
+        "市场级事实不能按机构过滤。",
+        "市场单边成交口径不能未经验证与分支机构成交量直接相除。",
+        "证券类别仅大类。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "MARKET",
+      "fieldRoles": [
+        {
+          "fieldName": "market_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "trade_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "security_type",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "turnover_amount",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "currency_code",
+          "role": "UNIT",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "turnover_basis",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_financial_posting",
+      "businessName": "财务记账流水",
+      "businessMeaning": "财务会计科目借贷发生额",
+      "recordGrain": "单条会计记账流水",
+      "businessObjects": [
+        "机构",
+        "会计科目",
+        "业务条线"
+      ],
+      "semanticTerms": [
+        "财务收入",
+        "费用",
+        "会计科目",
+        "佣金收入",
+        "代销收入",
+        "利息收入",
+        "投顾收入",
+        "托管收入",
+        "业务损益"
+      ],
+      "fieldAnnotations": {
+        "posting_id": [
+          "记账流水编号"
+        ],
+        "posting_date": [
+          "记账日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "account_code": [
+          "科目编码"
+        ],
+        "account_name": [
+          "科目名称",
+          "收入类别",
+          "费用类别"
+        ],
+        "business_line_code": [
+          "业务条线"
+        ],
+        "debit_amount": [
+          "借方金额",
+          "费用金额"
+        ],
+        "credit_amount": [
+          "贷方金额",
+          "收入金额"
+        ],
+        "currency_code": [
+          "币种"
+        ],
+        "source_document_no": [
+          "原始凭证编号"
+        ]
+      },
+      "dataConstraints": [
+        "借贷方向和收入费用认定须核验会计科目，不能将贷方金额直接当作净收入。",
+        "不是完整总账。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "posting_id",
+          "role": "RECORD_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "posting_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "account_code",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "account_name",
+          "role": "DISPLAY_NAME",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "business_line_code",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "debit_amount",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "credit_amount",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "currency_code",
+          "role": "UNIT",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "source_document_no",
+          "role": "PROVENANCE_ID",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_product_sale",
+      "businessName": "产品销售流水",
+      "businessMeaning": "金融产品认申赎交易记录",
+      "recordGrain": "单笔产品交易",
+      "businessObjects": [
+        "机构",
+        "客户",
+        "金融产品"
+      ],
+      "semanticTerms": [
+        "产品销售",
+        "公募产品销售",
+        "私募产品销售",
+        "产品购买",
+        "认购",
+        "申购",
+        "赎回"
+      ],
+      "fieldAnnotations": {
+        "sale_id": [
+          "销售流水编号"
+        ],
+        "transaction_date": [
+          "交易日期",
+          "销售日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "customer_id": [
+          "客户身份",
+          "客户编号"
+        ],
+        "product_code": [
+          "产品编码"
+        ],
+        "product_category": [
+          "产品类别",
+          "产品类型"
+        ],
+        "transaction_type": [
+          "交易类型",
+          "认申赎类型"
+        ],
+        "transaction_status": [
+          "交易状态",
+          "完成状态"
+        ],
+        "transaction_amount": [
+          "销售金额",
+          "销售额",
+          "产品交易金额"
+        ],
+        "currency_code": [
+          "币种"
+        ]
+      },
+      "dataConstraints": [
+        "销售金额不是代销收入。",
+        "认申赎及完成状态需要按目标口径筛选。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "sale_id",
+          "role": "RECORD_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "transaction_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "product_code",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "product_category",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "transaction_type",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "transaction_status",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "transaction_amount",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "currency_code",
+          "role": "UNIT",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_customer_snapshot",
+      "businessName": "客户快照",
+      "businessMeaning": "客户在机构的时点状态观测",
+      "recordGrain": "日期、机构、客户",
+      "businessObjects": [
+        "机构",
+        "客户"
+      ],
+      "semanticTerms": [
+        "客户数量",
+        "客户结构",
+        "客户增长",
+        "客户状态",
+        "客户快照"
+      ],
+      "fieldAnnotations": {
+        "snapshot_date": [
+          "统计时点",
+          "快照日期",
+          "期初日期",
+          "期末日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "customer_id": [
+          "客户身份",
+          "客户编号",
+          "客户数"
+        ],
+        "customer_type": [
+          "客户类型",
+          "客户类别"
+        ],
+        "customer_status": [
+          "客户状态"
+        ]
+      },
+      "dataConstraints": [
+        "客户身份和账户身份不同，跨机构去重需单独验证。",
+        "时点快照不能直接当作开户事件。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "snapshot_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_type",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_status",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_customer_event",
+      "businessName": "客户账户事件",
+      "businessMeaning": "客户账户开户销户等事件流水",
+      "recordGrain": "单次账户事件",
+      "businessObjects": [
+        "机构",
+        "客户",
+        "账户"
+      ],
+      "semanticTerms": [
+        "开户",
+        "销户",
+        "新增客户",
+        "账户事件",
+        "信用开户"
+      ],
+      "fieldAnnotations": {
+        "event_id": [
+          "事件编号"
+        ],
+        "event_date": [
+          "事件日期",
+          "开户日期",
+          "销户日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "customer_id": [
+          "客户身份",
+          "客户编号"
+        ],
+        "account_id": [
+          "账户身份",
+          "账户编号"
+        ],
+        "account_type": [
+          "账户类型"
+        ],
+        "event_type": [
+          "事件类型",
+          "开户销户类型"
+        ],
+        "channel_code": [
+          "渠道编码"
+        ],
+        "event_status": [
+          "事件状态"
+        ]
+      },
+      "dataConstraints": [
+        "事件次数不等于去重客户数。",
+        "开户、销户及渠道状态需按业务规则筛选。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "event_id",
+          "role": "RECORD_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "event_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "account_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "account_type",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "event_type",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "channel_code",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "event_status",
+          "role": "QUALIFIER",
+          "expectedType": "TEXT"
+        }
+      ]
+    },
+    {
+      "resourceRef": "sim_asset_snapshot",
+      "businessName": "资产持仓快照",
+      "businessMeaning": "客户独立资产持仓的时点市值",
+      "recordGrain": "日期、机构、客户、资产项",
+      "businessObjects": [
+        "机构",
+        "客户",
+        "资产",
+        "产品"
+      ],
+      "semanticTerms": [
+        "客户资产",
+        "资产规模",
+        "期初资产",
+        "期末资产",
+        "资产增长",
+        "产品保有规模"
+      ],
+      "fieldAnnotations": {
+        "snapshot_date": [
+          "统计时点",
+          "快照日期",
+          "期初日期",
+          "期末日期"
+        ],
+        "branch_code": [
+          "机构编码",
+          "分公司编码"
+        ],
+        "customer_id": [
+          "客户身份",
+          "客户编号"
+        ],
+        "asset_item_id": [
+          "资产项编号",
+          "持仓编号"
+        ],
+        "asset_category": [
+          "资产类别",
+          "资产分类"
+        ],
+        "product_code": [
+          "产品编码"
+        ],
+        "market_value": [
+          "客户资产市值",
+          "资产市值",
+          "期初资产",
+          "期末资产",
+          "客户资产",
+          "资产规模",
+          "产品保有规模"
+        ],
+        "currency_code": [
+          "币种"
+        ]
+      },
+      "dataConstraints": [
+        "仅可汇总不重叠叶级资产项；缺失快照不是零余额。",
+        "本地数据为月末快照，不能计算真实日均资产。"
+      ],
+      "version": "1.0.0",
+      "subjectScope": "BRANCH",
+      "fieldRoles": [
+        {
+          "fieldName": "snapshot_date",
+          "role": "TIME",
+          "expectedType": "TEMPORAL"
+        },
+        {
+          "fieldName": "branch_code",
+          "role": "SUBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "customer_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "asset_item_id",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "asset_category",
+          "role": "DIMENSION",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "product_code",
+          "role": "OBJECT_ID",
+          "expectedType": "TEXT"
+        },
+        {
+          "fieldName": "market_value",
+          "role": "MEASURE",
+          "expectedType": "NUMERIC"
+        },
+        {
+          "fieldName": "currency_code",
+          "role": "UNIT",
+          "expectedType": "TEXT"
+        }
+      ]
+    }
+  ]
+}

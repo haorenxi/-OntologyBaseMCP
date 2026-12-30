@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/indicator_specifications.schema.v1.4.json",
+  "title": "IndicatorSpecification Schema v1.4",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "modelingPolicy",
+    "statistics",
+    "specifications"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "datasetId": {
+      "const": "indicator_specifications"
+    },
+    "title": {
+      "type": "string"
+    },
+    "modelingPolicy": {
+      "type": "object"
+    },
+    "enumerations": {
+      "type": "object"
+    },
+    "statistics": {
+      "type": "object"
+    },
+    "specifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/specification"
+      },
+      "minItems": 1
+    },
+    "unboundBusinessRuleCandidates": {
+      "type": "array"
+    },
+    "businessReviewRegister": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "specification": {
+      "type": "object",
+      "required": [
+        "specificationId",
+        "indicatorId",
+        "indicatorName",
+        "specificationType",
+        "businessScenario",
+        "organizationScope",
+        "timeGranularity",
+        "periodType",
+        "updateFrequency"
+      ],
+      "properties": {
+        "specificationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "indicatorId": {
+          "type": "string",
+          "pattern": "^IND_[0-9]{3}$"
+        },
+        "indicatorName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specificationType": {
+          "enum": [
+            "ASSESSMENT",
+            "REVENUE_COMPOSITION"
+          ]
+        },
+        "businessScenario": {
+          "type": "string"
+        },
+        "organizationScope": {
+          "type": "object",
+          "properties": {
+            "levels": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "BRANCH",
+                  "BUSINESS_DEPARTMENT"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "levels"
+          ],
+          "additionalProperties": false
+        },
+        "timeGranularity": {
+          "enum": [
+            "MONTHLY",
+            "ANNUAL"
+          ]
+        },
+        "periodType": {
+          "enum": [
+            "CURRENT_MONTH",
+            "YEAR_TO_DATE",
+            "ANNUAL_ASSESSMENT",
+            "ANNUAL_AVERAGE",
+            "ANNUAL_NET_CHANGE",
+            "ANNUAL_NEW_COUNT",
+            "THREE_YEAR_AVERAGE",
+            "UNCONFIRMED"
+          ]
+        },
+        "updateFrequency": {
+          "enum": [
+            "MONTHLY"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

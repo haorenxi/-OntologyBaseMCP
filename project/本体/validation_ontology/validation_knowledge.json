@@ -1,0 +1,1010 @@
+{
+  "ontologyVersion": "1.0.0",
+  "status": "DEVELOPMENT_BASELINE",
+  "ValidationTargetType": [
+    {
+      "targetTypeId": "VT01",
+      "name": "知识声明",
+      "description": "关于本体概念、属性、关系、规则或公式的事实声明"
+    },
+    {
+      "targetTypeId": "VT02",
+      "name": "推理声明",
+      "description": "基于业务知识或事实提出的逻辑推导、解释或假设"
+    },
+    {
+      "targetTypeId": "VT03",
+      "name": "计算结果",
+      "description": "关于指标实际值、计算过程或比较结果的声明"
+    },
+    {
+      "targetTypeId": "VT04",
+      "name": "数据使用",
+      "description": "关于物理来源、事实粒度、统计主体或数据口径的声明"
+    },
+    {
+      "targetTypeId": "VT05",
+      "name": "业务结论",
+      "description": "面向用户的综合业务判断、评价方向、建议或回答"
+    }
+  ],
+  "ValidationCriterion": [
+    {
+      "criterionId": "VC01",
+      "name": "意图一致性",
+      "description": "回答与用户的实际问题及授权范围一致"
+    },
+    {
+      "criterionId": "VC02",
+      "name": "知识准确性",
+      "description": "引用的本体实体、公式和业务规则准确且能定位"
+    },
+    {
+      "criterionId": "VC03",
+      "name": "关系语义正确性",
+      "description": "正确使用关系的类型、方向、端点和业务含义"
+    },
+    {
+      "criterionId": "VC04",
+      "name": "推理合理性",
+      "description": "推导前提充分，结论不超出已有证据"
+    },
+    {
+      "criterionId": "VC05",
+      "name": "业务口径一致性",
+      "description": "统计场景、主体、期间、粒度和适用条件相兼容"
+    },
+    {
+      "criterionId": "VC06",
+      "name": "证据充分性",
+      "description": "关键声明具备与声明类型相符的可核验证据"
+    },
+    {
+      "criterionId": "VC07",
+      "name": "知识利用充分性",
+      "description": "覆盖与用户目的直接相关的重要业务知识，保留覆盖范围"
+    },
+    {
+      "criterionId": "VC08",
+      "name": "业务表达质量",
+      "description": "回答明确、简洁、对业务使用有帮助"
+    }
+  ],
+  "ValidationRule": [
+    {
+      "ruleId": "V01",
+      "ruleName": "用户需求一致性校验",
+      "ruleDescription": "核对回答是否处理用户实际问题，不应自行扩展为取数、评分、预测或其他未请求任务。",
+      "applicabilityExpression": {
+        "anyOfSignals": []
+      },
+      "validationMethod": "SEMANTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V02",
+      "ruleName": "分析范围与任务一致性校验",
+      "ruleDescription": "区分知识探索、公式分解及数值任务；机构、期间、对比范围与用户明确范围保持一致。知识分析不能因为无关执行条件而阻塞。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasScopeOrComparison",
+          "hasOpenBusinessAnalysis",
+          "hasNumericResultClaim"
+        ]
+      },
+      "validationMethod": "HYBRID",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V03",
+      "ruleName": "本体实体真实性校验",
+      "ruleDescription": "对结构化实体引用核对类型、身份、来源及存在性。未在部分召回范围内发现不等于实体不存在；自由文本需先抽取声明。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasKnowledgeClaim"
+        ]
+      },
+      "validationMethod": "DETERMINISTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V04",
+      "ruleName": "公式与业务规则引用校验",
+      "ruleDescription": "核对实际公式、规则与适用规格、主辅角色、文本参数及状态，禁止拿其他口径公式代替；待确认登记不得冒充官方确认。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasFormulaOrRuleClaim"
+        ]
+      },
+      "validationMethod": "DETERMINISTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V05",
+      "ruleName": "关系类型与方向校验",
+      "ruleDescription": "核对结构化关系类型、端点、方向和实际属性；主次归属、计算依赖、数据候选须按其本来语义表达。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasRelationClaim"
+        ]
+      },
+      "validationMethod": "DETERMINISTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V06",
+      "ruleName": "相关关系与因果关系区分",
+      "ruleDescription": "归属、共现、相关和公式依赖不单独证明真实经营因果。无独立证据时只允许标注为假设或待验证线索；将不足依据宣称为因果属推理错误。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasCausalClaim"
+        ]
+      },
+      "validationMethod": "HYBRID",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V07",
+      "ruleName": "推理前提完整性校验",
+      "ruleDescription": "依据具体业务关系核对必要前提，涉及多变量变化必须说明相关其他条件；不得将局部成立推为全局必然成立。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasDerivedJudgment"
+        ]
+      },
+      "validationMethod": "SEMANTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V08",
+      "ruleName": "结论与依据一致性校验",
+      "ruleDescription": "检验结论力度是否超出引用知识、计算或业务事实。区别已核验事实、解释、假设与限制，禁止把引用有效等同于文字推理成立。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasDerivedJudgment",
+          "hasMaterialConclusion"
+        ]
+      },
+      "validationMethod": "SEMANTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V09",
+      "ruleName": "统计规格兼容性校验",
+      "ruleDescription": "核对业务场景、期间、机构层级、计算角色与单位等适用性。不同规格可作为并列知识观察，不得未经兼容性证明直接拼接、加总或进行数值比较。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasScopeOrComparison",
+          "hasFormulaOrRuleClaim",
+          "hasNumericResultClaim"
+        ]
+      },
+      "validationMethod": "HYBRID",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V10",
+      "ruleName": "数据粒度与统计主体一致性校验",
+      "ruleDescription": "核对事实粒度、统计主体与资源语义，市场事实不得误按机构过滤；缺少事实口径或粒度证据时不能宣称已经验证。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasDataUsage",
+          "hasNumericResultClaim"
+        ]
+      },
+      "validationMethod": "HYBRID",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V11",
+      "ruleName": "结论证据关联校验",
+      "ruleDescription": "核验关键结论证据引用存在、版本及任务关联正确。未保存结论记录时应说明缺口，不得伪造证据；知识结论不要求实际数值证据。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasMaterialConclusion"
+        ]
+      },
+      "validationMethod": "DETERMINISTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V12",
+      "ruleName": "实际数值与执行证据一致性校验",
+      "ruleDescription": "核对声明的实际数值与成功任务归档的数值、单位、机构、期间、数据性质一致；未执行或失败不能发布实际值。明确假设示例不视为实际数值。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasNumericResultClaim"
+        ]
+      },
+      "validationMethod": "DETERMINISTIC",
+      "severity": "HIGH",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V13",
+      "ruleName": "关键业务知识覆盖校验",
+      "ruleDescription": "检验是否遗漏与用户问题直接相关的重要业务领域、指标、关系或约束。依据检索覆盖提出必要补充，不默认要求遍历所有本体。",
+      "applicabilityExpression": {
+        "anyOfSignals": [
+          "hasOpenBusinessAnalysis"
+        ]
+      },
+      "validationMethod": "SEMANTIC",
+      "severity": "MEDIUM",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    },
+    {
+      "ruleId": "V14",
+      "ruleName": "业务回答有效性校验",
+      "ruleDescription": "优先回答业务结论与关键依据，明确真正影响判断的限制；不默认展示底层ID、哈希、全量状态与无关审核程序。",
+      "applicabilityExpression": {
+        "anyOfSignals": []
+      },
+      "validationMethod": "SEMANTIC",
+      "severity": "MEDIUM",
+      "ruleVersion": "1.0.0",
+      "lifecycleStatus": "ACTIVE"
+    }
+  ],
+  "EvidenceRequirement": [
+    {
+      "evidenceRequirementId": "VE01",
+      "name": "用户问题及分析意图",
+      "description": "原问题、实际要求与明确范围；不把模型推断当作用户确认。",
+      "sourceKind": "USER_INTENT",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [
+        "G3"
+      ],
+      "sectionHints": [
+        "intent"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE02",
+      "name": "真实本体实体及定义",
+      "description": "使用实体身份、版本、真实字段及来源，不能由名字相似直接认定实体相同。",
+      "sourceKind": "ONTOLOGY",
+      "entityTypeRefs": [
+        "BusinessDomain",
+        "IndicatorConcept",
+        "IndicatorSpecification",
+        "BusinessRule",
+        "CalculationExpression",
+        "CalculationDataInput",
+        "DataSource",
+        "SpecificationSourceBinding",
+        "OperandSpecificationBinding"
+      ],
+      "relationTypeRefs": [],
+      "protocolRefs": [
+        "G2",
+        "G3"
+      ],
+      "sectionHints": [
+        "nodes",
+        "matches"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE03",
+      "name": "公式、规则及适用规格",
+      "description": "必须定位对应统计规格、主辅角色、操作数及规则状态，不自行补全缺失公式。",
+      "sourceKind": "ONTOLOGY",
+      "entityTypeRefs": [
+        "IndicatorSpecification",
+        "BusinessRule",
+        "CalculationExpression",
+        "CalculationDataInput",
+        "OperandSpecificationBinding"
+      ],
+      "relationTypeRefs": [
+        "APPLIES_TO",
+        "FORMALIZED_BY",
+        "USES_EXPRESSION",
+        "USES_INPUT",
+        "USES_INDICATOR",
+        "HAS_OPERAND_BINDING",
+        "BINDS_OPERAND_OF",
+        "TARGETS_SPECIFICATION"
+      ],
+      "protocolRefs": [
+        "G2",
+        "G3"
+      ],
+      "sectionHints": [
+        "edges",
+        "proposals"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE04",
+      "name": "关系类型、端点及属性",
+      "description": "使用真实边及语义定义；已归档子图的部分覆盖不能作为全图不存在的证明。",
+      "sourceKind": "ONTOLOGY",
+      "entityTypeRefs": [
+        "BusinessDomain",
+        "IndicatorConcept",
+        "IndicatorSpecification",
+        "DataSource"
+      ],
+      "relationTypeRefs": [
+        "BELONGS_TO",
+        "HAS_SPECIFICATION",
+        "USES_EXPRESSION",
+        "USES_INDICATOR",
+        "USES_INPUT",
+        "BOUND_TO",
+        "HAS_SOURCE_BINDING",
+        "HAS_INDICATOR_RESOURCE_CONTEXT",
+        "HAS_DOMAIN_RESOURCE_CONTEXT",
+        "HAS_SPECIFICATION_RESOURCE_CANDIDATE"
+      ],
+      "protocolRefs": [
+        "G2",
+        "G3",
+        "I5"
+      ],
+      "sectionHints": [
+        "edges",
+        "proposals"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE05",
+      "name": "足以支持因果声明的业务证据",
+      "description": "归属、共现、公式依赖或相关性不单独证明真实经营因果。当前本体无通用因果识别证据，需独立适当的业务证据；缺失时降为假设。",
+      "sourceKind": "EXTERNAL_BUSINESS_EVIDENCE",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [],
+      "sectionHints": []
+    },
+    {
+      "evidenceRequirementId": "VE06",
+      "name": "统计规格及上下文",
+      "description": "实际统计业务场景、主体、期间及粒度；未确认口径不能被隐式混用。",
+      "sourceKind": "ONTOLOGY_AND_CONTEXT",
+      "entityTypeRefs": [
+        "IndicatorSpecification",
+        "OperandSpecificationBinding"
+      ],
+      "relationTypeRefs": [
+        "HAS_SPECIFICATION",
+        "HAS_OPERAND_BINDING",
+        "TARGETS_SPECIFICATION"
+      ],
+      "protocolRefs": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "sectionHints": [
+        "nodes",
+        "intent",
+        "summary"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE07",
+      "name": "数据资源与事实定义",
+      "description": "结构候选不等于已确认口径或实际事实值；必要时依据资源画像、临时定义及计划证据检查。",
+      "sourceKind": "RESOURCE_METADATA",
+      "entityTypeRefs": [
+        "DataSource",
+        "CalculationDataInput",
+        "SpecificationSourceBinding",
+        "IndicatorSpecification"
+      ],
+      "relationTypeRefs": [
+        "BOUND_TO",
+        "HAS_SOURCE_BINDING",
+        "HAS_SPECIFICATION_RESOURCE_CANDIDATE"
+      ],
+      "protocolRefs": [
+        "I2",
+        "G4"
+      ],
+      "sectionHints": [
+        "resourceEvidenceIds",
+        "factRecipes"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE08",
+      "name": "实际执行及计算证据",
+      "description": "必须查一致历史任务、原值、单位、数据范围、主体、期间与执行状态，不重新执行以填补历史证据。",
+      "sourceKind": "EXECUTION_ARCHIVE",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [
+        "G5"
+      ],
+      "sectionHints": [
+        "tasks",
+        "calculation",
+        "facts",
+        "access"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE09",
+      "name": "分析方向与结论依据",
+      "description": "已核验的结构断言、结论引用及模型判断分开；引用有效并不证明自由文本正确。",
+      "sourceKind": "CONCLUSION_ARCHIVE",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [
+        "G3",
+        "I4.3"
+      ],
+      "sectionHints": [
+        "proposals",
+        "semantic",
+        "conclusion"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE10",
+      "name": "检索范围与知识缺口",
+      "description": "仅对已召回范围提出覆盖判断；必要时建议定向补充，不要求穷尽本体。",
+      "sourceKind": "RETRIEVAL_COVERAGE",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [
+        "G2",
+        "G3",
+        "I5"
+      ],
+      "sectionHints": [
+        "coverage",
+        "knowledgeGaps",
+        "retrievals"
+      ]
+    },
+    {
+      "evidenceRequirementId": "VE11",
+      "name": "待校验回答",
+      "description": "用户可见初步回答、声明及限定条件；用于独立语义判断，不是自身事实证明。",
+      "sourceKind": "ANSWER_TEXT",
+      "entityTypeRefs": [],
+      "relationTypeRefs": [],
+      "protocolRefs": [],
+      "sectionHints": []
+    }
+  ],
+  "relations": {
+    "evaluatedBy": [
+      {
+        "from": "VT01",
+        "to": "VC01"
+      },
+      {
+        "from": "VT01",
+        "to": "VC02"
+      },
+      {
+        "from": "VT01",
+        "to": "VC03"
+      },
+      {
+        "from": "VT01",
+        "to": "VC05"
+      },
+      {
+        "from": "VT01",
+        "to": "VC06"
+      },
+      {
+        "from": "VT02",
+        "to": "VC01"
+      },
+      {
+        "from": "VT02",
+        "to": "VC02"
+      },
+      {
+        "from": "VT02",
+        "to": "VC03"
+      },
+      {
+        "from": "VT02",
+        "to": "VC04"
+      },
+      {
+        "from": "VT02",
+        "to": "VC05"
+      },
+      {
+        "from": "VT02",
+        "to": "VC06"
+      },
+      {
+        "from": "VT03",
+        "to": "VC01"
+      },
+      {
+        "from": "VT03",
+        "to": "VC02"
+      },
+      {
+        "from": "VT03",
+        "to": "VC04"
+      },
+      {
+        "from": "VT03",
+        "to": "VC05"
+      },
+      {
+        "from": "VT03",
+        "to": "VC06"
+      },
+      {
+        "from": "VT04",
+        "to": "VC01"
+      },
+      {
+        "from": "VT04",
+        "to": "VC02"
+      },
+      {
+        "from": "VT04",
+        "to": "VC05"
+      },
+      {
+        "from": "VT04",
+        "to": "VC06"
+      },
+      {
+        "from": "VT05",
+        "to": "VC01"
+      },
+      {
+        "from": "VT05",
+        "to": "VC02"
+      },
+      {
+        "from": "VT05",
+        "to": "VC03"
+      },
+      {
+        "from": "VT05",
+        "to": "VC04"
+      },
+      {
+        "from": "VT05",
+        "to": "VC05"
+      },
+      {
+        "from": "VT05",
+        "to": "VC06"
+      },
+      {
+        "from": "VT05",
+        "to": "VC07"
+      },
+      {
+        "from": "VT05",
+        "to": "VC08"
+      }
+    ],
+    "formalizedBy": [
+      {
+        "from": "VC01",
+        "to": "V01"
+      },
+      {
+        "from": "VC01",
+        "to": "V02"
+      },
+      {
+        "from": "VC02",
+        "to": "V03"
+      },
+      {
+        "from": "VC02",
+        "to": "V04"
+      },
+      {
+        "from": "VC03",
+        "to": "V05"
+      },
+      {
+        "from": "VC03",
+        "to": "V06"
+      },
+      {
+        "from": "VC04",
+        "to": "V07"
+      },
+      {
+        "from": "VC04",
+        "to": "V08"
+      },
+      {
+        "from": "VC05",
+        "to": "V09"
+      },
+      {
+        "from": "VC05",
+        "to": "V10"
+      },
+      {
+        "from": "VC06",
+        "to": "V11"
+      },
+      {
+        "from": "VC06",
+        "to": "V12"
+      },
+      {
+        "from": "VC07",
+        "to": "V13"
+      },
+      {
+        "from": "VC08",
+        "to": "V14"
+      }
+    ],
+    "appliesTo": [
+      {
+        "from": "V01",
+        "to": "VT01"
+      },
+      {
+        "from": "V01",
+        "to": "VT02"
+      },
+      {
+        "from": "V01",
+        "to": "VT03"
+      },
+      {
+        "from": "V01",
+        "to": "VT04"
+      },
+      {
+        "from": "V01",
+        "to": "VT05"
+      },
+      {
+        "from": "V02",
+        "to": "VT01"
+      },
+      {
+        "from": "V02",
+        "to": "VT02"
+      },
+      {
+        "from": "V02",
+        "to": "VT03"
+      },
+      {
+        "from": "V02",
+        "to": "VT04"
+      },
+      {
+        "from": "V02",
+        "to": "VT05"
+      },
+      {
+        "from": "V03",
+        "to": "VT01"
+      },
+      {
+        "from": "V03",
+        "to": "VT02"
+      },
+      {
+        "from": "V03",
+        "to": "VT03"
+      },
+      {
+        "from": "V03",
+        "to": "VT04"
+      },
+      {
+        "from": "V03",
+        "to": "VT05"
+      },
+      {
+        "from": "V04",
+        "to": "VT01"
+      },
+      {
+        "from": "V04",
+        "to": "VT02"
+      },
+      {
+        "from": "V04",
+        "to": "VT03"
+      },
+      {
+        "from": "V04",
+        "to": "VT05"
+      },
+      {
+        "from": "V05",
+        "to": "VT01"
+      },
+      {
+        "from": "V05",
+        "to": "VT02"
+      },
+      {
+        "from": "V05",
+        "to": "VT05"
+      },
+      {
+        "from": "V06",
+        "to": "VT02"
+      },
+      {
+        "from": "V06",
+        "to": "VT05"
+      },
+      {
+        "from": "V07",
+        "to": "VT02"
+      },
+      {
+        "from": "V07",
+        "to": "VT03"
+      },
+      {
+        "from": "V07",
+        "to": "VT05"
+      },
+      {
+        "from": "V08",
+        "to": "VT02"
+      },
+      {
+        "from": "V08",
+        "to": "VT03"
+      },
+      {
+        "from": "V08",
+        "to": "VT05"
+      },
+      {
+        "from": "V09",
+        "to": "VT01"
+      },
+      {
+        "from": "V09",
+        "to": "VT02"
+      },
+      {
+        "from": "V09",
+        "to": "VT03"
+      },
+      {
+        "from": "V09",
+        "to": "VT04"
+      },
+      {
+        "from": "V09",
+        "to": "VT05"
+      },
+      {
+        "from": "V10",
+        "to": "VT03"
+      },
+      {
+        "from": "V10",
+        "to": "VT04"
+      },
+      {
+        "from": "V10",
+        "to": "VT05"
+      },
+      {
+        "from": "V11",
+        "to": "VT01"
+      },
+      {
+        "from": "V11",
+        "to": "VT02"
+      },
+      {
+        "from": "V11",
+        "to": "VT03"
+      },
+      {
+        "from": "V11",
+        "to": "VT04"
+      },
+      {
+        "from": "V11",
+        "to": "VT05"
+      },
+      {
+        "from": "V12",
+        "to": "VT03"
+      },
+      {
+        "from": "V12",
+        "to": "VT05"
+      },
+      {
+        "from": "V13",
+        "to": "VT05"
+      },
+      {
+        "from": "V14",
+        "to": "VT05"
+      }
+    ],
+    "requiresEvidence": [
+      {
+        "from": "V01",
+        "to": "VE01",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V01",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V02",
+        "to": "VE01",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V02",
+        "to": "VE06",
+        "whenAnySignals": [
+          "hasScopeOrComparison",
+          "hasNumericResultClaim"
+        ]
+      },
+      {
+        "from": "V02",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V03",
+        "to": "VE02",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V04",
+        "to": "VE03",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V04",
+        "to": "VE06",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V05",
+        "to": "VE04",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V06",
+        "to": "VE04",
+        "whenAnySignals": [
+          "hasKnowledgeClaim",
+          "hasRelationClaim"
+        ]
+      },
+      {
+        "from": "V06",
+        "to": "VE05",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V06",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V07",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V07",
+        "to": "VE09",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V08",
+        "to": "VE09",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V08",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V09",
+        "to": "VE06",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V10",
+        "to": "VE06",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V10",
+        "to": "VE07",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V11",
+        "to": "VE09",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V12",
+        "to": "VE08",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V13",
+        "to": "VE01",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V13",
+        "to": "VE10",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V13",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V14",
+        "to": "VE01",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V14",
+        "to": "VE11",
+        "whenAnySignals": []
+      },
+      {
+        "from": "V07",
+        "to": "VE03",
+        "whenAnySignals": [
+          "hasFormulaOrRuleClaim"
+        ]
+      }
+    ]
+  }
+}

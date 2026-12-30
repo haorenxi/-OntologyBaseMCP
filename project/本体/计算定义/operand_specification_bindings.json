@@ -1,0 +1,2828 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "operand_specification_bindings",
+  "bindings": [
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_MONTHLY__EXPR_100__EXPR_100_N03",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N03",
+      "targetIndicatorId": "IND_037",
+      "targetSpecificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_037_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_MONTHLY__EXPR_100__EXPR_100_N04",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N04",
+      "targetIndicatorId": "IND_038",
+      "targetSpecificationId": "SPEC_IND_038_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_038_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_038_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_MONTHLY__EXPR_100__EXPR_100_N05",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N05",
+      "targetIndicatorId": "IND_039",
+      "targetSpecificationId": "SPEC_IND_039_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_039_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_039_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_YTD__EXPR_100__EXPR_100_N03",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_YTD",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N03",
+      "targetIndicatorId": "IND_037",
+      "targetSpecificationId": "SPEC_IND_037_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_037_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_YTD__EXPR_100__EXPR_100_N04",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_YTD",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N04",
+      "targetIndicatorId": "IND_038",
+      "targetSpecificationId": "SPEC_IND_038_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_038_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_038_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_001_REVENUE_YTD__EXPR_100__EXPR_100_N05",
+      "ownerSpecificationId": "SPEC_IND_001_REVENUE_YTD",
+      "expressionId": "EXPR_100",
+      "nodeId": "EXPR_100_N05",
+      "targetIndicatorId": "IND_039",
+      "targetSpecificationId": "SPEC_IND_039_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_039_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_039_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-100",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_MONTHLY__EXPR_091__EXPR_091_N02",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N02",
+      "targetIndicatorId": "IND_005",
+      "targetSpecificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_005_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_MONTHLY__EXPR_091__EXPR_091_N03",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N03",
+      "targetIndicatorId": "IND_008",
+      "targetSpecificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_008_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_MONTHLY__EXPR_091__EXPR_091_N04",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N04",
+      "targetIndicatorId": "IND_034",
+      "targetSpecificationId": "SPEC_IND_034_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_034_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_034_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_MONTHLY__EXPR_091__EXPR_091_N05",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N05",
+      "targetIndicatorId": "IND_035",
+      "targetSpecificationId": "SPEC_IND_035_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_035_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_035_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_MONTHLY__EXPR_091__EXPR_091_N06",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N06",
+      "targetIndicatorId": "IND_036",
+      "targetSpecificationId": "SPEC_IND_036_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_036_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_036_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_YTD__EXPR_091__EXPR_091_N02",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N02",
+      "targetIndicatorId": "IND_005",
+      "targetSpecificationId": "SPEC_IND_005_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_005_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_YTD__EXPR_091__EXPR_091_N03",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N03",
+      "targetIndicatorId": "IND_008",
+      "targetSpecificationId": "SPEC_IND_008_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_008_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_YTD__EXPR_091__EXPR_091_N04",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N04",
+      "targetIndicatorId": "IND_034",
+      "targetSpecificationId": "SPEC_IND_034_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_034_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_034_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_YTD__EXPR_091__EXPR_091_N05",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N05",
+      "targetIndicatorId": "IND_035",
+      "targetSpecificationId": "SPEC_IND_035_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_035_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_035_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_004_REVENUE_YTD__EXPR_091__EXPR_091_N06",
+      "ownerSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "expressionId": "EXPR_091",
+      "nodeId": "EXPR_091_N06",
+      "targetIndicatorId": "IND_036",
+      "targetSpecificationId": "SPEC_IND_036_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_036_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_036_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-091",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_005_REVENUE_MONTHLY__EXPR_092__EXPR_092_N02",
+      "ownerSpecificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+      "expressionId": "EXPR_092",
+      "nodeId": "EXPR_092_N02",
+      "targetIndicatorId": "IND_006",
+      "targetSpecificationId": "SPEC_IND_006_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_006_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_006_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-092",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_005_REVENUE_MONTHLY__EXPR_092__EXPR_092_N03",
+      "ownerSpecificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+      "expressionId": "EXPR_092",
+      "nodeId": "EXPR_092_N03",
+      "targetIndicatorId": "IND_007",
+      "targetSpecificationId": "SPEC_IND_007_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_007_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_007_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-092",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_005_REVENUE_YTD__EXPR_092__EXPR_092_N02",
+      "ownerSpecificationId": "SPEC_IND_005_REVENUE_YTD",
+      "expressionId": "EXPR_092",
+      "nodeId": "EXPR_092_N02",
+      "targetIndicatorId": "IND_006",
+      "targetSpecificationId": "SPEC_IND_006_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_006_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_006_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-092",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_005_REVENUE_YTD__EXPR_092__EXPR_092_N03",
+      "ownerSpecificationId": "SPEC_IND_005_REVENUE_YTD",
+      "expressionId": "EXPR_092",
+      "nodeId": "EXPR_092_N03",
+      "targetIndicatorId": "IND_007",
+      "targetSpecificationId": "SPEC_IND_007_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_007_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_007_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-092",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_MONTHLY__EXPR_093__EXPR_093_N02",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N02",
+      "targetIndicatorId": "IND_009",
+      "targetSpecificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_009_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_MONTHLY__EXPR_093__EXPR_093_N03",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N03",
+      "targetIndicatorId": "IND_013",
+      "targetSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_013_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_MONTHLY__EXPR_093__EXPR_093_N04",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N04",
+      "targetIndicatorId": "IND_028",
+      "targetSpecificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_028_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_MONTHLY__EXPR_093__EXPR_093_N05",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N05",
+      "targetIndicatorId": "IND_033",
+      "targetSpecificationId": "SPEC_IND_033_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_033_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_033_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_YTD__EXPR_093__EXPR_093_N02",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_YTD",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N02",
+      "targetIndicatorId": "IND_009",
+      "targetSpecificationId": "SPEC_IND_009_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_009_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_YTD__EXPR_093__EXPR_093_N03",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_YTD",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N03",
+      "targetIndicatorId": "IND_013",
+      "targetSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_013_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_YTD__EXPR_093__EXPR_093_N04",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_YTD",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N04",
+      "targetIndicatorId": "IND_028",
+      "targetSpecificationId": "SPEC_IND_028_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_028_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_008_REVENUE_YTD__EXPR_093__EXPR_093_N05",
+      "ownerSpecificationId": "SPEC_IND_008_REVENUE_YTD",
+      "expressionId": "EXPR_093",
+      "nodeId": "EXPR_093_N05",
+      "targetIndicatorId": "IND_033",
+      "targetSpecificationId": "SPEC_IND_033_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_033_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_033_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-093",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_MONTHLY__EXPR_094__EXPR_094_N02",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N02",
+      "targetIndicatorId": "IND_010",
+      "targetSpecificationId": "SPEC_IND_010_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_010_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_010_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_MONTHLY__EXPR_094__EXPR_094_N03",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N03",
+      "targetIndicatorId": "IND_011",
+      "targetSpecificationId": "SPEC_IND_011_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_011_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_011_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_MONTHLY__EXPR_094__EXPR_094_N04",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N04",
+      "targetIndicatorId": "IND_012",
+      "targetSpecificationId": "SPEC_IND_012_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_012_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_012_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_YTD__EXPR_094__EXPR_094_N02",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_YTD",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N02",
+      "targetIndicatorId": "IND_010",
+      "targetSpecificationId": "SPEC_IND_010_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_010_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_010_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_YTD__EXPR_094__EXPR_094_N03",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_YTD",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N03",
+      "targetIndicatorId": "IND_011",
+      "targetSpecificationId": "SPEC_IND_011_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_011_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_011_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_009_REVENUE_YTD__EXPR_094__EXPR_094_N04",
+      "ownerSpecificationId": "SPEC_IND_009_REVENUE_YTD",
+      "expressionId": "EXPR_094",
+      "nodeId": "EXPR_094_N04",
+      "targetIndicatorId": "IND_012",
+      "targetSpecificationId": "SPEC_IND_012_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_012_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_012_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-094",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_MONTHLY__EXPR_095__EXPR_095_N02",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N02",
+      "targetIndicatorId": "IND_014",
+      "targetSpecificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_014_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_MONTHLY__EXPR_095__EXPR_095_N04",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N04",
+      "targetIndicatorId": "IND_024",
+      "targetSpecificationId": "SPEC_IND_024_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_024_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_024_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_MONTHLY__EXPR_095__EXPR_095_N05",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N05",
+      "targetIndicatorId": "IND_025",
+      "targetSpecificationId": "SPEC_IND_025_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_025_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_025_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_MONTHLY__EXPR_095__EXPR_095_N06",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N06",
+      "targetIndicatorId": "IND_026",
+      "targetSpecificationId": "SPEC_IND_026_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_026_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_026_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_MONTHLY__EXPR_095__EXPR_095_N07",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N07",
+      "targetIndicatorId": "IND_027",
+      "targetSpecificationId": "SPEC_IND_027_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_027_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_027_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_YTD__EXPR_095__EXPR_095_N02",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N02",
+      "targetIndicatorId": "IND_014",
+      "targetSpecificationId": "SPEC_IND_014_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_014_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_YTD__EXPR_095__EXPR_095_N04",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N04",
+      "targetIndicatorId": "IND_024",
+      "targetSpecificationId": "SPEC_IND_024_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_024_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_024_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_YTD__EXPR_095__EXPR_095_N05",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N05",
+      "targetIndicatorId": "IND_025",
+      "targetSpecificationId": "SPEC_IND_025_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_025_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_025_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_YTD__EXPR_095__EXPR_095_N06",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N06",
+      "targetIndicatorId": "IND_026",
+      "targetSpecificationId": "SPEC_IND_026_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_026_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_026_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_013_REVENUE_YTD__EXPR_095__EXPR_095_N07",
+      "ownerSpecificationId": "SPEC_IND_013_REVENUE_YTD",
+      "expressionId": "EXPR_095",
+      "nodeId": "EXPR_095_N07",
+      "targetIndicatorId": "IND_027",
+      "targetSpecificationId": "SPEC_IND_027_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_027_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_027_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-095",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_MONTHLY__EXPR_096__EXPR_096_N02",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N02",
+      "targetIndicatorId": "IND_015",
+      "targetSpecificationId": "SPEC_IND_015_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_015_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_015_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_MONTHLY__EXPR_096__EXPR_096_N03",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N03",
+      "targetIndicatorId": "IND_016",
+      "targetSpecificationId": "SPEC_IND_016_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_016_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_016_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_MONTHLY__EXPR_096__EXPR_096_N04",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N04",
+      "targetIndicatorId": "IND_017",
+      "targetSpecificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_017_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_MONTHLY__EXPR_096__EXPR_096_N05",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N05",
+      "targetIndicatorId": "IND_021",
+      "targetSpecificationId": "SPEC_IND_021_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_021_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_021_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_YTD__EXPR_096__EXPR_096_N02",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_YTD",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N02",
+      "targetIndicatorId": "IND_015",
+      "targetSpecificationId": "SPEC_IND_015_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_015_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_015_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_YTD__EXPR_096__EXPR_096_N03",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_YTD",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N03",
+      "targetIndicatorId": "IND_016",
+      "targetSpecificationId": "SPEC_IND_016_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_016_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_016_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_YTD__EXPR_096__EXPR_096_N04",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_YTD",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N04",
+      "targetIndicatorId": "IND_017",
+      "targetSpecificationId": "SPEC_IND_017_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_017_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_014_REVENUE_YTD__EXPR_096__EXPR_096_N05",
+      "ownerSpecificationId": "SPEC_IND_014_REVENUE_YTD",
+      "expressionId": "EXPR_096",
+      "nodeId": "EXPR_096_N05",
+      "targetIndicatorId": "IND_021",
+      "targetSpecificationId": "SPEC_IND_021_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_021_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_021_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-096",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_MONTHLY__EXPR_097__EXPR_097_N02",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N02",
+      "targetIndicatorId": "IND_018",
+      "targetSpecificationId": "SPEC_IND_018_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_018_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_018_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_MONTHLY__EXPR_097__EXPR_097_N03",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N03",
+      "targetIndicatorId": "IND_019",
+      "targetSpecificationId": "SPEC_IND_019_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_019_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_019_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_MONTHLY__EXPR_097__EXPR_097_N04",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N04",
+      "targetIndicatorId": "IND_020",
+      "targetSpecificationId": "SPEC_IND_020_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_020_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_020_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_YTD__EXPR_097__EXPR_097_N02",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_YTD",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N02",
+      "targetIndicatorId": "IND_018",
+      "targetSpecificationId": "SPEC_IND_018_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_018_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_018_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_YTD__EXPR_097__EXPR_097_N03",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_YTD",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N03",
+      "targetIndicatorId": "IND_019",
+      "targetSpecificationId": "SPEC_IND_019_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_019_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_019_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_017_REVENUE_YTD__EXPR_097__EXPR_097_N04",
+      "ownerSpecificationId": "SPEC_IND_017_REVENUE_YTD",
+      "expressionId": "EXPR_097",
+      "nodeId": "EXPR_097_N04",
+      "targetIndicatorId": "IND_020",
+      "targetSpecificationId": "SPEC_IND_020_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_020_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_020_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-097",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_MONTHLY__EXPR_098__EXPR_098_N02",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N02",
+      "targetIndicatorId": "IND_029",
+      "targetSpecificationId": "SPEC_IND_029_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_029_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_029_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_MONTHLY__EXPR_098__EXPR_098_N03",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N03",
+      "targetIndicatorId": "IND_030",
+      "targetSpecificationId": "SPEC_IND_030_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_030_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_030_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_MONTHLY__EXPR_098__EXPR_098_N04",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N04",
+      "targetIndicatorId": "IND_031",
+      "targetSpecificationId": "SPEC_IND_031_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_031_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_031_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_MONTHLY__EXPR_098__EXPR_098_N05",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N05",
+      "targetIndicatorId": "IND_032",
+      "targetSpecificationId": "SPEC_IND_032_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_032_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_032_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_YTD__EXPR_098__EXPR_098_N02",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_YTD",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N02",
+      "targetIndicatorId": "IND_029",
+      "targetSpecificationId": "SPEC_IND_029_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_029_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_029_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_YTD__EXPR_098__EXPR_098_N03",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_YTD",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N03",
+      "targetIndicatorId": "IND_030",
+      "targetSpecificationId": "SPEC_IND_030_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_030_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_030_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_YTD__EXPR_098__EXPR_098_N04",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_YTD",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N04",
+      "targetIndicatorId": "IND_031",
+      "targetSpecificationId": "SPEC_IND_031_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_031_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_031_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_028_REVENUE_YTD__EXPR_098__EXPR_098_N05",
+      "ownerSpecificationId": "SPEC_IND_028_REVENUE_YTD",
+      "expressionId": "EXPR_098",
+      "nodeId": "EXPR_098_N05",
+      "targetIndicatorId": "IND_032",
+      "targetSpecificationId": "SPEC_IND_032_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_032_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_032_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-098",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_037_REVENUE_MONTHLY__EXPR_099__EXPR_099_N02",
+      "ownerSpecificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+      "expressionId": "EXPR_099",
+      "nodeId": "EXPR_099_N02",
+      "targetIndicatorId": "IND_002",
+      "targetSpecificationId": null,
+      "matchStatus": "NO_COMPATIBLE_SPECIFICATION",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_002_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY",
+            "UNCONFIRMED_PERIOD"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-099",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_037_REVENUE_MONTHLY__EXPR_099__EXPR_099_N03",
+      "ownerSpecificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+      "expressionId": "EXPR_099",
+      "nodeId": "EXPR_099_N03",
+      "targetIndicatorId": "IND_004",
+      "targetSpecificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_004_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-099",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_037_REVENUE_YTD__EXPR_099__EXPR_099_N02",
+      "ownerSpecificationId": "SPEC_IND_037_REVENUE_YTD",
+      "expressionId": "EXPR_099",
+      "nodeId": "EXPR_099_N02",
+      "targetIndicatorId": "IND_002",
+      "targetSpecificationId": null,
+      "matchStatus": "NO_COMPATIBLE_SPECIFICATION",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_002_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "UNCONFIRMED_PERIOD"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-099",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_037_REVENUE_YTD__EXPR_099__EXPR_099_N03",
+      "ownerSpecificationId": "SPEC_IND_037_REVENUE_YTD",
+      "expressionId": "EXPR_099",
+      "nodeId": "EXPR_099_N03",
+      "targetIndicatorId": "IND_004",
+      "targetSpecificationId": "SPEC_IND_004_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_004_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-099",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_041_REVENUE_MONTHLY__EXPR_101__EXPR_101_N02",
+      "ownerSpecificationId": "SPEC_IND_041_REVENUE_MONTHLY",
+      "expressionId": "EXPR_101",
+      "nodeId": "EXPR_101_N02",
+      "targetIndicatorId": "IND_001",
+      "targetSpecificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_001_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_001_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-101",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_041_REVENUE_MONTHLY__EXPR_101__EXPR_101_N03",
+      "ownerSpecificationId": "SPEC_IND_041_REVENUE_MONTHLY",
+      "expressionId": "EXPR_101",
+      "nodeId": "EXPR_101_N03",
+      "targetIndicatorId": "IND_040",
+      "targetSpecificationId": "SPEC_IND_040_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_040_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_040_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-101",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_041_REVENUE_YTD__EXPR_101__EXPR_101_N02",
+      "ownerSpecificationId": "SPEC_IND_041_REVENUE_YTD",
+      "expressionId": "EXPR_101",
+      "nodeId": "EXPR_101_N02",
+      "targetIndicatorId": "IND_001",
+      "targetSpecificationId": "SPEC_IND_001_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_001_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_001_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-101",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_041_REVENUE_YTD__EXPR_101__EXPR_101_N03",
+      "ownerSpecificationId": "SPEC_IND_041_REVENUE_YTD",
+      "expressionId": "EXPR_101",
+      "nodeId": "EXPR_101_N03",
+      "targetIndicatorId": "IND_040",
+      "targetSpecificationId": "SPEC_IND_040_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_040_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_040_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-101",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_042_ASSESSMENT_ANNUAL__EXPR_082__EXPR_082_N02",
+      "ownerSpecificationId": "SPEC_IND_042_ASSESSMENT_ANNUAL",
+      "expressionId": "EXPR_082",
+      "nodeId": "EXPR_082_N02",
+      "targetIndicatorId": "IND_002",
+      "targetSpecificationId": null,
+      "matchStatus": "NO_COMPATIBLE_SPECIFICATION",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_002_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "PERIOD_TYPE",
+            "UNCONFIRMED_PERIOD"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-082",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_046_REVENUE_MONTHLY__EXPR_088__EXPR_088_N02",
+      "ownerSpecificationId": "SPEC_IND_046_REVENUE_MONTHLY",
+      "expressionId": "EXPR_088",
+      "nodeId": "EXPR_088_N02",
+      "targetIndicatorId": "IND_047",
+      "targetSpecificationId": "SPEC_IND_047_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_047_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_047_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-088",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_046_REVENUE_MONTHLY__EXPR_088__EXPR_088_N04",
+      "ownerSpecificationId": "SPEC_IND_046_REVENUE_MONTHLY",
+      "expressionId": "EXPR_088",
+      "nodeId": "EXPR_088_N04",
+      "targetIndicatorId": "IND_049",
+      "targetSpecificationId": "SPEC_IND_049_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_049_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_049_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-088",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_046_REVENUE_YTD__EXPR_088__EXPR_088_N02",
+      "ownerSpecificationId": "SPEC_IND_046_REVENUE_YTD",
+      "expressionId": "EXPR_088",
+      "nodeId": "EXPR_088_N02",
+      "targetIndicatorId": "IND_047",
+      "targetSpecificationId": "SPEC_IND_047_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_047_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_047_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-088",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_046_REVENUE_YTD__EXPR_088__EXPR_088_N04",
+      "ownerSpecificationId": "SPEC_IND_046_REVENUE_YTD",
+      "expressionId": "EXPR_088",
+      "nodeId": "EXPR_088_N04",
+      "targetIndicatorId": "IND_049",
+      "targetSpecificationId": "SPEC_IND_049_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_049_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_049_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-088",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_MONTHLY__EXPR_089__EXPR_089_N03",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "expressionId": "EXPR_089",
+      "nodeId": "EXPR_089_N03",
+      "targetIndicatorId": "IND_059",
+      "targetSpecificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-089",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_MONTHLY__EXPR_089__EXPR_089_N04",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "expressionId": "EXPR_089",
+      "nodeId": "EXPR_089_N04",
+      "targetIndicatorId": "IND_057",
+      "targetSpecificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-089",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_MONTHLY__EXPR_102__EXPR_102_N03",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N03",
+      "targetIndicatorId": "IND_059",
+      "targetSpecificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_MONTHLY__EXPR_102__EXPR_102_N04",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N04",
+      "targetIndicatorId": "IND_057",
+      "targetSpecificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_MONTHLY__EXPR_102__EXPR_102_N05",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N05",
+      "targetIndicatorId": "IND_058",
+      "targetSpecificationId": "SPEC_IND_058_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_058_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_058_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_YTD__EXPR_089__EXPR_089_N03",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_YTD",
+      "expressionId": "EXPR_089",
+      "nodeId": "EXPR_089_N03",
+      "targetIndicatorId": "IND_059",
+      "targetSpecificationId": "SPEC_IND_059_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-089",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_YTD__EXPR_089__EXPR_089_N04",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_YTD",
+      "expressionId": "EXPR_089",
+      "nodeId": "EXPR_089_N04",
+      "targetIndicatorId": "IND_057",
+      "targetSpecificationId": "SPEC_IND_057_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-089",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_YTD__EXPR_102__EXPR_102_N03",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_YTD",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N03",
+      "targetIndicatorId": "IND_059",
+      "targetSpecificationId": "SPEC_IND_059_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_059_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_YTD__EXPR_102__EXPR_102_N04",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_YTD",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N04",
+      "targetIndicatorId": "IND_057",
+      "targetSpecificationId": "SPEC_IND_057_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+          "failedConstraints": [
+            "SPECIFICATION_TYPE",
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_057_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_062_REVENUE_YTD__EXPR_102__EXPR_102_N05",
+      "ownerSpecificationId": "SPEC_IND_062_REVENUE_YTD",
+      "expressionId": "EXPR_102",
+      "nodeId": "EXPR_102_N05",
+      "targetIndicatorId": "IND_058",
+      "targetSpecificationId": "SPEC_IND_058_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_058_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_058_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-102",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N02",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N02",
+      "targetIndicatorId": "IND_064",
+      "targetSpecificationId": "SPEC_IND_064_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_064_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_064_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N03",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N03",
+      "targetIndicatorId": "IND_065",
+      "targetSpecificationId": "SPEC_IND_065_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_065_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_065_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N04",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N04",
+      "targetIndicatorId": "IND_066",
+      "targetSpecificationId": "SPEC_IND_066_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_066_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_066_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N05",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N05",
+      "targetIndicatorId": "IND_067",
+      "targetSpecificationId": "SPEC_IND_067_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_067_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_067_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N06",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N06",
+      "targetIndicatorId": "IND_068",
+      "targetSpecificationId": "SPEC_IND_068_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_068_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_068_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N07",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N07",
+      "targetIndicatorId": "IND_069",
+      "targetSpecificationId": "SPEC_IND_069_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_069_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_069_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_MONTHLY__EXPR_090__EXPR_090_N08",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N08",
+      "targetIndicatorId": "IND_070",
+      "targetSpecificationId": "SPEC_IND_070_REVENUE_MONTHLY",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_070_REVENUE_MONTHLY",
+          "failedConstraints": []
+        },
+        {
+          "specificationId": "SPEC_IND_070_REVENUE_YTD",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N02",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N02",
+      "targetIndicatorId": "IND_064",
+      "targetSpecificationId": "SPEC_IND_064_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_064_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_064_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N03",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N03",
+      "targetIndicatorId": "IND_065",
+      "targetSpecificationId": "SPEC_IND_065_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_065_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_065_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N04",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N04",
+      "targetIndicatorId": "IND_066",
+      "targetSpecificationId": "SPEC_IND_066_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_066_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_066_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N05",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N05",
+      "targetIndicatorId": "IND_067",
+      "targetSpecificationId": "SPEC_IND_067_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_067_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_067_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N06",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N06",
+      "targetIndicatorId": "IND_068",
+      "targetSpecificationId": "SPEC_IND_068_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_068_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_068_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N07",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N07",
+      "targetIndicatorId": "IND_069",
+      "targetSpecificationId": "SPEC_IND_069_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_069_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_069_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    },
+    {
+      "bindingId": "OSB__SPEC_IND_063_REVENUE_YTD__EXPR_090__EXPR_090_N08",
+      "ownerSpecificationId": "SPEC_IND_063_REVENUE_YTD",
+      "expressionId": "EXPR_090",
+      "nodeId": "EXPR_090_N08",
+      "targetIndicatorId": "IND_070",
+      "targetSpecificationId": "SPEC_IND_070_REVENUE_YTD",
+      "matchStatus": "UNIQUE_DIMENSION_MATCH",
+      "candidateEvaluations": [
+        {
+          "specificationId": "SPEC_IND_070_REVENUE_MONTHLY",
+          "failedConstraints": [
+            "BUSINESS_SCENARIO",
+            "PERIOD_TYPE",
+            "TIME_GRANULARITY"
+          ]
+        },
+        {
+          "specificationId": "SPEC_IND_070_REVENUE_YTD",
+          "failedConstraints": []
+        }
+      ],
+      "matchingPolicyVersion": "P2.2-v0.1",
+      "sourceDraftId": "BR-DRAFT-090",
+      "confirmationStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationEvidence": []
+    }
+  ]
+}

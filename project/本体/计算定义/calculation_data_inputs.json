@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "2.0.0",
+  "datasetId": "calculation_data_inputs",
+  "dataInputs": [
+    {
+      "dataInputId": "DI_001",
+      "dataInputName": "交易佣金净收入",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_001",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_002",
+      "dataInputName": "沪深两市股基交易量",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_002",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_003",
+      "dataInputName": "行业净佣金费率",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_003",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_004",
+      "dataInputName": "剔除前述产品后的期末托管外包规模",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_004",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_005",
+      "dataInputName": "期初托管外包规模",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_005",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_006",
+      "dataInputName": "期末客户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_006",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_007",
+      "dataInputName": "期初客户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_007",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_008",
+      "dataInputName": "南向通开户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_008",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_009",
+      "dataInputName": "分支机构净增开户数考核目标",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_009",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_010",
+      "dataInputName": "各分支机构考核目标合计",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_010",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_011",
+      "dataInputName": "考核期市场净增融资融券客户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_011",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_012",
+      "dataInputName": "客户资产",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_012",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_013",
+      "dataInputName": "行业客户资产总值",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_013",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_014",
+      "dataInputName": "分支机构股基交易量",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_014",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_015",
+      "dataInputName": "沪深市场股基交易量",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_015",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_016",
+      "dataInputName": "平均人数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_016",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_017",
+      "dataInputName": "盈利投资者数量",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_017",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_018",
+      "dataInputName": "投资者总数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_018",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_019",
+      "dataInputName": "流出市值",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_019",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_020",
+      "dataInputName": "分红",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_020",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_021",
+      "dataInputName": "当日持有市值",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_021",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_022",
+      "dataInputName": "流出市值手续费",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_022",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_023",
+      "dataInputName": "流入市值",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_023",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_024",
+      "dataInputName": "昨日持有市值",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_024",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_025",
+      "dataInputName": "流入市值手续费",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_025",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING"
+    },
+    {
+      "dataInputId": "DI_026",
+      "dataInputName": "年度资产交易量",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_026",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING",
+      "alternateSourceName": "年度交易量（净增机构经纪客户资产口径）"
+    },
+    {
+      "dataInputId": "DI_027",
+      "dataInputName": "年度资产规模",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_027",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING",
+      "alternateSourceName": "年度对应资产规模（净增机构经纪客户资产口径）"
+    },
+    {
+      "dataInputId": "DI_028",
+      "dataInputName": "融资融券新开户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_028",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING",
+      "alternateSourceName": "分支机构融资融券新开户数（2026年度）"
+    },
+    {
+      "dataInputId": "DI_029",
+      "dataInputName": "融资融券销户数",
+      "dataInputType": "NON_INDICATOR_DATA_ELEMENT",
+      "semanticDefinition": null,
+      "definitionStatus": "NOT_DEFINED_IN_SOURCE",
+      "sourceBindingRef": "指标/数据源映射/data_source_bindings.json#/bindings/DI_029",
+      "sourceBindingStatus": "PENDING_SOURCE_MAPPING",
+      "alternateSourceName": "分支机构融资融券销户数（2026年度）"
+    }
+  ]
+}

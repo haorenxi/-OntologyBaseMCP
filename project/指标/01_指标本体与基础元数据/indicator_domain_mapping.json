@@ -1,0 +1,1733 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "datasetId": "indicator_domain_mapping",
+  "title": "证券公司分支机构经营指标领域归属映射",
+  "domainCatalogRef": "business_domains.json",
+  "source": {
+    "fileName": "管会分支指标盘点.xlsx",
+    "sourceSheet": "Sheet1",
+    "sourceRows": 164,
+    "uniqueIndicatorCount": 78,
+    "organizationScopeSource": "原始盘点清单中的统计粒度字段"
+  },
+  "mappingPolicy": {
+    "primaryDomain": "每个IndicatorConcept必须且只能有一个主领域",
+    "secondaryDomains": "辅助领域为0到多个，仅记录明确的跨领域分析关联",
+    "organizationScope": "本文件记录指标清单层面的组织适用范围；各IndicatorSpecification的精确范围在后续口径定义中细化",
+    "ruleReferences": "本文件不直接维护RuleID；规则应关联到具体IndicatorSpecification",
+    "validity": "本文件仅保留生命周期状态提示；口径生效起止时间应在IndicatorSpecification中维护"
+  },
+  "indicators": [
+    {
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "分支机构税前利润汇总指标，反映整体财务经营成果。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_002",
+      "indicatorName": "营业收入",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "assignmentReason": "公司整体营业收入指标，由不同业务条线经营活动共同支撑，归入财务损益主线。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_003",
+      "indicatorName": "其他收支（租赁负债利息支出及汇兑损益）",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "租赁负债利息支出及汇兑损益调节项，属于整体财务收支分析。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_004",
+      "indicatorName": "营业支出",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "分支机构营业成本费用汇总指标，归入整体损益核算主线。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_005",
+      "indicatorName": "税金及附加",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "营业支出下的税费汇总科目，属于财务成本费用核算。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_006",
+      "indicatorName": "城建税、教育费附加、水利建设基金",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "税金及附加项下的税费基础明细，属于财务损益科目。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_007",
+      "indicatorName": "房产税、土地使用税、印花税等",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "税金及附加项下的税费基础明细，属于财务损益科目。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_008",
+      "indicatorName": "业务及管理费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "分支机构业务经营与管理活动发生的核心费用汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_009",
+      "indicatorName": "固定费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业务及管理费下的固定成本汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_010",
+      "indicatorName": "刚性费用（固定）",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "固定费用项下的基础费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_011",
+      "indicatorName": "交易所会员年费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "固定费用项下的交易所会员年费明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_012",
+      "indicatorName": "车辆租赁费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "固定费用项下的车辆租赁费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_013",
+      "indicatorName": "人工费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业务及管理费下的人力成本汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_014",
+      "indicatorName": "职工工资",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用下的薪酬汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_015",
+      "indicatorName": "岗位工资",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "职工工资项下的岗位工资基础明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_016",
+      "indicatorName": "绩效工资",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "职工工资项下的绩效工资基础明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_017",
+      "indicatorName": "业绩奖励",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "职工工资项下的业绩奖励汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_018",
+      "indicatorName": "个人业绩奖励",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业绩奖励项下的个人业绩奖励明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_019",
+      "indicatorName": "其他单项奖励",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业绩奖励项下的其他单项奖励明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_020",
+      "indicatorName": "营销活动奖励",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业绩奖励项下的营销活动奖励明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_021",
+      "indicatorName": "绩效奖金",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "职工工资项下的绩效奖金明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_022",
+      "indicatorName": "职工工资补贴",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "职工工资项下的工资补贴明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_023",
+      "indicatorName": "人工费用福利费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用项下的福利费明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_024",
+      "indicatorName": "五险一金",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用项下的社会保险及住房公积金费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_025",
+      "indicatorName": "企业年金",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用项下的企业年金费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_026",
+      "indicatorName": "两项经费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用项下的两项经费明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_027",
+      "indicatorName": "其他人工费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "人工费用项下的其他人工费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_028",
+      "indicatorName": "变动费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业务及管理费下的变动成本汇总项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_029",
+      "indicatorName": "刚性费用（变动）",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "变动费用项下的刚性费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_030",
+      "indicatorName": "营销费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "变动费用项下的营销费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_031",
+      "indicatorName": "党组织工作经费",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "变动费用项下的党组织工作经费明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_032",
+      "indicatorName": "投资者保护基金",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "变动费用项下的投资者保护基金费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_033",
+      "indicatorName": "其他专项费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "业务及管理费项下的专项费用明细。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_034",
+      "indicatorName": "信用减值损失",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [
+          "D02"
+        ],
+        "assignmentReason": "财务损益中的信用减值科目，同时与融资融券等信用业务风险及资产质量相关。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_035",
+      "indicatorName": "其他资产减值损失",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "营业支出下的资产减值损失科目。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_036",
+      "indicatorName": "其他业务成本",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "营业支出下的其他业务成本科目。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_037",
+      "indicatorName": "营业利润",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "营业收入扣除营业支出后的损益中间指标。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_038",
+      "indicatorName": "营业外收入",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "利润总额计算中的营业外收入调节项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_039",
+      "indicatorName": "营业外支出",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "利润总额计算中的营业外支出调节项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_040",
+      "indicatorName": "所得税费用",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "净利润计算中的所得税扣减项。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_041",
+      "indicatorName": "净利润",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "扣除所得税费用后的最终损益结果指标。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_042",
+      "indicatorName": "人均创收",
+      "domainMapping": {
+        "primaryDomainId": "D01",
+        "secondaryDomainIds": [],
+        "assignmentReason": "以营业收入和平均人数衡量分支机构人均经营产出，属于经营效能指标。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": "原始盘点清单标注为2026年新增指标"
+      }
+    },
+    {
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "经纪佣金市场竞争力指标，同时关联整体营业收入表现。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "信用业务核心利息收入指标，同时影响整体营业收入表现。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_045",
+      "indicatorName": "融资融券日均余额市场份额",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "融资融券业务规模的市场份额指标，同时关联客户信用资产规模。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_046",
+      "indicatorName": "传统业务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "传统经纪与信用业务条线的净收入汇总指标，同时构成整体财务收入。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_047",
+      "indicatorName": "代理买卖业务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "传统经纪代理买卖业务收入明细，同时构成整体财务收入。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_048",
+      "indicatorName": "融资融券业务息差收入",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "信用业务息差收入明细，同时构成整体财务收入。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_049",
+      "indicatorName": "保证金息差净收入",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "客户保证金息差收入明细，同时构成整体财务收入。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "分支机构股基交易量市场份额，体现经纪交易竞争力并关联客户交易活跃度。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "domainMapping": {
+        "primaryDomainId": "D02",
+        "secondaryDomainIds": [
+          "D03"
+        ],
+        "assignmentReason": "个人客户算法交易成交金额，主反映经纪交易活动，同时可关联零售客户交易工具使用。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "财富管理产品保有规模指标，同时构成客户产品资产分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "金融产品代销业务收入，属于财富管理业务并参与整体财务收入分析。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [],
+        "assignmentReason": "公募金融产品销售规模指标，反映财富管理产品销售表现。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_055",
+      "indicatorName": "私募产品销售额",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [],
+        "assignmentReason": "指定私募产品范围内的销售规模指标，反映财富管理产品销售表现。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "交易投顾服务收入指标，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "公募基金投顾服务收入指标，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_058",
+      "indicatorName": "增值服务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "财富管理增值服务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_059",
+      "indicatorName": "投顾业务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "财富管理投顾业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_060",
+      "indicatorName": "公募基金投顾日均保有规模",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "公募基金投顾组合日均保有规模，属于财富管理规模并关联客户产品资产。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "投资者盈利体验指标，属于财富管理服务成效并关联客户结构与体验分析。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": "原始盘点清单标注为2026年新增指标"
+      }
+    },
+    {
+      "indicatorId": "IND_062",
+      "indicatorName": "财富管理业务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D03",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "财富管理业务条线净收入汇总指标，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "机构与综合金融业务条线核心净收入指标，同时关联整体财务收入表现。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_064",
+      "indicatorName": "投行等协同收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "投行及业务协同收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_065",
+      "indicatorName": "期权业务收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "期权业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_066",
+      "indicatorName": "股票质押回购利差收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "股票质押回购业务利差收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_067",
+      "indicatorName": "IB 收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "IB业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_068",
+      "indicatorName": "托管外包收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "托管外包业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_069",
+      "indicatorName": "区域股权收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "区域股权业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_070",
+      "indicatorName": "其他综合金融收入",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D01"
+        ],
+        "assignmentReason": "其他综合金融业务收入明细，同时构成整体财务收入分析的一部分。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_071",
+      "indicatorName": "净增托管外包规模",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "托管外包业务规模净增指标，主反映机构业务拓展，同时关联托管资产规模。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "domainMapping": {
+        "primaryDomainId": "D04",
+        "secondaryDomainIds": [
+          "D05"
+        ],
+        "assignmentReason": "机构经纪客户资产净增指标，主反映机构业务拓展，同时关联客户资产增长。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [
+          "D02",
+          "D03"
+        ],
+        "assignmentReason": "客户资产占行业客户资产总值的份额，反映整体客户资产基础，并与经纪及财富管理资产经营相关。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_074",
+      "indicatorName": "新增客户数",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [],
+        "assignmentReason": "衡量分支机构客户基础的净增长，属于客户规模增长指标。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [
+          "D02"
+        ],
+        "assignmentReason": "衡量有效客户转化与增长，同时与传统经纪客户交易活跃及资产门槛相关。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [
+          "D02"
+        ],
+        "assignmentReason": "衡量信用客户净增长，主归属客户增长，同时关联融资融券业务拓展。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [
+          "D03"
+        ],
+        "assignmentReason": "衡量富裕客户拓展，主归属客户结构建设，同时关联财富管理客群经营。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "ACTIVE",
+        "note": null
+      }
+    },
+    {
+      "indicatorId": "IND_078",
+      "indicatorName": "新增产品有效户数",
+      "domainMapping": {
+        "primaryDomainId": "D05",
+        "secondaryDomainIds": [
+          "D03"
+        ],
+        "assignmentReason": "历史产品有效客户增长指标，关联财富管理产品客群；原始清单标注2026年已取消。"
+      },
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ],
+        "sourceValue": "分公司、营业部",
+        "note": "按原始盘点清单汇总的适用组织层级；考核口径中分公司与营业部可能分别取数，具体口径以IndicatorSpecification为准。"
+      },
+      "lifecycle": {
+        "status": "DEPRECATED",
+        "note": "原始盘点清单标注2026年已取消；保留概念以支持历史口径追溯，当前是否展示由业务确认"
+      }
+    }
+  ]
+}

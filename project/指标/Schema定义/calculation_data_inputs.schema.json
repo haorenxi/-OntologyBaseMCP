@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculation_data_inputs.schema.json",
+  "title": "calculation_data_inputs",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "datasetId": {
+      "const": "calculation_data_inputs"
+    },
+    "dataInputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dataInputId": {
+            "type": "string",
+            "pattern": "^DI_[0-9]+$"
+          },
+          "dataInputName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataInputType": {
+            "type": "string",
+            "enum": [
+              "NON_INDICATOR_DATA_ELEMENT"
+            ]
+          },
+          "semanticDefinition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "definitionStatus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceBindingRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceBindingStatus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternateSourceName": {
+            "type": [
+              "string",
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "dataInputId",
+          "dataInputName",
+          "dataInputType",
+          "semanticDefinition",
+          "definitionStatus",
+          "sourceBindingRef",
+          "sourceBindingStatus"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "dataInputs"
+  ],
+  "additionalProperties": false
+}

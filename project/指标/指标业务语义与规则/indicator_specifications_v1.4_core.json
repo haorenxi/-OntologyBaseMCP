@@ -1,0 +1,2302 @@
+{
+  "schemaVersion": "1.4.0",
+  "datasetId": "indicator_specifications",
+  "title": "分支机构经营指标 IndicatorSpecification（核心统计定义版）",
+  "modelingPolicy": {
+    "conceptIdentity": "每个去重后的业务指标名称对应一个IndicatorConcept；IndicatorSpecification描述该概念在特定业务口径和统计定义下的落地定义。",
+    "splitRules": [
+      "不同业务口径（ASSESSMENT与REVENUE_COMPOSITION）必须分别建立Specification。",
+      "同一业务口径下，统计时间范围或数据定义不同且形成独立统计值时，分别建立Specification；KH501考核后本月与考核后本年分别建模。",
+      "仅组织层级不同不自动拆分；业务定义与计算逻辑相同时，合并组织范围，并保留必要的组织层级适用信息。",
+      "仅更新频率不同不拆分；更新频率与统计时间粒度独立描述。",
+      "仅数据来源不同不自动拆分；只有来源差异对应实质不同的业务定义、统计口径或计算逻辑时才拆分。",
+      "不得因BusinessRule数量增加而拆分Specification；业务规则独立关联到适用Specification。",
+      "缺少业务定义时不根据指标名称推断；公式、业务备注和基础指标标记分别按其语义承接。"
+    ],
+    "assessmentAnnualPeriod": "考核口径原表均标注年度时间粒度、月度更新。periodType只有在业务定义明确指出年日均、三年平均、净增、新开户等语义时才细化；否则使用ANNUAL_ASSESSMENT。不得仅凭月度更新推断为YEAR_TO_DATE。",
+    "revenueCompositionPeriod": "收入构成口径按原表来源区分KH501考核后本月（CURRENT_MONTH）与KH501考核后本年（YEAR_TO_DATE），分别建立Specification。",
+    "organizationScope": "组织层级差异原则上通过organizationScope表达；仅在组织层级对应不同业务定义或计算逻辑时才拆分Specification。",
+    "sourceHandling": "dataSource仅记录业务取数来源或报表/数据集名称；不在本文件中保存Excel文件名、工作表、行号或原始记录引用。业务定义与备注保留其语义内容，不承担原始记录定位功能。",
+    "ruleBinding": "BusinessRule通过businessRuleRefs关联；当前引用均为草案引用，未完成业务确认前不得作为生产计算规则。",
+    "validity": "原表年份为2026；没有明确起止日期时validFrom/validTo保留null；明确标注2026年已取消的指标保留历史Specification并标记退役。",
+    "fieldBoundary": [
+      "IndicatorSpecification仅描述指标在特定业务场景下的统计口径与统计范围。",
+      "核心字段包括指标标识、所属IndicatorConcept、口径类型、业务场景、适用组织、统计时间粒度、统计周期类型和更新频率。",
+      "数据源、业务规则、指标别名、生命周期及计量单位不在本文件中定义；后续由独立模块管理，并通过标识关联。",
+      "本版本仅调整Specification字段边界，不新增DataSources、BusinessRules、Aliases、Lifecycle等后续模块文件。"
+    ]
+  },
+  "enumerations": {
+    "specificationType": [
+      "ASSESSMENT",
+      "REVENUE_COMPOSITION"
+    ],
+    "timeGranularity": [
+      "MONTHLY",
+      "ANNUAL"
+    ],
+    "updateFrequency": [
+      "MONTHLY"
+    ],
+    "periodType": [
+      "CURRENT_MONTH",
+      "YEAR_TO_DATE",
+      "ANNUAL_ASSESSMENT",
+      "ANNUAL_AVERAGE",
+      "ANNUAL_NET_CHANGE",
+      "ANNUAL_NEW_COUNT",
+      "THREE_YEAR_AVERAGE",
+      "UNCONFIRMED"
+    ],
+    "organizationLevel": [
+      "BRANCH",
+      "BUSINESS_DEPARTMENT"
+    ]
+  },
+  "statistics": {
+    "indicatorConceptCount": 78,
+    "assessmentConceptCount": 25,
+    "revenueCompositionConceptCount": 57,
+    "dualCaliberConceptCount": 4,
+    "specificationCount": 139,
+    "assessmentSpecificationCount": 25,
+    "revenueCompositionSpecificationCount": 114,
+    "periodTypeCounts": {
+      "ANNUAL_ASSESSMENT": 14,
+      "CURRENT_MONTH": 57,
+      "YEAR_TO_DATE": 57,
+      "UNCONFIRMED": 1,
+      "ANNUAL_AVERAGE": 3,
+      "THREE_YEAR_AVERAGE": 1,
+      "ANNUAL_NET_CHANGE": 4,
+      "ANNUAL_NEW_COUNT": 2
+    },
+    "retiredSpecifications": 1
+  },
+  "specifications": [
+    {
+      "specificationId": "SPEC_IND_001_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_001_REVENUE_MONTHLY",
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_001_REVENUE_YTD",
+      "indicatorId": "IND_001",
+      "indicatorName": "利润总额",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_002_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_002",
+      "indicatorName": "营业收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "UNCONFIRMED",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_003_REVENUE_MONTHLY",
+      "indicatorId": "IND_003",
+      "indicatorName": "其他收支（租赁负债利息支出及汇兑损益）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_003_REVENUE_YTD",
+      "indicatorId": "IND_003",
+      "indicatorName": "其他收支（租赁负债利息支出及汇兑损益）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_004_REVENUE_MONTHLY",
+      "indicatorId": "IND_004",
+      "indicatorName": "营业支出",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_004_REVENUE_YTD",
+      "indicatorId": "IND_004",
+      "indicatorName": "营业支出",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_005_REVENUE_MONTHLY",
+      "indicatorId": "IND_005",
+      "indicatorName": "税金及附加",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_005_REVENUE_YTD",
+      "indicatorId": "IND_005",
+      "indicatorName": "税金及附加",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_006_REVENUE_MONTHLY",
+      "indicatorId": "IND_006",
+      "indicatorName": "城建税、教育费附加、水利建设基金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_006_REVENUE_YTD",
+      "indicatorId": "IND_006",
+      "indicatorName": "城建税、教育费附加、水利建设基金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_007_REVENUE_MONTHLY",
+      "indicatorId": "IND_007",
+      "indicatorName": "房产税、土地使用税、印花税等",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_007_REVENUE_YTD",
+      "indicatorId": "IND_007",
+      "indicatorName": "房产税、土地使用税、印花税等",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_008_REVENUE_MONTHLY",
+      "indicatorId": "IND_008",
+      "indicatorName": "业务及管理费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_008_REVENUE_YTD",
+      "indicatorId": "IND_008",
+      "indicatorName": "业务及管理费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_009_REVENUE_MONTHLY",
+      "indicatorId": "IND_009",
+      "indicatorName": "固定费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_009_REVENUE_YTD",
+      "indicatorId": "IND_009",
+      "indicatorName": "固定费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_010_REVENUE_MONTHLY",
+      "indicatorId": "IND_010",
+      "indicatorName": "刚性费用（固定）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_010_REVENUE_YTD",
+      "indicatorId": "IND_010",
+      "indicatorName": "刚性费用（固定）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_011_REVENUE_MONTHLY",
+      "indicatorId": "IND_011",
+      "indicatorName": "交易所会员年费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_011_REVENUE_YTD",
+      "indicatorId": "IND_011",
+      "indicatorName": "交易所会员年费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_012_REVENUE_MONTHLY",
+      "indicatorId": "IND_012",
+      "indicatorName": "车辆租赁费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_012_REVENUE_YTD",
+      "indicatorId": "IND_012",
+      "indicatorName": "车辆租赁费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_013_REVENUE_MONTHLY",
+      "indicatorId": "IND_013",
+      "indicatorName": "人工费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_013_REVENUE_YTD",
+      "indicatorId": "IND_013",
+      "indicatorName": "人工费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_014_REVENUE_MONTHLY",
+      "indicatorId": "IND_014",
+      "indicatorName": "职工工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_014_REVENUE_YTD",
+      "indicatorId": "IND_014",
+      "indicatorName": "职工工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_015_REVENUE_MONTHLY",
+      "indicatorId": "IND_015",
+      "indicatorName": "岗位工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_015_REVENUE_YTD",
+      "indicatorId": "IND_015",
+      "indicatorName": "岗位工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_016_REVENUE_MONTHLY",
+      "indicatorId": "IND_016",
+      "indicatorName": "绩效工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_016_REVENUE_YTD",
+      "indicatorId": "IND_016",
+      "indicatorName": "绩效工资",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_017_REVENUE_MONTHLY",
+      "indicatorId": "IND_017",
+      "indicatorName": "业绩奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_017_REVENUE_YTD",
+      "indicatorId": "IND_017",
+      "indicatorName": "业绩奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_018_REVENUE_MONTHLY",
+      "indicatorId": "IND_018",
+      "indicatorName": "个人业绩奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_018_REVENUE_YTD",
+      "indicatorId": "IND_018",
+      "indicatorName": "个人业绩奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_019_REVENUE_MONTHLY",
+      "indicatorId": "IND_019",
+      "indicatorName": "其他单项奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_019_REVENUE_YTD",
+      "indicatorId": "IND_019",
+      "indicatorName": "其他单项奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_020_REVENUE_MONTHLY",
+      "indicatorId": "IND_020",
+      "indicatorName": "营销活动奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_020_REVENUE_YTD",
+      "indicatorId": "IND_020",
+      "indicatorName": "营销活动奖励",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_021_REVENUE_MONTHLY",
+      "indicatorId": "IND_021",
+      "indicatorName": "绩效奖金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_021_REVENUE_YTD",
+      "indicatorId": "IND_021",
+      "indicatorName": "绩效奖金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_022_REVENUE_MONTHLY",
+      "indicatorId": "IND_022",
+      "indicatorName": "职工工资补贴",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_022_REVENUE_YTD",
+      "indicatorId": "IND_022",
+      "indicatorName": "职工工资补贴",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_023_REVENUE_MONTHLY",
+      "indicatorId": "IND_023",
+      "indicatorName": "人工费用福利费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_023_REVENUE_YTD",
+      "indicatorId": "IND_023",
+      "indicatorName": "人工费用福利费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_024_REVENUE_MONTHLY",
+      "indicatorId": "IND_024",
+      "indicatorName": "五险一金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_024_REVENUE_YTD",
+      "indicatorId": "IND_024",
+      "indicatorName": "五险一金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_025_REVENUE_MONTHLY",
+      "indicatorId": "IND_025",
+      "indicatorName": "企业年金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_025_REVENUE_YTD",
+      "indicatorId": "IND_025",
+      "indicatorName": "企业年金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_026_REVENUE_MONTHLY",
+      "indicatorId": "IND_026",
+      "indicatorName": "两项经费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_026_REVENUE_YTD",
+      "indicatorId": "IND_026",
+      "indicatorName": "两项经费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_027_REVENUE_MONTHLY",
+      "indicatorId": "IND_027",
+      "indicatorName": "其他人工费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_027_REVENUE_YTD",
+      "indicatorId": "IND_027",
+      "indicatorName": "其他人工费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_028_REVENUE_MONTHLY",
+      "indicatorId": "IND_028",
+      "indicatorName": "变动费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_028_REVENUE_YTD",
+      "indicatorId": "IND_028",
+      "indicatorName": "变动费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_029_REVENUE_MONTHLY",
+      "indicatorId": "IND_029",
+      "indicatorName": "刚性费用（变动）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_029_REVENUE_YTD",
+      "indicatorId": "IND_029",
+      "indicatorName": "刚性费用（变动）",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_030_REVENUE_MONTHLY",
+      "indicatorId": "IND_030",
+      "indicatorName": "营销费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_030_REVENUE_YTD",
+      "indicatorId": "IND_030",
+      "indicatorName": "营销费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_031_REVENUE_MONTHLY",
+      "indicatorId": "IND_031",
+      "indicatorName": "党组织工作经费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_031_REVENUE_YTD",
+      "indicatorId": "IND_031",
+      "indicatorName": "党组织工作经费",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_032_REVENUE_MONTHLY",
+      "indicatorId": "IND_032",
+      "indicatorName": "投资者保护基金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_032_REVENUE_YTD",
+      "indicatorId": "IND_032",
+      "indicatorName": "投资者保护基金",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_033_REVENUE_MONTHLY",
+      "indicatorId": "IND_033",
+      "indicatorName": "其他专项费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_033_REVENUE_YTD",
+      "indicatorId": "IND_033",
+      "indicatorName": "其他专项费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_034_REVENUE_MONTHLY",
+      "indicatorId": "IND_034",
+      "indicatorName": "信用减值损失",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_034_REVENUE_YTD",
+      "indicatorId": "IND_034",
+      "indicatorName": "信用减值损失",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_035_REVENUE_MONTHLY",
+      "indicatorId": "IND_035",
+      "indicatorName": "其他资产减值损失",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_035_REVENUE_YTD",
+      "indicatorId": "IND_035",
+      "indicatorName": "其他资产减值损失",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_036_REVENUE_MONTHLY",
+      "indicatorId": "IND_036",
+      "indicatorName": "其他业务成本",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_036_REVENUE_YTD",
+      "indicatorId": "IND_036",
+      "indicatorName": "其他业务成本",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_037_REVENUE_MONTHLY",
+      "indicatorId": "IND_037",
+      "indicatorName": "营业利润",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_037_REVENUE_YTD",
+      "indicatorId": "IND_037",
+      "indicatorName": "营业利润",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_038_REVENUE_MONTHLY",
+      "indicatorId": "IND_038",
+      "indicatorName": "营业外收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_038_REVENUE_YTD",
+      "indicatorId": "IND_038",
+      "indicatorName": "营业外收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_039_REVENUE_MONTHLY",
+      "indicatorId": "IND_039",
+      "indicatorName": "营业外支出",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_039_REVENUE_YTD",
+      "indicatorId": "IND_039",
+      "indicatorName": "营业外支出",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_040_REVENUE_MONTHLY",
+      "indicatorId": "IND_040",
+      "indicatorName": "所得税费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_040_REVENUE_YTD",
+      "indicatorId": "IND_040",
+      "indicatorName": "所得税费用",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_041_REVENUE_MONTHLY",
+      "indicatorId": "IND_041",
+      "indicatorName": "净利润",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_041_REVENUE_YTD",
+      "indicatorId": "IND_041",
+      "indicatorName": "净利润",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_042_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_042",
+      "indicatorName": "人均创收",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_043_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_044_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_045_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_045",
+      "indicatorName": "融资融券日均余额市场份额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_AVERAGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_046_REVENUE_MONTHLY",
+      "indicatorId": "IND_046",
+      "indicatorName": "传统业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_046_REVENUE_YTD",
+      "indicatorId": "IND_046",
+      "indicatorName": "传统业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_047_REVENUE_MONTHLY",
+      "indicatorId": "IND_047",
+      "indicatorName": "代理买卖业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_047_REVENUE_YTD",
+      "indicatorId": "IND_047",
+      "indicatorName": "代理买卖业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_048_REVENUE_MONTHLY",
+      "indicatorId": "IND_048",
+      "indicatorName": "融资融券业务息差收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_048_REVENUE_YTD",
+      "indicatorId": "IND_048",
+      "indicatorName": "融资融券业务息差收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_049_REVENUE_MONTHLY",
+      "indicatorId": "IND_049",
+      "indicatorName": "保证金息差净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_049_REVENUE_YTD",
+      "indicatorId": "IND_049",
+      "indicatorName": "保证金息差净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_050_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_051_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_052_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_AVERAGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_053_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_053_REVENUE_MONTHLY",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_053_REVENUE_YTD",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_054_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_055_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_055",
+      "indicatorName": "私募产品销售额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_056_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_057_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_057_REVENUE_MONTHLY",
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_057_REVENUE_YTD",
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_058_REVENUE_MONTHLY",
+      "indicatorId": "IND_058",
+      "indicatorName": "增值服务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_058_REVENUE_YTD",
+      "indicatorId": "IND_058",
+      "indicatorName": "增值服务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_059_REVENUE_MONTHLY",
+      "indicatorId": "IND_059",
+      "indicatorName": "投顾业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_059_REVENUE_YTD",
+      "indicatorId": "IND_059",
+      "indicatorName": "投顾业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_060_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_060",
+      "indicatorName": "公募基金投顾日均保有规模",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_AVERAGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_061_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "THREE_YEAR_AVERAGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_062_REVENUE_MONTHLY",
+      "indicatorId": "IND_062",
+      "indicatorName": "财富管理业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_062_REVENUE_YTD",
+      "indicatorId": "IND_062",
+      "indicatorName": "财富管理业务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_063_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_063_REVENUE_MONTHLY",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_063_REVENUE_YTD",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_064_REVENUE_MONTHLY",
+      "indicatorId": "IND_064",
+      "indicatorName": "投行等协同收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_064_REVENUE_YTD",
+      "indicatorId": "IND_064",
+      "indicatorName": "投行等协同收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_065_REVENUE_MONTHLY",
+      "indicatorId": "IND_065",
+      "indicatorName": "期权业务收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_065_REVENUE_YTD",
+      "indicatorId": "IND_065",
+      "indicatorName": "期权业务收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_066_REVENUE_MONTHLY",
+      "indicatorId": "IND_066",
+      "indicatorName": "股票质押回购利差收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_066_REVENUE_YTD",
+      "indicatorId": "IND_066",
+      "indicatorName": "股票质押回购利差收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_067_REVENUE_MONTHLY",
+      "indicatorId": "IND_067",
+      "indicatorName": "IB 收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_067_REVENUE_YTD",
+      "indicatorId": "IND_067",
+      "indicatorName": "IB 收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_068_REVENUE_MONTHLY",
+      "indicatorId": "IND_068",
+      "indicatorName": "托管外包收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_068_REVENUE_YTD",
+      "indicatorId": "IND_068",
+      "indicatorName": "托管外包收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_069_REVENUE_MONTHLY",
+      "indicatorId": "IND_069",
+      "indicatorName": "区域股权收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_069_REVENUE_YTD",
+      "indicatorId": "IND_069",
+      "indicatorName": "区域股权收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_070_REVENUE_MONTHLY",
+      "indicatorId": "IND_070",
+      "indicatorName": "其他综合金融收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本月发生额",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "MONTHLY",
+      "periodType": "CURRENT_MONTH",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_070_REVENUE_YTD",
+      "indicatorId": "IND_070",
+      "indicatorName": "其他综合金融收入",
+      "specificationType": "REVENUE_COMPOSITION",
+      "businessScenario": "管会分业务损益分析-本年累计",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "YEAR_TO_DATE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_071_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_071",
+      "indicatorName": "净增托管外包规模",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NET_CHANGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_072_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NET_CHANGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_073_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_074_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_074",
+      "indicatorName": "新增客户数",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NET_CHANGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_075_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NEW_COUNT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_076_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NET_CHANGE",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_077_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_NEW_COUNT",
+      "updateFrequency": "MONTHLY"
+    },
+    {
+      "specificationId": "SPEC_IND_078_ASSESSMENT_ANNUAL",
+      "indicatorId": "IND_078",
+      "indicatorName": "新增产品有效户数",
+      "specificationType": "ASSESSMENT",
+      "businessScenario": "分支机构年度经营绩效考核",
+      "organizationScope": {
+        "levels": [
+          "BRANCH",
+          "BUSINESS_DEPARTMENT"
+        ]
+      },
+      "timeGranularity": "ANNUAL",
+      "periodType": "ANNUAL_ASSESSMENT",
+      "updateFrequency": "MONTHLY"
+    }
+  ]
+}

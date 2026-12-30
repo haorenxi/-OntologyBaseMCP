@@ -1,0 +1,545 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "indicator_calculation_expressions.schema.json",
+  "title": "indicator_calculation_expressions",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "datasetId": {
+      "const": "indicator_calculation_expressions"
+    },
+    "calculationMethods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "specificationId": {
+            "type": "string",
+            "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9_]+$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "DOCUMENTED_QUERY",
+              "EXPRESSION",
+              "QUERY_AGGREGATION"
+            ]
+          },
+          "expressionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]+$"
+            },
+            "uniqueItems": true
+          },
+          "supportingExpressionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]+$"
+            },
+            "uniqueItems": true
+          },
+          "sourceRecords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workbook": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sheet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "organization": {
+                  "type": "string",
+                  "enum": [
+                    "分公司",
+                    "营业部",
+                    "分公司、营业部"
+                  ]
+                },
+                "reportedSource": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hasTechnicalQuery": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "workbook",
+                "sheet",
+                "row",
+                "organization",
+                "reportedSource",
+                "hasTechnicalQuery"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "sourceBindingIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^BIND_[A-Z0-9_]+$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "specificationId",
+          "method",
+          "expressionIds",
+          "supportingExpressionIds",
+          "sourceRecords",
+          "sourceBindingIds"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "method": {
+                  "const": "EXPRESSION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "expressionIds": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "expressionIds": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "method": {
+                  "enum": [
+                    "DOCUMENTED_QUERY",
+                    "QUERY_AGGREGATION"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "sourceBindingIds": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "expressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "expressionId": {
+            "type": "string",
+            "pattern": "^EXPR_[0-9]+$"
+          },
+          "indicatorId": {
+            "type": "string",
+            "pattern": "^IND_[0-9]+$"
+          },
+          "applicableSpecificationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9_]+$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "operandPaths": {
+            "type": "object",
+            "patternProperties": {
+              "^ROOT/": {
+                "type": "object",
+                "properties": {
+                  "indicatorId": {
+                    "type": "string",
+                    "pattern": "^IND_[0-9]+$"
+                  },
+                  "nodeId": {
+                    "type": "string",
+                    "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+                  }
+                },
+                "required": [
+                  "indicatorId",
+                  "nodeId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "dataInputRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dataInputId": {
+                  "type": "string",
+                  "pattern": "^DI_[0-9]+$"
+                },
+                "nodeId": {
+                  "type": "string",
+                  "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+                },
+                "sourceRuleId": {
+                  "type": "string",
+                  "pattern": "^BR-DRAFT-[0-9]+$"
+                }
+              },
+              "required": [
+                "dataInputId",
+                "nodeId",
+                "sourceRuleId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unresolvedRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unresolvedReferenceId": {
+                  "type": "string",
+                  "pattern": "^UR_[0-9]+$"
+                },
+                "nodeId": {
+                  "type": "string",
+                  "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+                }
+              },
+              "required": [
+                "unresolvedReferenceId",
+                "nodeId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "structureStatus": {
+            "type": "string",
+            "enum": [
+              "STRUCTURED_FROM_WORKBOOK",
+              "RECONSTRUCTED_FROM_RECORDED_PATHS",
+              "UNRESOLVED_OPERANDS"
+            ]
+          },
+          "sourceExpression": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "workbook": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sheet": {
+                "type": "string",
+                "minLength": 1
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "draftId": {
+                "type": "string",
+                "pattern": "^BR-DRAFT-[0-9]+$"
+              },
+              "originalRows": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewStatus": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "workbook",
+              "sheet",
+              "row",
+              "draftId",
+              "originalRows",
+              "reviewStatus"
+            ],
+            "additionalProperties": false
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "INDICATOR_ACTUAL",
+              "RULE_SUPPORT",
+              "TARGET_ALLOCATION",
+              "INTERMEDIATE_VALUE"
+            ]
+          },
+          "expressionTree": {
+            "$ref": "#/$defs/expressionNode"
+          },
+          "specificationBindingBasis": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "expressionId",
+          "indicatorId",
+          "applicableSpecificationIds",
+          "operandPaths",
+          "dataInputRefs",
+          "unresolvedRefs",
+          "structureStatus",
+          "sourceExpression",
+          "source",
+          "purpose",
+          "expressionTree"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "unresolvedReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unresolvedReferenceId": {
+            "type": "string",
+            "pattern": "^UR_[0-9]+$"
+          },
+          "sourceTerm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidateIndicatorIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^IND_[0-9]+$"
+            },
+            "uniqueItems": true
+          },
+          "candidateIndicatorNames": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurrenceCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "usages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "pattern": "^BR-DRAFT-[0-9]+$"
+                },
+                "expressionId": {
+                  "type": "string",
+                  "pattern": "^EXPR_[0-9]+$"
+                },
+                "nodeId": {
+                  "type": "string",
+                  "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+                },
+                "relatedIndicatorId": {
+                  "type": "string",
+                  "pattern": "^IND_[0-9]+$"
+                }
+              },
+              "required": [
+                "ruleId",
+                "expressionId",
+                "nodeId",
+                "relatedIndicatorId"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "unresolvedReferenceId",
+          "sourceTerm",
+          "candidateIndicatorIds",
+          "candidateIndicatorNames",
+          "reason",
+          "occurrenceCount",
+          "usages"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "calculationMethods",
+    "expressions",
+    "unresolvedReferences"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "expressionNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "ADD",
+                "SUBTRACT",
+                "DIVIDE",
+                "MULTIPLY"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expressionNode"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "operator",
+            "operands"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "operator": {
+                    "enum": [
+                      "SUBTRACT",
+                      "DIVIDE"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "operands": {
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "indicatorId": {
+              "type": "string",
+              "pattern": "^IND_[0-9]+$"
+            },
+            "nodeId": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+            }
+          },
+          "required": [
+            "indicatorId",
+            "nodeId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dataInputId": {
+              "type": "string",
+              "pattern": "^DI_[0-9]+$"
+            },
+            "nodeId": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+            }
+          },
+          "required": [
+            "dataInputId",
+            "nodeId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unresolvedReferenceId": {
+              "type": "string",
+              "pattern": "^UR_[0-9]+$"
+            },
+            "nodeId": {
+              "type": "string",
+              "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+            }
+          },
+          "required": [
+            "unresolvedReferenceId",
+            "nodeId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

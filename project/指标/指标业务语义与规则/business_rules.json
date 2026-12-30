@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "business_rules",
+  "title": "管会分支机构经营指标业务规则",
+  "description": "管理指标计算与业务认定中使用的筛选、范围、折算、阈值、动态调整、去重及生命周期规则。",
+  "modelingPolicy": {
+    "ruleGranularity": "一条原子业务规则对应一个BusinessRule实例，保留原子规则ID。",
+    "bindingPolicy": "业务规则绑定到具体IndicatorSpecification；本版本78条规则均绑定到对应指标的ASSESSMENT口径。",
+    "formulaBoundary": "纯算术公式由indicator_calculation_expressions.json管理；本文件只保留业务约束。若业务规则有表达式形式化结果，通过formalizationRefs关联，不重复定义公式树。",
+    "sourceTraceability": "不保存Excel行号、工作表位置或原始记录引用；保留既有RuleID以维持与计算表达式及其他模型文件的关联。",
+    "confirmationPolicy": "原子规则拆解表中的规则状态均为待业务确认；本文件不将候选规则标记为生产可执行。",
+    "metadataPolicy": "“基础指标”“26年新增”等指标元数据标记不属于BusinessRule，不纳入本文件。"
+  },
+  "enumerations": {
+    "ruleCategory": [
+      "DEDUCTION_AND_CLASSIFICATION",
+      "DEDUPLICATION",
+      "DEFINITION_AND_CALIBER",
+      "DYNAMIC_ADJUSTMENT",
+      "LIFECYCLE",
+      "SCOPE_EXCLUSION",
+      "SCOPE_INCLUSION",
+      "TARGET_SETTING",
+      "THRESHOLD_AND_ELIGIBILITY",
+      "WEIGHTING_AND_CONVERSION"
+    ],
+    "ruleStatus": [
+      "PENDING_BUSINESS_CONFIRMATION",
+      "CONFIRMED",
+      "REJECTED",
+      "SUPERSEDED"
+    ]
+  },
+  "statistics": {
+    "businessRuleCount": 78,
+    "uniqueIndicatorCount": 23,
+    "specificationBindingCount": 78,
+    "rulesWithStructuredParameters": 32,
+    "rulesWithExpressionFormalizationRefs": 12,
+    "ruleCount": 78,
+    "ruleCategoryCounts": {
+      "DEDUCTION_AND_CLASSIFICATION": 12,
+      "WEIGHTING_AND_CONVERSION": 16,
+      "DYNAMIC_ADJUSTMENT": 5,
+      "DEFINITION_AND_CALIBER": 8,
+      "SCOPE_INCLUSION": 12,
+      "SCOPE_EXCLUSION": 6,
+      "DEDUPLICATION": 3,
+      "STATISTICAL_CALIBER_RULE": 4,
+      "THRESHOLD_AND_ELIGIBILITY": 6,
+      "TARGET_SETTING": 3,
+      "EXCEPTION_RULE": 2,
+      "LIFECYCLE": 1
+    },
+    "statusCounts": {
+      "PENDING_BUSINESS_CONFIRMATION": 78
+    }
+  },
+  "rules": [
+    {
+      "ruleId": "BR-DRAFT-002",
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_043_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "指标定义/扣减项",
+      "ruleContent": "交易佣金净收入按交易佣金收入扣除交易所规费、经纪人支出、超标准的营销人员提成、交易流量费、算法交易成本等项目后确定。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_001"
+      ],
+      "confirmationNotes": [
+        "“等”所涵盖的其他扣减项未在原文穷尽，需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-003",
+      "indicatorId": "IND_043",
+      "indicatorName": "交易佣金净收入份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_043_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "加权规则",
+      "ruleContent": "公司代销私募产品所产生的交易佣金净收入按2倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 2,
+          "unit": "倍"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_001"
+      ],
+      "confirmationNotes": [
+        "“等”所涵盖的其他扣减项未在原文穷尽，需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-004",
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_044_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DYNAMIC_ADJUSTMENT",
+      "sourceRuleCategory": "动态调整原则",
+      "ruleContent": "融资融券利息收入考核目标根据行业融资融券利息收入动态调整，并保持息费收入市场份额考核目标不变。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文描述的是考核目标调整方式，不能直接等同于实际收入计算公式。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-005",
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_044_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DYNAMIC_ADJUSTMENT",
+      "sourceRuleCategory": "季度调整规则",
+      "ruleContent": "实施一季度后按季度动态调整；二季度各分支机构息费收入考核目标按一季度市场息费收入的4倍调整。",
+      "parameters": [
+        {
+          "parameterName": "调整倍数",
+          "value": 4,
+          "unit": "倍",
+          "referencePeriod": "第一季度市场息费收入"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文描述的是考核目标调整方式，不能直接等同于实际收入计算公式。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-006",
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_044_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DYNAMIC_ADJUSTMENT",
+      "sourceRuleCategory": "季度调整规则",
+      "ruleContent": "三季度各分支机构息费收入考核目标按上半年市场息费收入的2倍调整。",
+      "parameters": [
+        {
+          "parameterName": "调整倍数",
+          "value": 2,
+          "unit": "倍",
+          "referencePeriod": "上半年市场息费收入"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文描述的是考核目标调整方式，不能直接等同于实际收入计算公式。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-007",
+      "indicatorId": "IND_044",
+      "indicatorName": "融资融券利息收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_044_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DYNAMIC_ADJUSTMENT",
+      "sourceRuleCategory": "季度调整规则",
+      "ruleContent": "四季度各分支机构息费收入考核目标按前三季度息费收入的4/3倍调整。",
+      "parameters": [
+        {
+          "parameterName": "调整倍数",
+          "numerator": 4,
+          "denominator": 3,
+          "sourceValue": "4/3",
+          "unit": "倍",
+          "referencePeriod": "前三季度息费收入"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文描述的是考核目标调整方式，不能直接等同于实际收入计算公式。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-008",
+      "indicatorId": "IND_045",
+      "indicatorName": "融资融券日均余额市场份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_045_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "时间口径",
+      "ruleContent": "融资融券余额市场份额按年度融资融券日均余额市场份额统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-009",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "统计口径",
+      "ruleContent": "产品类资产保有规模按日均产品类资产保有规模统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-010",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "纳入范围",
+      "ruleContent": "纳入通过公司（含“基金通”机构理财平台）销售的公募基金、私募基金、资管计划等产品。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-011",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除范围",
+      "ruleContent": "排除万家现金宝、锦泉汇金、报价回购等现金管理类产品、其他货币市场基金、收益凭证及银行委外资产；收益凭证存在原文所述例外。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-012",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "例外纳入范围",
+      "ruleContent": "非金融客户购买的公司主动发行的浮动收益凭证不适用前述收益凭证排除规则。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-013",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "权益类公募基金、非固收类私募类产品按实际保有规模计入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-014",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "myfund系列产品按1.5倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 1.5,
+          "unit": "倍"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-015",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "公募和私募固收类产品按5折计入。",
+      "parameters": [
+        {
+          "parameterName": "计入比例",
+          "value": 0.5,
+          "sourceValue": "5折",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-016",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "非金融机构客户购买的公司主动发行的浮动收益凭证按5折纳入统计。",
+      "parameters": [
+        {
+          "parameterName": "计入比例",
+          "value": 0.5,
+          "sourceValue": "5折",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-017",
+      "indicatorId": "IND_052",
+      "indicatorName": "产品类资产日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_052_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "跨境业务统计规则",
+      "ruleContent": "跨境理财通南向通以投资户资金净汇出额纳入统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "第3、4条按原文保留，非金融客户与非金融机构客户表述不同，需业务确认两者适用对象是否一致。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-018",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "构成范围",
+      "ruleContent": "代理销售金融产品收入包含分类评价代销金融产品收入、积分收入和跨境理财通收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-019",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "分类评价代销金融产品收入包括非货公募产品产生的认申赎收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-020",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "分类评价代销金融产品收入包括应收管理费分成及销售服务费（原文括注涉及基金通保有规模产生及持营积分收入剩余统筹部分）。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-021",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "分类评价代销金融产品收入包括持营积分收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-022",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "锦泉汇金管理费分成及销售服务费按30%计入分类评价代销金融产品收入。",
+      "parameters": [
+        {
+          "parameterName": "计入比例",
+          "value": 0.3,
+          "sourceValue": "30%",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-023",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "私募产品产生的认申赎收入计入分类评价代销金融产品收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-024",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "私募产品固定销售服务费（客户维护费、销售服务费）计入分类评价代销金融产品收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-025",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "私募产品浮动销售服务费（业绩报酬分成）计入分类评价代销金融产品收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-026",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "报价回购、收益凭证产生的销售收入计入分类评价代销金融产品收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-027",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "积分收入规则",
+      "ruleContent": "积分收入包括公司首发公募（含二次营销）及基金投顾组合（名单内）销售产生的积分收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-028",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUPLICATION",
+      "sourceRuleCategory": "去重/归类规则",
+      "ruleContent": "公募持营销售产生的积分收入在分类评价代销收入内核算，不在积分收入中重复核算。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-029",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "跨境业务折算规则",
+      "ruleContent": "跨境理财通南向通收入按100%计入考核。",
+      "parameters": [
+        {
+          "parameterName": "考核计入比例",
+          "value": 1.0,
+          "sourceValue": "100%",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-030",
+      "indicatorId": "IND_053",
+      "indicatorName": "代理销售金融产品收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_053_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "跨境业务折算规则",
+      "ruleContent": "跨境理财通北向通收入按10%计入考核。",
+      "parameters": [
+        {
+          "parameterName": "考核计入比例",
+          "value": 0.1,
+          "sourceValue": "10%",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文存在两种指标名称表述：“代理销售金融产品收入”和“金融产品销售净收入”；基金通括号内容的归属关系需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-031",
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_054_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "纳入范围",
+      "ruleContent": "公募产品销售额仅统计符合公司公募首发积分（含二次营销）政策的产品。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-032",
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_054_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "纯固收类产品销售额按20%折算计入。",
+      "parameters": [
+        {
+          "parameterName": "折算比例",
+          "value": 0.2,
+          "sourceValue": "2折",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-033",
+      "indicatorId": "IND_054",
+      "indicatorName": "公募产品销售额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_054_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "固收+类产品销售额按50%折算计入。",
+      "parameters": [
+        {
+          "parameterName": "折算比例",
+          "value": 0.5,
+          "sourceValue": "5折",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-034",
+      "indicatorId": "IND_055",
+      "indicatorName": "私募产品销售额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_055_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "纳入范围",
+      "ruleContent": "私募产品销售额统计公司“中泰量化30”系列产品（名单内）的销量。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-035",
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_056_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "统计期间",
+      "ruleContent": "交易投顾净收入按统计周期内客户订阅投顾服务形成的收入统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-036",
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_056_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "净收入定义",
+      "ruleContent": "交易投顾净收入采用税后净收入口径。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-037",
+      "indicatorId": "IND_056",
+      "indicatorName": "交易投顾净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_056_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "收入范围",
+      "ruleContent": "交易投顾净收入包括线上、线下、工具三类收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-038",
+      "indicatorId": "IND_060",
+      "indicatorName": "公募基金投顾日均保有规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_060_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "统计口径",
+      "ruleContent": "公募基金投顾保有规模按所有基金投顾组合的年度日均保有规模统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-039",
+      "indicatorId": "IND_057",
+      "indicatorName": "公募基金投顾收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_057_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "计算口径",
+      "ruleContent": "公募基金投顾收入为所有基金投顾组合在抵扣代理费、销售服务费、尾随佣金之前的投顾服务费总和。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-040",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_063_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "收入构成",
+      "ruleContent": "综合金融服务净收入包括协同业务分成收入、股票质押回购业务利差收入、资产托管和外包服务收入等。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "“等”及“*1.5倍”的具体计算含义未在原文解释，需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-041",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_063_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUCTION_AND_CLASSIFICATION",
+      "sourceRuleCategory": "扣减规则",
+      "ruleContent": "综合金融服务净收入需扣除超规定比例奖励（原文标注“*1.5倍”）等支出。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "“等”及“*1.5倍”的具体计算含义未在原文解释，需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-042",
+      "indicatorId": "IND_063",
+      "indicatorName": "综合金融服务净收入",
+      "applicableSpecificationIds": [
+        "SPEC_IND_063_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除范围",
+      "ruleContent": "综合金融服务净收入不包含财富管理收入和传统业务收入。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "“等”及“*1.5倍”的具体计算含义未在原文解释，需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-043",
+      "indicatorId": "IND_071",
+      "indicatorName": "净增托管外包规模",
+      "applicableSpecificationIds": [
+        "SPEC_IND_071_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除规则",
+      "ruleContent": "计算净增托管外包规模时，剔除按照监管要求清盘的产品及理财产品。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "原文指标名称为“净增托管外包规模”，描述中使用“托管外包净增规模完成率”，需确认是否同一指标。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-045",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "对象范围",
+      "ruleContent": "统计对象为在分支机构各交易柜台开户且产生机构经纪业务的客户。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-046",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "STATISTICAL_CALIBER_RULE",
+      "sourceRuleCategory": "计算口径",
+      "ruleContent": "净增机构经纪客户资产按符合对象范围的客户资产净增值统计。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-047",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "阈值规则",
+      "ruleContent": "年度资产交易倍数按交易量÷资产计算；年度资产交易倍数为0的不计入。",
+      "parameters": [
+        {
+          "parameterName": "年度资产交易倍数",
+          "operator": "EQUALS",
+          "value": 0,
+          "action": "EXCLUDE"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_047"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-048",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "年度资产交易倍数大于0且小于0.01时，按10%折算计入。",
+      "parameters": [
+        {
+          "parameterName": "年度资产交易倍数",
+          "operator": "BETWEEN_EXCLUSIVE",
+          "min": 0,
+          "max": 0.01
+        },
+        {
+          "parameterName": "折算比例",
+          "value": 0.1,
+          "sourceValue": "10%",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-049",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "年度资产交易倍数大于等于0.01且小于1时，按20%折算计入。",
+      "parameters": [
+        {
+          "parameterName": "年度资产交易倍数",
+          "operator": "GREATER_THAN_OR_EQUAL_AND_LESS_THAN",
+          "min": 0.01,
+          "max": 1
+        },
+        {
+          "parameterName": "折算比例",
+          "value": 0.2,
+          "sourceValue": "20%",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-050",
+      "indicatorId": "IND_072",
+      "indicatorName": "净增机构经纪客户资产",
+      "applicableSpecificationIds": [
+        "SPEC_IND_072_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "折算规则",
+      "ruleContent": "年度资产交易倍数达到1倍及以上时，按正常值计算。",
+      "parameters": [
+        {
+          "parameterName": "年度资产交易倍数",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 1
+        },
+        {
+          "parameterName": "折算比例",
+          "value": 1.0,
+          "sourceValue": "正常值",
+          "unit": "比例"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-052",
+      "indicatorId": "IND_074",
+      "indicatorName": "新增客户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_074_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUPLICATION",
+      "sourceRuleCategory": "去重规则",
+      "ruleContent": "客户数按身份证号统计；同一客户在柜台、OTC、理财账户、托管外包、信用等系统均开户时，按一个客户计数。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-053",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "对象范围",
+      "ruleContent": "统计对象为2026年新开客户。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-054",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "有效户认定条件",
+      "ruleContent": "客户任一自然月月日均资产达到5000元及以上且有过交易，可认定为有效户。",
+      "parameters": [
+        {
+          "parameterName": "月日均资产门槛",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 5000,
+          "unit": "元"
+        },
+        {
+          "parameterName": "当年有交易",
+          "value": true
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-055",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "有效户认定条件",
+      "ruleContent": "客户当年实现净收入不低于1200元，也可认定为有效户。",
+      "parameters": [
+        {
+          "parameterName": "当年净收入门槛",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 1200,
+          "unit": "元"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-056",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "STATISTICAL_CALIBER_RULE",
+      "sourceRuleCategory": "时间口径",
+      "ruleContent": "月日均资产按交易日统计。",
+      "parameters": [
+        {
+          "parameterName": "月日均资产统计基础",
+          "value": "交易日"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-057",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除规则",
+      "ruleContent": "统计时剔除销户。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-058",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "倍数规则",
+      "ruleContent": "新增一类限制性股票账户按2倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 2,
+          "unit": "倍"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-059",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "倍数规则",
+      "ruleContent": "新增股票期权账户、二类限制性股票账户在行权或归属第一年按1.5倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 1.5,
+          "unit": "倍",
+          "condition": "股票期权账户、二类限制性股票账户在行权或归属第一年"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-060",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "倍数规则",
+      "ruleContent": "员工持股计划分拆的新增股权激励账户按1.5倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 1.5,
+          "unit": "倍"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-061",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "STATISTICAL_CALIBER_RULE",
+      "sourceRuleCategory": "倍数规则",
+      "ruleContent": "新开限售股账户按1倍计入。",
+      "parameters": [
+        {
+          "parameterName": "计入倍数",
+          "value": 1.0,
+          "unit": "倍"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-062",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "认定时点",
+      "ruleContent": "有效户自资产划入日起认定。",
+      "parameters": [
+        {
+          "parameterName": "有效户认定起点",
+          "value": "资产划入日"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-063",
+      "indicatorId": "IND_075",
+      "indicatorName": "新增有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_075_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "WEIGHTING_AND_CONVERSION",
+      "sourceRuleCategory": "补足规则",
+      "ruleContent": "股份入账后2年内如产生其他交易行为，补足倍数差额有效户。",
+      "parameters": [
+        {
+          "parameterName": "补足观察期限",
+          "value": 2,
+          "unit": "年"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "需确认股权激励账户倍数与普通有效户认定条件之间的优先级及叠加关系。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-065",
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_076_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DYNAMIC_ADJUSTMENT",
+      "sourceRuleCategory": "目标动态调整",
+      "ruleContent": "考核目标根据市场融资融券净增开户数动态调整。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_066"
+      ],
+      "confirmationNotes": [
+        "原文公式中“净增开户数考核目标”与“各分支机构考核目标合计”的具体口径需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-066",
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_076_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "TARGET_SETTING",
+      "sourceRuleCategory": "分配公式",
+      "ruleContent": "分支机构实际净增开户数考核目标 = 分支机构净增开户数考核目标 ÷ 各分支机构考核目标合计 ×（考核期市场净增融资融券客户数 × 3%）。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_066"
+      ],
+      "confirmationNotes": [
+        "原文公式中“净增开户数考核目标”与“各分支机构考核目标合计”的具体口径需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-067",
+      "indicatorId": "IND_076",
+      "indicatorName": "新增信用客户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_076_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "TARGET_SETTING",
+      "sourceRuleCategory": "取整规则",
+      "ruleContent": "按上述公式计算的分支机构实际净增开户数考核目标向上取整。",
+      "parameters": [
+        {
+          "parameterName": "取整方式",
+          "value": "CEILING",
+          "sourceValue": "向上取整"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_066"
+      ],
+      "confirmationNotes": [
+        "原文公式中“净增开户数考核目标”与“各分支机构考核目标合计”的具体口径需业务确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-068",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_077_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "对象范围",
+      "ruleContent": "新增富裕户数统计本年新开客户。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-069",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_077_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "资产门槛",
+      "ruleContent": "客户月末资产达到50万元以上，满足富裕户资产标准。",
+      "parameters": [
+        {
+          "parameterName": "月末资产门槛",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 500000,
+          "unit": "元"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-070",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_077_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "EXCEPTION_RULE",
+      "sourceRuleCategory": "特殊纳入规则",
+      "ruleContent": "股票期权账户、二类限制性股票账户存量客户，开户后2年内股份首次入账且资产符合富裕客户标准的，计入考核。",
+      "parameters": [
+        {
+          "parameterName": "特殊账户观察期限",
+          "value": 2,
+          "unit": "年"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-071",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_077_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "EXCEPTION_RULE",
+      "sourceRuleCategory": "特殊纳入规则",
+      "ruleContent": "齐富通算法策略授权资产达标户：当年首次算法授权资产且月度日均授权资产达到50万元以上的，计入考核。",
+      "parameters": [
+        {
+          "parameterName": "月度日均授权资产门槛",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 500000,
+          "unit": "元"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-072",
+      "indicatorId": "IND_077",
+      "indicatorName": "新增富裕户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_077_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEDUPLICATION",
+      "sourceRuleCategory": "时间/去重规则",
+      "ruleContent": "齐富通算法策略授权资产达标户需自开户以来未计入考核。",
+      "parameters": [
+        {
+          "parameterName": "历史考核去重条件",
+          "value": "自开户以来未计入考核"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-073",
+      "indicatorId": "IND_078",
+      "indicatorName": "新增产品有效户数",
+      "applicableSpecificationIds": [
+        "SPEC_IND_078_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "LIFECYCLE",
+      "sourceRuleCategory": "指标状态",
+      "ruleContent": "该指标于2026年已取消。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "confirmationNotes": [
+        "该记录应保留为停用/取消状态，不应作为当前有效考核规则执行。"
+      ],
+      "ruleEffect": "INDICATOR_DISCONTINUED_IN_2026"
+    },
+    {
+      "ruleId": "BR-DRAFT-075",
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_073_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "纳入范围",
+      "ruleContent": "客户资产包括客户托管市值及保证金余额，其中保证金余额含融资融券时点余额。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_074"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-076",
+      "indicatorId": "IND_073",
+      "indicatorName": "资产份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_073_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除范围",
+      "ruleContent": "客户资产不包括未解禁限售股市值、OTC资产及期权资产。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_074"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-078",
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_050_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "统计范围",
+      "ruleContent": "股基交易量包括沪深两市A股、B股和基金交易量。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_077"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-079",
+      "indicatorId": "IND_050",
+      "indicatorName": "股基市场份额",
+      "applicableSpecificationIds": [
+        "SPEC_IND_050_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_EXCLUSION",
+      "sourceRuleCategory": "排除范围",
+      "ruleContent": "股基交易量不包括货币基金、港股通和北交所交易量。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_077"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-080",
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "applicableSpecificationIds": [
+        "SPEC_IND_051_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "DEFINITION_AND_CALIBER",
+      "sourceRuleCategory": "定义",
+      "ruleContent": "个人算法交易量指日内回转算法交易金额。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-081",
+      "indicatorId": "IND_051",
+      "indicatorName": "个人算法交易量",
+      "applicableSpecificationIds": [
+        "SPEC_IND_051_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "SCOPE_INCLUSION",
+      "sourceRuleCategory": "对象/渠道范围",
+      "ruleContent": "统计个人客户通过齐富通或日内回转算法买卖成交的交易金额。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-083",
+      "indicatorId": "IND_042",
+      "indicatorName": "人均创收",
+      "applicableSpecificationIds": [
+        "SPEC_IND_042_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "TARGET_SETTING",
+      "sourceRuleCategory": "目标确定规则",
+      "ruleContent": "收入目标综合历史增速确定。",
+      "parameters": [],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION"
+    },
+    {
+      "ruleId": "BR-DRAFT-084",
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "applicableSpecificationIds": [
+        "SPEC_IND_061_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "STATISTICAL_CALIBER_RULE",
+      "sourceRuleCategory": "统计对象/时间口径",
+      "ruleContent": "盈利投资者占比按主动权益类产品三年平均盈利投资者数量占比统计。",
+      "parameters": [
+        {
+          "parameterName": "统计年限",
+          "value": 3,
+          "unit": "年",
+          "statistic": "平均盈利投资者数量占比"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_085",
+        "EXPR_087"
+      ],
+      "confirmationNotes": [
+        "原文收益公式中“流出市值”出现两次，按原文保留；公式业务含义需确认。"
+      ]
+    },
+    {
+      "ruleId": "BR-DRAFT-086",
+      "indicatorId": "IND_061",
+      "indicatorName": "盈利投资者占比",
+      "applicableSpecificationIds": [
+        "SPEC_IND_061_ASSESSMENT_ANNUAL"
+      ],
+      "ruleCategory": "THRESHOLD_AND_ELIGIBILITY",
+      "sourceRuleCategory": "盈利定义",
+      "ruleContent": "盈利投资者指投资者区间收益不小于零的投资者。",
+      "parameters": [
+        {
+          "parameterName": "投资者区间收益",
+          "operator": "GREATER_THAN_OR_EQUAL",
+          "value": 0,
+          "unit": "元",
+          "action": "认定为盈利投资者"
+        }
+      ],
+      "ruleStatus": "PENDING_BUSINESS_CONFIRMATION",
+      "formalizationRefs": [
+        "EXPR_087"
+      ],
+      "confirmationNotes": [
+        "原文收益公式中“流出市值”出现两次，按原文保留；公式业务含义需确认。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "business_domains.schema.json",
+  "title": "Business Domains",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "domains"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "datasetId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "domainNameStatus": {
+      "type": "string"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domainId",
+          "domainName",
+          "status"
+        ],
+        "properties": {
+          "domainId": {
+            "type": "string"
+          },
+          "domainName": {
+            "type": "string"
+          },
+          "domainDefinition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

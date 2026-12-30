@@ -1,0 +1,1348 @@
+[
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_001",
+    "specificationId": [
+      "SPEC_IND_001_ASSESSMENT_ANNUAL",
+      "SPEC_IND_001_REVENUE_MONTHLY",
+      "SPEC_IND_001_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-100"
+    ],
+    "expressionId": [
+      "EXPR_100"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01",
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "indicatorId": "IND_002",
+    "specificationId": [
+      "SPEC_IND_002_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_003",
+    "specificationId": [
+      "SPEC_IND_003_REVENUE_MONTHLY",
+      "SPEC_IND_003_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_004",
+    "specificationId": [
+      "SPEC_IND_004_REVENUE_MONTHLY",
+      "SPEC_IND_004_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-091"
+    ],
+    "expressionId": [
+      "EXPR_091"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_005",
+    "specificationId": [
+      "SPEC_IND_005_REVENUE_MONTHLY",
+      "SPEC_IND_005_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-092"
+    ],
+    "expressionId": [
+      "EXPR_092"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_006",
+    "specificationId": [
+      "SPEC_IND_006_REVENUE_MONTHLY",
+      "SPEC_IND_006_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_007",
+    "specificationId": [
+      "SPEC_IND_007_REVENUE_MONTHLY",
+      "SPEC_IND_007_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_008",
+    "specificationId": [
+      "SPEC_IND_008_REVENUE_MONTHLY",
+      "SPEC_IND_008_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-093"
+    ],
+    "expressionId": [
+      "EXPR_093"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_009",
+    "specificationId": [
+      "SPEC_IND_009_REVENUE_MONTHLY",
+      "SPEC_IND_009_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-094"
+    ],
+    "expressionId": [
+      "EXPR_094"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_010",
+    "specificationId": [
+      "SPEC_IND_010_REVENUE_MONTHLY",
+      "SPEC_IND_010_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_011",
+    "specificationId": [
+      "SPEC_IND_011_REVENUE_MONTHLY",
+      "SPEC_IND_011_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_012",
+    "specificationId": [
+      "SPEC_IND_012_REVENUE_MONTHLY",
+      "SPEC_IND_012_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_013",
+    "specificationId": [
+      "SPEC_IND_013_REVENUE_MONTHLY",
+      "SPEC_IND_013_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-095"
+    ],
+    "expressionId": [
+      "EXPR_095"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_014",
+    "specificationId": [
+      "SPEC_IND_014_REVENUE_MONTHLY",
+      "SPEC_IND_014_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-096"
+    ],
+    "expressionId": [
+      "EXPR_096"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_015",
+    "specificationId": [
+      "SPEC_IND_015_REVENUE_MONTHLY",
+      "SPEC_IND_015_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-103"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_016",
+    "specificationId": [
+      "SPEC_IND_016_REVENUE_MONTHLY",
+      "SPEC_IND_016_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-104"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_017",
+    "specificationId": [
+      "SPEC_IND_017_REVENUE_MONTHLY",
+      "SPEC_IND_017_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-097"
+    ],
+    "expressionId": [
+      "EXPR_097"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_018",
+    "specificationId": [
+      "SPEC_IND_018_REVENUE_MONTHLY",
+      "SPEC_IND_018_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_019",
+    "specificationId": [
+      "SPEC_IND_019_REVENUE_MONTHLY",
+      "SPEC_IND_019_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_020",
+    "specificationId": [
+      "SPEC_IND_020_REVENUE_MONTHLY",
+      "SPEC_IND_020_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_021",
+    "specificationId": [
+      "SPEC_IND_021_REVENUE_MONTHLY",
+      "SPEC_IND_021_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_022",
+    "specificationId": [
+      "SPEC_IND_022_REVENUE_MONTHLY",
+      "SPEC_IND_022_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_023",
+    "specificationId": [
+      "SPEC_IND_023_REVENUE_MONTHLY",
+      "SPEC_IND_023_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_024",
+    "specificationId": [
+      "SPEC_IND_024_REVENUE_MONTHLY",
+      "SPEC_IND_024_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_025",
+    "specificationId": [
+      "SPEC_IND_025_REVENUE_MONTHLY",
+      "SPEC_IND_025_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_026",
+    "specificationId": [
+      "SPEC_IND_026_REVENUE_MONTHLY",
+      "SPEC_IND_026_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_027",
+    "specificationId": [
+      "SPEC_IND_027_REVENUE_MONTHLY",
+      "SPEC_IND_027_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_028",
+    "specificationId": [
+      "SPEC_IND_028_REVENUE_MONTHLY",
+      "SPEC_IND_028_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-098"
+    ],
+    "expressionId": [
+      "EXPR_098"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_029",
+    "specificationId": [
+      "SPEC_IND_029_REVENUE_MONTHLY",
+      "SPEC_IND_029_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_030",
+    "specificationId": [
+      "SPEC_IND_030_REVENUE_MONTHLY",
+      "SPEC_IND_030_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_031",
+    "specificationId": [
+      "SPEC_IND_031_REVENUE_MONTHLY",
+      "SPEC_IND_031_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_032",
+    "specificationId": [
+      "SPEC_IND_032_REVENUE_MONTHLY",
+      "SPEC_IND_032_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_033",
+    "specificationId": [
+      "SPEC_IND_033_REVENUE_MONTHLY",
+      "SPEC_IND_033_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01",
+      "D02"
+    ],
+    "indicatorId": "IND_034",
+    "specificationId": [
+      "SPEC_IND_034_REVENUE_MONTHLY",
+      "SPEC_IND_034_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_035",
+    "specificationId": [
+      "SPEC_IND_035_REVENUE_MONTHLY",
+      "SPEC_IND_035_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_036",
+    "specificationId": [
+      "SPEC_IND_036_REVENUE_MONTHLY",
+      "SPEC_IND_036_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_037",
+    "specificationId": [
+      "SPEC_IND_037_REVENUE_MONTHLY",
+      "SPEC_IND_037_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-099"
+    ],
+    "expressionId": [
+      "EXPR_099"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_038",
+    "specificationId": [
+      "SPEC_IND_038_REVENUE_MONTHLY",
+      "SPEC_IND_038_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_039",
+    "specificationId": [
+      "SPEC_IND_039_REVENUE_MONTHLY",
+      "SPEC_IND_039_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_040",
+    "specificationId": [
+      "SPEC_IND_040_REVENUE_MONTHLY",
+      "SPEC_IND_040_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-105"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_041",
+    "specificationId": [
+      "SPEC_IND_041_REVENUE_MONTHLY",
+      "SPEC_IND_041_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-101"
+    ],
+    "expressionId": [
+      "EXPR_101"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D01"
+    ],
+    "indicatorId": "IND_042",
+    "specificationId": [
+      "SPEC_IND_042_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-082",
+      "BR-DRAFT-083",
+      "BR-DRAFT-106"
+    ],
+    "expressionId": [
+      "EXPR_082"
+    ],
+    "dataInputId": [
+      "DI_016"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_043",
+    "specificationId": [
+      "SPEC_IND_043_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-001",
+      "BR-DRAFT-002",
+      "BR-DRAFT-003"
+    ],
+    "expressionId": [
+      "EXPR_001"
+    ],
+    "dataInputId": [
+      "DI_001",
+      "DI_002",
+      "DI_003"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_044",
+    "specificationId": [
+      "SPEC_IND_044_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-004",
+      "BR-DRAFT-005",
+      "BR-DRAFT-006",
+      "BR-DRAFT-007"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D05"
+    ],
+    "indicatorId": "IND_045",
+    "specificationId": [
+      "SPEC_IND_045_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-008"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_046",
+    "specificationId": [
+      "SPEC_IND_046_REVENUE_MONTHLY",
+      "SPEC_IND_046_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-088"
+    ],
+    "expressionId": [
+      "EXPR_088"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_047",
+    "specificationId": [
+      "SPEC_IND_047_REVENUE_MONTHLY",
+      "SPEC_IND_047_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_048",
+    "specificationId": [
+      "SPEC_IND_048_REVENUE_MONTHLY",
+      "SPEC_IND_048_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D01"
+    ],
+    "indicatorId": "IND_049",
+    "specificationId": [
+      "SPEC_IND_049_REVENUE_MONTHLY",
+      "SPEC_IND_049_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D05"
+    ],
+    "indicatorId": "IND_050",
+    "specificationId": [
+      "SPEC_IND_050_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-077",
+      "BR-DRAFT-078",
+      "BR-DRAFT-079"
+    ],
+    "expressionId": [
+      "EXPR_077"
+    ],
+    "dataInputId": [
+      "DI_014",
+      "DI_015"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D02",
+      "D03"
+    ],
+    "indicatorId": "IND_051",
+    "specificationId": [
+      "SPEC_IND_051_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-080",
+      "BR-DRAFT-081"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D05"
+    ],
+    "indicatorId": "IND_052",
+    "specificationId": [
+      "SPEC_IND_052_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-009",
+      "BR-DRAFT-010",
+      "BR-DRAFT-011",
+      "BR-DRAFT-012",
+      "BR-DRAFT-013",
+      "BR-DRAFT-014",
+      "BR-DRAFT-015",
+      "BR-DRAFT-016",
+      "BR-DRAFT-017"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_053",
+    "specificationId": [
+      "SPEC_IND_053_ASSESSMENT_ANNUAL",
+      "SPEC_IND_053_REVENUE_MONTHLY",
+      "SPEC_IND_053_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-018",
+      "BR-DRAFT-019",
+      "BR-DRAFT-020",
+      "BR-DRAFT-021",
+      "BR-DRAFT-022",
+      "BR-DRAFT-023",
+      "BR-DRAFT-024",
+      "BR-DRAFT-025",
+      "BR-DRAFT-026",
+      "BR-DRAFT-027",
+      "BR-DRAFT-028",
+      "BR-DRAFT-029",
+      "BR-DRAFT-030"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03"
+    ],
+    "indicatorId": "IND_054",
+    "specificationId": [
+      "SPEC_IND_054_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-031",
+      "BR-DRAFT-032",
+      "BR-DRAFT-033"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03"
+    ],
+    "indicatorId": "IND_055",
+    "specificationId": [
+      "SPEC_IND_055_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-034"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_056",
+    "specificationId": [
+      "SPEC_IND_056_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-035",
+      "BR-DRAFT-036",
+      "BR-DRAFT-037"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_057",
+    "specificationId": [
+      "SPEC_IND_057_ASSESSMENT_ANNUAL",
+      "SPEC_IND_057_REVENUE_MONTHLY",
+      "SPEC_IND_057_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-039"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_058",
+    "specificationId": [
+      "SPEC_IND_058_REVENUE_MONTHLY",
+      "SPEC_IND_058_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_059",
+    "specificationId": [
+      "SPEC_IND_059_REVENUE_MONTHLY",
+      "SPEC_IND_059_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D05"
+    ],
+    "indicatorId": "IND_060",
+    "specificationId": [
+      "SPEC_IND_060_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-038"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D05"
+    ],
+    "indicatorId": "IND_061",
+    "specificationId": [
+      "SPEC_IND_061_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-084",
+      "BR-DRAFT-085",
+      "BR-DRAFT-086",
+      "BR-DRAFT-087",
+      "BR-DRAFT-107"
+    ],
+    "expressionId": [
+      "EXPR_085",
+      "EXPR_087"
+    ],
+    "dataInputId": [
+      "DI_017",
+      "DI_018",
+      "DI_019",
+      "DI_020",
+      "DI_021",
+      "DI_022",
+      "DI_023",
+      "DI_024",
+      "DI_025"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D03",
+      "D01"
+    ],
+    "indicatorId": "IND_062",
+    "specificationId": [
+      "SPEC_IND_062_REVENUE_MONTHLY",
+      "SPEC_IND_062_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-089",
+      "BR-DRAFT-102"
+    ],
+    "expressionId": [
+      "EXPR_089",
+      "EXPR_102"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_063",
+    "specificationId": [
+      "SPEC_IND_063_ASSESSMENT_ANNUAL",
+      "SPEC_IND_063_REVENUE_MONTHLY",
+      "SPEC_IND_063_REVENUE_YTD"
+    ],
+    "ruleId": [
+      "BR-DRAFT-040",
+      "BR-DRAFT-041",
+      "BR-DRAFT-042",
+      "BR-DRAFT-090"
+    ],
+    "expressionId": [
+      "EXPR_090"
+    ],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_064",
+    "specificationId": [
+      "SPEC_IND_064_REVENUE_MONTHLY",
+      "SPEC_IND_064_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_065",
+    "specificationId": [
+      "SPEC_IND_065_REVENUE_MONTHLY",
+      "SPEC_IND_065_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_066",
+    "specificationId": [
+      "SPEC_IND_066_REVENUE_MONTHLY",
+      "SPEC_IND_066_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_067",
+    "specificationId": [
+      "SPEC_IND_067_REVENUE_MONTHLY",
+      "SPEC_IND_067_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_068",
+    "specificationId": [
+      "SPEC_IND_068_REVENUE_MONTHLY",
+      "SPEC_IND_068_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_069",
+    "specificationId": [
+      "SPEC_IND_069_REVENUE_MONTHLY",
+      "SPEC_IND_069_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D01"
+    ],
+    "indicatorId": "IND_070",
+    "specificationId": [
+      "SPEC_IND_070_REVENUE_MONTHLY",
+      "SPEC_IND_070_REVENUE_YTD"
+    ],
+    "ruleId": [],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D05"
+    ],
+    "indicatorId": "IND_071",
+    "specificationId": [
+      "SPEC_IND_071_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-043",
+      "BR-DRAFT-044"
+    ],
+    "expressionId": [
+      "EXPR_044"
+    ],
+    "dataInputId": [
+      "DI_004",
+      "DI_005"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D04",
+      "D05"
+    ],
+    "indicatorId": "IND_072",
+    "specificationId": [
+      "SPEC_IND_072_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-045",
+      "BR-DRAFT-046",
+      "BR-DRAFT-047",
+      "BR-DRAFT-048",
+      "BR-DRAFT-049",
+      "BR-DRAFT-050"
+    ],
+    "expressionId": [
+      "EXPR_047"
+    ],
+    "dataInputId": [
+      "DI_026",
+      "DI_027"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05",
+      "D02",
+      "D03"
+    ],
+    "indicatorId": "IND_073",
+    "specificationId": [
+      "SPEC_IND_073_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-074",
+      "BR-DRAFT-075",
+      "BR-DRAFT-076"
+    ],
+    "expressionId": [
+      "EXPR_074"
+    ],
+    "dataInputId": [
+      "DI_012",
+      "DI_013"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05"
+    ],
+    "indicatorId": "IND_074",
+    "specificationId": [
+      "SPEC_IND_074_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-051",
+      "BR-DRAFT-052"
+    ],
+    "expressionId": [
+      "EXPR_051"
+    ],
+    "dataInputId": [
+      "DI_006",
+      "DI_007",
+      "DI_008"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05",
+      "D02"
+    ],
+    "indicatorId": "IND_075",
+    "specificationId": [
+      "SPEC_IND_075_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-053",
+      "BR-DRAFT-054",
+      "BR-DRAFT-055",
+      "BR-DRAFT-056",
+      "BR-DRAFT-057",
+      "BR-DRAFT-058",
+      "BR-DRAFT-059",
+      "BR-DRAFT-060",
+      "BR-DRAFT-061",
+      "BR-DRAFT-062",
+      "BR-DRAFT-063"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05",
+      "D02"
+    ],
+    "indicatorId": "IND_076",
+    "specificationId": [
+      "SPEC_IND_076_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-064",
+      "BR-DRAFT-065",
+      "BR-DRAFT-066",
+      "BR-DRAFT-067"
+    ],
+    "expressionId": [
+      "EXPR_066",
+      "EXPR_064"
+    ],
+    "dataInputId": [
+      "DI_009",
+      "DI_010",
+      "DI_011",
+      "DI_028",
+      "DI_029"
+    ],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05",
+      "D03"
+    ],
+    "indicatorId": "IND_077",
+    "specificationId": [
+      "SPEC_IND_077_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-068",
+      "BR-DRAFT-069",
+      "BR-DRAFT-070",
+      "BR-DRAFT-071",
+      "BR-DRAFT-072"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  },
+  {
+    "domainId": [
+      "D05",
+      "D03"
+    ],
+    "indicatorId": "IND_078",
+    "specificationId": [
+      "SPEC_IND_078_ASSESSMENT_ANNUAL"
+    ],
+    "ruleId": [
+      "BR-DRAFT-073"
+    ],
+    "expressionId": [],
+    "dataInputId": [],
+    "dataSourceId": []
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "modelVersion": "1.0.0",
+  "relations": [
+    {
+      "name": "evaluatedBy",
+      "fromType": "ValidationTargetType",
+      "toType": "ValidationCriterion",
+      "definition": "对象适用的质量标准"
+    },
+    {
+      "name": "formalizedBy",
+      "fromType": "ValidationCriterion",
+      "toType": "ValidationRule",
+      "definition": "标准具体表达为校验规则"
+    },
+    {
+      "name": "appliesTo",
+      "fromType": "ValidationRule",
+      "toType": "ValidationTargetType",
+      "definition": "规则适用对象"
+    },
+    {
+      "name": "requiresEvidence",
+      "fromType": "ValidationRule",
+      "toType": "EvidenceRequirement",
+      "definition": "规则所需的证据要求",
+      "properties": {
+        "whenAnySignals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "hasKnowledgeClaim",
+              "hasFormulaOrRuleClaim",
+              "hasRelationClaim",
+              "hasCausalClaim",
+              "hasDerivedJudgment",
+              "hasNumericResultClaim",
+              "hasScopeOrComparison",
+              "hasDataUsage",
+              "hasMaterialConclusion",
+              "hasOpenBusinessAnalysis"
+            ]
+          },
+          "uniqueItems": true,
+          "required": true
+        }
+      }
+    }
+  ]
+}

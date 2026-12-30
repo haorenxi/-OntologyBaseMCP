@@ -1,0 +1,350 @@
+{
+  "modelVersion": "1.5.0",
+  "relations": [
+    {
+      "name": "BELONGS_TO",
+      "fromType": "IndicatorConcept",
+      "toType": "BusinessDomain",
+      "sourceFile": "指标/01_指标本体与基础元数据/indicator_domain_mapping.json",
+      "fromField": "indicatorId",
+      "toField": "domainMapping.primaryDomainId / secondaryDomainIds[]",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "required": true
+        },
+        "assignmentReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "HAS_SPECIFICATION",
+      "fromType": "IndicatorConcept",
+      "toType": "IndicatorSpecification",
+      "sourceFile": "指标/指标业务语义与规则/indicator_specifications_v1.4_core.json",
+      "fromField": "indicatorId",
+      "toField": "specificationId"
+    },
+    {
+      "name": "APPLIES_TO",
+      "fromType": "BusinessRule",
+      "toType": "IndicatorSpecification",
+      "sourceFile": "指标/指标业务语义与规则/business_rules.json",
+      "fromField": "ruleId",
+      "toField": "applicableSpecificationIds[]"
+    },
+    {
+      "name": "USES_EXPRESSION",
+      "fromType": "IndicatorSpecification",
+      "toType": "CalculationExpression",
+      "sourceFile": "本体/计算定义/indicator_calculation_expressions.json",
+      "fromField": "calculationMethods[].specificationId",
+      "toField": "expressionIds[] / supportingExpressionIds[]",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "MAIN",
+            "SUPPORTING"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "USES_INDICATOR",
+      "fromType": "CalculationExpression",
+      "toType": "IndicatorConcept",
+      "sourceFile": "本体/计算定义/indicator_relationships.json",
+      "fromField": "expressionId",
+      "toField": "targetIndicatorId",
+      "properties": {
+        "path": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "USES_INPUT",
+      "fromType": "CalculationExpression",
+      "toType": "CalculationDataInput",
+      "sourceFile": "本体/计算定义/indicator_calculation_expressions.json",
+      "fromField": "expressionId",
+      "toField": "dataInputRefs[].dataInputId",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "BOUND_TO",
+      "fromType": "CalculationDataInput",
+      "toType": "DataSource",
+      "sourceFile": "指标/数据源映射/data_source_bindings.json",
+      "fromField": "bindings 的键",
+      "toField": "sourceBindings[].dataSourceId",
+      "properties": {
+        "resourceBindingId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "confirmationStatus": {
+          "enum": [
+            "CANDIDATE_ONLY"
+          ],
+          "required": true
+        },
+        "fieldMappings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "required": true
+        },
+        "semanticConstraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "required": true
+        },
+        "dataScope": {
+          "const": "SIMULATION_ONLY",
+          "required": true
+        },
+        "timeScope": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "HAS_SOURCE_BINDING",
+      "fromType": "IndicatorSpecification",
+      "toType": "SpecificationSourceBinding",
+      "sourceFile": "指标/数据源映射/data_source_bindings.json",
+      "fromField": "specificationBindings 的键",
+      "toField": "specificationBindings[].bindingId"
+    },
+    {
+      "name": "HAS_OPERAND_BINDING",
+      "fromType": "IndicatorSpecification",
+      "toType": "OperandSpecificationBinding",
+      "sourceFile": "本体/计算定义/operand_specification_bindings.json",
+      "fromField": "bindings[].ownerSpecificationId",
+      "toField": "bindings[].bindingId"
+    },
+    {
+      "name": "BINDS_OPERAND_OF",
+      "fromType": "OperandSpecificationBinding",
+      "toType": "CalculationExpression",
+      "sourceFile": "本体/计算定义/operand_specification_bindings.json",
+      "fromField": "bindings[].bindingId",
+      "toField": "bindings[].expressionId"
+    },
+    {
+      "name": "TARGETS_SPECIFICATION",
+      "fromType": "OperandSpecificationBinding",
+      "toType": "IndicatorSpecification",
+      "sourceFile": "本体/计算定义/operand_specification_bindings.json",
+      "fromField": "bindings[].bindingId",
+      "toField": "bindings[].targetSpecificationId",
+      "condition": "non-null targetSpecificationId"
+    },
+    {
+      "name": "FORMALIZED_BY",
+      "fromType": "BusinessRule",
+      "toType": "CalculationExpression",
+      "sourceFile": "指标/指标业务语义与规则/business_rules.json",
+      "fromField": "ruleId",
+      "toField": "formalizationRefs[]",
+      "definition": "已登记的规则形式化引用，不代表规则已确认或可执行"
+    },
+    {
+      "name": "HAS_INDICATOR_RESOURCE_CONTEXT",
+      "fromType": "IndicatorConcept",
+      "toType": "DataSource",
+      "sourceFile": "指标/数据源映射/data_source_bindings.json",
+      "fromField": "indicatorResourceBindings 的键",
+      "toField": "dataSourceId",
+      "properties": {
+        "resourceBindingId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "confirmationStatus": {
+          "enum": [
+            "CANDIDATE_ONLY"
+          ],
+          "required": true
+        },
+        "fieldMappings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "required": true
+        },
+        "semanticConstraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "required": true
+        },
+        "dataScope": {
+          "const": "SIMULATION_ONLY",
+          "required": true
+        },
+        "timeScope": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "HAS_DOMAIN_RESOURCE_CONTEXT",
+      "fromType": "BusinessDomain",
+      "toType": "DataSource",
+      "sourceFile": "指标/数据源映射/data_source_bindings.json",
+      "fromField": "domainResourceBindings 的键",
+      "toField": "dataSourceId",
+      "properties": {
+        "resourceBindingId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "confirmationStatus": {
+          "enum": [
+            "CANDIDATE_ONLY"
+          ],
+          "required": true
+        },
+        "fieldMappings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "required": true
+        },
+        "semanticConstraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "required": true
+        },
+        "dataScope": {
+          "const": "SIMULATION_ONLY",
+          "required": true
+        },
+        "timeScope": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "HAS_SPECIFICATION_RESOURCE_CANDIDATE",
+      "fromType": "IndicatorSpecification",
+      "toType": "DataSource",
+      "sourceFile": "指标/数据源映射/data_source_bindings.json",
+      "fromField": "specificationResourceBindings 的键",
+      "toField": "dataSourceId",
+      "properties": {
+        "resourceBindingId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "confirmationStatus": {
+          "enum": [
+            "CANDIDATE_ONLY"
+          ],
+          "required": true
+        },
+        "fieldMappings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "required": true
+        },
+        "semanticConstraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "required": true
+        },
+        "dataScope": {
+          "const": "SIMULATION_ONLY",
+          "required": true
+        },
+        "timeScope": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    }
+  ]
+}

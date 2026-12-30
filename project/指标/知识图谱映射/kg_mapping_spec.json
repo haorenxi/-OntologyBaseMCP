@@ -1,0 +1,953 @@
+{
+  "schemaVersion": "2.2.0",
+  "title": "JSON to Knowledge Graph Mapping Specification",
+  "namespace": "https://example.org/management-indicator-ontology#",
+  "modelReferences": {
+    "pathBase": "PROJECT_ROOT",
+    "entityTypes": "本体/01_模型定义/entity_types.json",
+    "relationTypes": "本体/01_模型定义/relation_types.json"
+  },
+  "entityMappings": [
+    {
+      "mappingId": "E01",
+      "entityType": "BusinessDomain",
+      "source": {
+        "file": "指标/01_指标本体与基础元数据/business_domains.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "domains"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E02",
+      "entityType": "IndicatorConcept",
+      "source": {
+        "file": "指标/01_指标本体与基础元数据/indicator_concepts.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "indicators"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E03",
+      "entityType": "IndicatorSpecification",
+      "source": {
+        "file": "指标/指标业务语义与规则/indicator_specifications_v1.4_core.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "specifications"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E04",
+      "entityType": "BusinessRule",
+      "source": {
+        "file": "指标/指标业务语义与规则/business_rules.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "rules"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E05",
+      "entityType": "CalculationExpression",
+      "source": {
+        "file": "本体/计算定义/indicator_calculation_expressions.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "expressions"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E06",
+      "entityType": "CalculationDataInput",
+      "source": {
+        "file": "本体/计算定义/calculation_data_inputs.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "dataInputs"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E07",
+      "entityType": "DataSource",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "dataSources"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    },
+    {
+      "mappingId": "E08",
+      "entityType": "SpecificationSourceBinding",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "specificationBindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "E09",
+      "entityType": "OperandSpecificationBinding",
+      "source": {
+        "file": "本体/计算定义/operand_specification_bindings.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "bindings"
+        },
+        "as": "row"
+      },
+      "value": {
+        "op": "VAR",
+        "name": "row"
+      }
+    }
+  ],
+  "attributeMappings": [
+    {
+      "mappingId": "A01",
+      "entityType": "IndicatorConcept",
+      "source": {
+        "file": "指标/01_指标本体与基础元数据/indicator_metadata.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "indicators"
+        },
+        "as": "row"
+      },
+      "identity": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "indicatorId"
+      },
+      "attributes": {
+        "indicatorType": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "indicatorType"
+        },
+        "introducedInYear": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "introducedInYear"
+        },
+        "lifecycleStatus": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "lifecycleStatus"
+        },
+        "lifecycleNote": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "lifecycleNote",
+          "optional": true
+        }
+      }
+    },
+    {
+      "mappingId": "A02",
+      "entityType": "IndicatorSpecification",
+      "source": {
+        "file": "本体/计算定义/indicator_calculation_expressions.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "calculationMethods"
+        },
+        "as": "row"
+      },
+      "identity": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "specificationId"
+      },
+      "attributes": {
+        "valueMethod": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "method"
+        }
+      }
+    }
+  ],
+  "relationMappings": [
+    {
+      "mappingId": "R01",
+      "relationType": "BELONGS_TO",
+      "source": {
+        "file": "指标/01_指标本体与基础元数据/indicator_domain_mapping.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "indicators"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "indicatorId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "domainMapping.primaryDomainId"
+      },
+      "attributes": {
+        "role": {
+          "op": "CONSTANT",
+          "value": "primary"
+        },
+        "assignmentReason": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "domainMapping.assignmentReason"
+        }
+      }
+    },
+    {
+      "mappingId": "R02",
+      "relationType": "BELONGS_TO",
+      "source": {
+        "file": "指标/01_指标本体与基础元数据/indicator_domain_mapping.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "indicators"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "indicatorId"
+      },
+      "to": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "attributes": {
+        "role": {
+          "op": "CONSTANT",
+          "value": "secondary"
+        },
+        "assignmentReason": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "domainMapping.assignmentReason"
+        }
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "domainMapping.secondaryDomainIds"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R03",
+      "relationType": "HAS_SPECIFICATION",
+      "source": {
+        "file": "指标/指标业务语义与规则/indicator_specifications_v1.4_core.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "specifications"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "indicatorId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "specificationId"
+      }
+    },
+    {
+      "mappingId": "R04",
+      "relationType": "APPLIES_TO",
+      "source": {
+        "file": "指标/指标业务语义与规则/business_rules.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "rules"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "ruleId"
+      },
+      "to": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "applicableSpecificationIds"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R05",
+      "relationType": "USES_EXPRESSION",
+      "source": {
+        "file": "本体/计算定义/indicator_calculation_expressions.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "calculationMethods"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "specificationId"
+      },
+      "to": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "attributes": {
+        "role": {
+          "op": "CONSTANT",
+          "value": "MAIN"
+        }
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "expressionIds"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R06",
+      "relationType": "USES_EXPRESSION",
+      "source": {
+        "file": "本体/计算定义/indicator_calculation_expressions.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "calculationMethods"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "specificationId"
+      },
+      "to": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "attributes": {
+        "role": {
+          "op": "CONSTANT",
+          "value": "SUPPORTING"
+        }
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "supportingExpressionIds"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R07",
+      "relationType": "USES_INDICATOR",
+      "source": {
+        "file": "本体/计算定义/indicator_relationships.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "relationships"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "expressionId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "targetIndicatorId"
+      },
+      "attributes": {
+        "path": {
+          "op": "FIELD",
+          "scope": "row",
+          "path": "expressionPath"
+        }
+      }
+    },
+    {
+      "mappingId": "R08",
+      "relationType": "USES_INPUT",
+      "source": {
+        "file": "本体/计算定义/indicator_calculation_expressions.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "expressions"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "expressionId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "dataInputId"
+      },
+      "attributes": {
+        "nodeId": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "nodeId"
+        }
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "dataInputRefs"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R09",
+      "relationType": "BOUND_TO",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "bindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "key"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "dataSourceId"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value.sourceBindings"
+      },
+      "expandAs": "item",
+      "attributes": {
+        "resourceBindingId": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "resourceBindingId"
+        },
+        "confirmationStatus": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "confirmationStatus"
+        },
+        "fieldMappings": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "fieldMappings"
+        },
+        "semanticConstraints": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "semanticConstraints"
+        },
+        "dataScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "dataScope"
+        },
+        "timeScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "timeScope"
+        },
+        "version": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "version"
+        }
+      }
+    },
+    {
+      "mappingId": "R10",
+      "relationType": "HAS_SOURCE_BINDING",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "specificationBindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "key"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "bindingId"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value"
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R11",
+      "relationType": "HAS_OPERAND_BINDING",
+      "source": {
+        "file": "本体/计算定义/operand_specification_bindings.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "bindings"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "ownerSpecificationId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "bindingId"
+      }
+    },
+    {
+      "mappingId": "R12",
+      "relationType": "BINDS_OPERAND_OF",
+      "source": {
+        "file": "本体/计算定义/operand_specification_bindings.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "bindings"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "bindingId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "expressionId"
+      }
+    },
+    {
+      "mappingId": "R13",
+      "relationType": "TARGETS_SPECIFICATION",
+      "source": {
+        "file": "本体/计算定义/operand_specification_bindings.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "bindings"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "bindingId"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "targetSpecificationId"
+      },
+      "condition": {
+        "op": "NOT",
+        "args": [
+          {
+            "op": "IS_NULL",
+            "args": [
+              {
+                "op": "FIELD",
+                "scope": "row",
+                "path": "targetSpecificationId"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mappingId": "R14",
+      "relationType": "FORMALIZED_BY",
+      "source": {
+        "file": "指标/指标业务语义与规则/business_rules.json",
+        "records": {
+          "op": "FIELD",
+          "scope": "root",
+          "path": "rules"
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "ruleId"
+      },
+      "to": {
+        "op": "VAR",
+        "name": "item"
+      },
+      "expand": {
+        "op": "DEFAULT_IF_MISSING",
+        "args": [
+          {
+            "op": "FIELD",
+            "scope": "row",
+            "path": "formalizationRefs",
+            "optional": true
+          },
+          {
+            "op": "CONSTANT",
+            "value": []
+          }
+        ]
+      },
+      "expandAs": "item"
+    },
+    {
+      "mappingId": "R15",
+      "relationType": "HAS_INDICATOR_RESOURCE_CONTEXT",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "indicatorResourceBindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "key"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "dataSourceId"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value"
+      },
+      "expandAs": "item",
+      "attributes": {
+        "resourceBindingId": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "resourceBindingId"
+        },
+        "confirmationStatus": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "confirmationStatus"
+        },
+        "fieldMappings": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "fieldMappings"
+        },
+        "semanticConstraints": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "semanticConstraints"
+        },
+        "dataScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "dataScope"
+        },
+        "timeScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "timeScope"
+        },
+        "version": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "version"
+        }
+      }
+    },
+    {
+      "mappingId": "R16",
+      "relationType": "HAS_DOMAIN_RESOURCE_CONTEXT",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "domainResourceBindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "key"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "dataSourceId"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value"
+      },
+      "expandAs": "item",
+      "attributes": {
+        "resourceBindingId": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "resourceBindingId"
+        },
+        "confirmationStatus": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "confirmationStatus"
+        },
+        "fieldMappings": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "fieldMappings"
+        },
+        "semanticConstraints": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "semanticConstraints"
+        },
+        "dataScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "dataScope"
+        },
+        "timeScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "timeScope"
+        },
+        "version": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "version"
+        }
+      }
+    },
+    {
+      "mappingId": "R17",
+      "relationType": "HAS_SPECIFICATION_RESOURCE_CANDIDATE",
+      "source": {
+        "file": "指标/数据源映射/data_source_bindings.json",
+        "records": {
+          "op": "ENTRIES",
+          "args": [
+            {
+              "op": "FIELD",
+              "scope": "root",
+              "path": "specificationResourceBindings"
+            }
+          ]
+        },
+        "as": "row"
+      },
+      "from": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "key"
+      },
+      "to": {
+        "op": "FIELD",
+        "scope": "item",
+        "path": "dataSourceId"
+      },
+      "expand": {
+        "op": "FIELD",
+        "scope": "row",
+        "path": "value"
+      },
+      "expandAs": "item",
+      "attributes": {
+        "resourceBindingId": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "resourceBindingId"
+        },
+        "confirmationStatus": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "confirmationStatus"
+        },
+        "fieldMappings": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "fieldMappings"
+        },
+        "semanticConstraints": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "semanticConstraints"
+        },
+        "dataScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "dataScope"
+        },
+        "timeScope": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "timeScope"
+        },
+        "version": {
+          "op": "FIELD",
+          "scope": "item",
+          "path": "version"
+        }
+      }
+    }
+  ],
+  "principles": [
+    "指标概念、指标规格、业务规则、计算表达式、计算数据输入、物理数据源绑定分层建模。",
+    "从当前本体/计算定义/indicator_relationships.json 的 relationships 建表达式级指标依赖边，并保留 expressionId 与 expressionPath。",
+    "DATA_INPUT_REF映射为CalculationDataInput引用，不映射为IndicatorConcept。",
+    "PENDING_BUSINESS_CONFIRMATION及PENDING_SOURCE_MAPPING状态必须保留，不视为已确认。",
+    "从 operand_specification_bindings.json 建规格操作数绑定实体和三类关系；非空目标是结构匹配建议，非业务确认或可执行依赖。",
+    "未解析术语和基础输入不生成操作数规格绑定实体。",
+    "直接取数方式由原计算方式目录映射为规格属性；物理资源候选用 R17 连接规格，不复制文档取数绑定或增加公式。"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "modelVersion": "1.0.0",
+  "title": "业务分析校验本体实体类型定义",
+  "identityPolicy": "类型及稳定ID；与经营管理本体使用独立命名空间。",
+  "signalVocabulary": {
+    "hasKnowledgeClaim": "声明使用本体知识",
+    "hasFormulaOrRuleClaim": "引用公式或业务规则",
+    "hasRelationClaim": "就实体关系类型、方向或含义作出声明",
+    "hasCausalClaim": "声明真实经营因果或必然驱动",
+    "hasDerivedJudgment": "从已知知识或事实推导判断",
+    "hasNumericResultClaim": "声称获得实际数值或执行结果",
+    "hasScopeOrComparison": "指定或比较机构、期间、统计场景或口径",
+    "hasDataUsage": "声称使用数据来源或以数据支持分析",
+    "hasMaterialConclusion": "形成需要证据支持的实质性业务结论",
+    "hasOpenBusinessAnalysis": "开放式业务分析或评价框架"
+  },
+  "entityTypes": {
+    "ValidationTargetType": {
+      "label": "校验对象类型",
+      "definition": "分析声明和结果的可复用分类，不保存实际运行结果。",
+      "identityField": "targetTypeId",
+      "properties": {
+        "targetTypeId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    "ValidationCriterion": {
+      "label": "校验标准",
+      "definition": "企业业务分析应满足的总体质量要求。",
+      "identityField": "criterionId",
+      "properties": {
+        "criterionId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    "ValidationRule": {
+      "label": "校验规则",
+      "definition": "表达校验要求与适用范围，不包含执行程序或用户授权。",
+      "identityField": "ruleId",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "ruleName": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "ruleDescription": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "applicabilityExpression": {
+          "type": "object",
+          "properties": {
+            "anyOfSignals": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "hasKnowledgeClaim",
+                  "hasFormulaOrRuleClaim",
+                  "hasRelationClaim",
+                  "hasCausalClaim",
+                  "hasDerivedJudgment",
+                  "hasNumericResultClaim",
+                  "hasScopeOrComparison",
+                  "hasDataUsage",
+                  "hasMaterialConclusion",
+                  "hasOpenBusinessAnalysis"
+                ]
+              },
+              "uniqueItems": true,
+              "required": true
+            }
+          },
+          "additionalProperties": false,
+          "required": true
+        },
+        "validationMethod": {
+          "type": "string",
+          "minLength": 1,
+          "required": true,
+          "enum": [
+            "DETERMINISTIC",
+            "SEMANTIC",
+            "HYBRID"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "minLength": 1,
+          "required": true,
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "lifecycleStatus": {
+          "type": "string",
+          "minLength": 1,
+          "required": true,
+          "enum": [
+            "ACTIVE",
+            "RETIRED",
+            "DRAFT"
+          ]
+        }
+      }
+    },
+    "EvidenceRequirement": {
+      "label": "证据要求",
+      "definition": "声明校验所需证据类别及业务语义，而非声称真实证据已存在。",
+      "identityField": "evidenceRequirementId",
+      "properties": {
+        "evidenceRequirementId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "sourceKind": {
+          "type": "string",
+          "minLength": 1,
+          "required": true,
+          "enum": [
+            "ANSWER_TEXT",
+            "CONCLUSION_ARCHIVE",
+            "EXECUTION_ARCHIVE",
+            "EXTERNAL_BUSINESS_EVIDENCE",
+            "ONTOLOGY",
+            "ONTOLOGY_AND_CONTEXT",
+            "RESOURCE_METADATA",
+            "RETRIEVAL_COVERAGE",
+            "USER_INTENT"
+          ]
+        },
+        "entityTypeRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "required": true
+        },
+        "relationTypeRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "required": true
+        },
+        "protocolRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "required": true
+        },
+        "sectionHints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "required": true
+        }
+      }
+    }
+  }
+}

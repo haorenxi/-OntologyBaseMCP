@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "scope": "SIMULATION_ONLY",
+  "dataset_id": "demo_2026_v1",
+  "bindings": [
+    {
+      "item_id": "EVAL_NET_ASSET",
+      "data_input_ref": "DI_012",
+      "time_role": "PERIOD_BEGIN",
+      "row_field": "opening"
+    },
+    {
+      "item_id": "EVAL_NET_ASSET",
+      "data_input_ref": "DI_012",
+      "time_role": "PERIOD_END",
+      "row_field": "closing"
+    }
+  ]
+}

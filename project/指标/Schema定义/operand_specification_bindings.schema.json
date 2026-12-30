@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OperandSpecificationBinding — reviewed v1.0.0",
+  "description": "Reviewed structural schema; cross-file integrity, exact candidate evaluation, unique keys and coverage must additionally pass validate_operand_bindings.py. No database execution or business approval is implied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "bindings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "datasetId": {
+      "const": "operand_specification_bindings"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bindingId",
+          "ownerSpecificationId",
+          "expressionId",
+          "nodeId",
+          "targetIndicatorId",
+          "targetSpecificationId",
+          "matchStatus",
+          "candidateEvaluations",
+          "matchingPolicyVersion",
+          "sourceDraftId",
+          "confirmationStatus",
+          "confirmationEvidence"
+        ],
+        "properties": {
+          "bindingId": {
+            "type": "string",
+            "pattern": "^OSB__SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*__EXPR_[0-9]+__EXPR_[0-9]+_N[0-9]+$"
+          },
+          "ownerSpecificationId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$"
+          },
+          "expressionId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^EXPR_[0-9]+$"
+          },
+          "nodeId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^EXPR_[0-9]+_N[0-9]+$"
+          },
+          "targetIndicatorId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^IND_[0-9]+$"
+          },
+          "targetSpecificationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$"
+          },
+          "matchStatus": {
+            "enum": [
+              "UNIQUE_DIMENSION_MATCH",
+              "NO_COMPATIBLE_SPECIFICATION",
+              "MULTIPLE_COMPATIBLE_SPECIFICATIONS"
+            ]
+          },
+          "candidateEvaluations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "specificationId",
+                "failedConstraints"
+              ],
+              "properties": {
+                "specificationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^SPEC_IND_[0-9]+_[A-Z0-9]+(?:_[A-Z0-9]+)*$"
+                },
+                "failedConstraints": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "SPECIFICATION_TYPE",
+                      "BUSINESS_SCENARIO",
+                      "PERIOD_TYPE",
+                      "TIME_GRANULARITY",
+                      "UNCONFIRMED_PERIOD",
+                      "ORGANIZATION_COVERAGE"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              }
+            },
+            "uniqueItems": true
+          },
+          "matchingPolicyVersion": {
+            "const": "P2.2-v0.1"
+          },
+          "sourceDraftId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^BR-DRAFT-[0-9]+$"
+          },
+          "confirmationStatus": {
+            "enum": [
+              "PENDING_BUSINESS_CONFIRMATION",
+              "CONFIRMED",
+              "REJECTED",
+              "SUPERSEDED"
+            ]
+          },
+          "confirmationEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "matchStatus": {
+                  "const": "UNIQUE_DIMENSION_MATCH"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targetSpecificationId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "candidateEvaluations": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "targetSpecificationId": {
+                  "type": "null"
+                },
+                "confirmationStatus": {
+                  "enum": [
+                    "PENDING_BUSINESS_CONFIRMATION",
+                    "REJECTED",
+                    "SUPERSEDED"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "matchStatus": {
+                  "const": "MULTIPLE_COMPATIBLE_SPECIFICATIONS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "candidateEvaluations": {
+                  "minItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "confirmationStatus": {
+                  "const": "CONFIRMED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "confirmationEvidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "matchStatus": {
+                  "const": "UNIQUE_DIMENSION_MATCH"
+                }
+              },
+              "required": [
+                "matchStatus"
+              ]
+            },
+            "then": {
+              "properties": {
+                "candidateEvaluations": {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "failedConstraints"
+                    ],
+                    "properties": {
+                      "failedConstraints": {
+                        "type": "array",
+                        "maxItems": 0
+                      }
+                    }
+                  },
+                  "minContains": 1,
+                  "maxContains": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "matchStatus": {
+                  "const": "NO_COMPATIBLE_SPECIFICATION"
+                }
+              },
+              "required": [
+                "matchStatus"
+              ]
+            },
+            "then": {
+              "properties": {
+                "candidateEvaluations": {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "failedConstraints"
+                    ],
+                    "properties": {
+                      "failedConstraints": {
+                        "type": "array",
+                        "maxItems": 0
+                      }
+                    }
+                  },
+                  "minContains": 0,
+                  "maxContains": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "matchStatus": {
+                  "const": "MULTIPLE_COMPATIBLE_SPECIFICATIONS"
+                }
+              },
+              "required": [
+                "matchStatus"
+              ]
+            },
+            "then": {
+              "properties": {
+                "candidateEvaluations": {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "failedConstraints"
+                    ],
+                    "properties": {
+                      "failedConstraints": {
+                        "type": "array",
+                        "maxItems": 0
+                      }
+                    }
+                  },
+                  "minContains": 2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}

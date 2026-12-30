@@ -1,0 +1,8 @@
+# MCP and schema validation runtime; Windows pywin32 supplies pywintypes.
+mcp==1.28.1
+jsonschema==4.26.0
+pywin32; sys_platform == "win32"
+# Shared TiDB HTTPS transport (TLS verified)
+requests
+# Local MySQL metadata adapter; RSA support for caching_sha2_password.
+PyMySQL[rsa]
