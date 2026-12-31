@@ -8,7 +8,7 @@
 
 ## 正式运行与发布范围
 
-- 唯一整合 MCP 入口：项目根目录下的 `本体/performance_mcp.py`。当前入口代码声明服务版本 3.9.12-i632-validation-knowledge、21项工具；应用层独立审核闭环为 I6.4.3。不要把下方历史版本号或旧迁移脚本当作现行部署依据。
+- 唯一整合 MCP 入口：项目根目录下的 `本体/performance_mcp.py`。当前入口代码声明服务版本 3.9.14-i822-business-context、21项工具；I8.2.1 在现有 prepare_business_analysis 中新增 PREPARE_CONTEXT（组合 DISCOVER 与单页 EXPLORE），保留既有 G3 协议；I8.2.2 附加 businessContext，并通过历史工具 BUSINESS_CONTEXT 分组分页；应用层独立审核闭环为 I6.4.3。不要把下方历史版本号或旧迁移脚本当作现行部署依据。
 - 根目录运行命令（当前已配置的 Python 环境）：`python -B -X utf8 本体/performance_mcp.py`。Cline 已有环境配置仍需保留；此阶段没有修改其配置或凭据。MySQL 元数据/原始事实与既有评价兼容通道仍是不同能力，不能据此宣称所有旧 TiDB 评价工具已切换为 MySQL。
 - `指标/` 是现有业务知识、JSON Schema、数据源及图谱映射定义；`本体/01_模型定义/`、`本体/计算定义/` 保存实体、关系和计算定义；`本体/validation_ontology/` 保存校验知识及服务。不要复制或重写这些权威文件。
 - `本体/` 中 Python 模块是 MCP/语义分析/资源及执行实现；`分公司评价/` 仍为现有评分配置、兼容实现和仿真 CSV，启动入口仍导入其模块；旧 TiDB 实现亦保留，不在此阶段删除。
@@ -25,3 +25,6 @@
 - Agent A 按 `.clinerules/ontology_response_rules.md` 调用审核模块，使用与 MCP 相同的 Python；Agent B 继续使用目标机器 PATH 上的独立 Cline CLI、用户主目录 `.cline-ontology-review` 和 `.cline-ontology-review-workspace`，后者必须为空且手动信任。目标机器单独配置模型，不复制 provider 密钥；保留隔离、禁用审核工具/MCP、禁止自动信任。检查器不能证明模型配置或信任已生效。
 - 新机 MySQL 需另外准备现有八张业务表与只读账号；当前 BASE 不含数据库数据和初始化 SQL。发布包的可选初始化材料位于上级 database_demo/；不得把本阶段检查结果当作业务数值或模型可用性保证。
 
+
+### I8.2.3
+`VALIDATE_DIRECTIONS` 用真实历史子图边引用简化原 G3 断言提交，不修改本体关系或执行授权。正式接口及状态说明见 `analysis_app/ontology_application.md`。

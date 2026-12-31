@@ -13,7 +13,7 @@ from .entity_matching import EntityMatchingService
 from .evidence import DecisionTraceService, EvidenceError, SQLiteDecisionEvidenceStore, new_analysis_id
 from .intent import IntentService
 from .models import (AnalysisIntent, AnalysisProposal, AnalysisRecord, Contract, EdgeId, EntityRef,
-                     GraphId, Identifier, MatchSuggestion, RetrievedKnowledge, RetrievalProgress, SeedRef, ReasonText, KnowledgeNeedType)
+                     GraphId, Identifier, MatchSuggestion, RetrievedKnowledge, RetrievalProgress, SeedRef, ReasonText, KnowledgeNeedType, ShortText, ProposalDirection, PropertyClaim, HypothesisClaim)
 from .proposal import AnalysisProposalValidator
 from .resolution import ResolutionService
 from .retrieval import RetrievalCoordinator
@@ -21,7 +21,8 @@ from .plan import PlanCreateRequest, PlanRevisionRequest, PlanValidateRequest, P
 
 from .execution import ExecutionTraceRequest, ExecutionTraceService
 from .conclusion import ConclusionRecordRequest, ConclusionTraceRequest, ConclusionFindRequest, ConclusionService
-from .open_semantics import SemanticCuesRequest, RelationOverviewRequest, semantic_cues, relation_overview
+from .open_semantics import (SemanticCuesRequest, RelationOverviewRequest, semantic_cues, relation_overview,
+                             BusinessContextRequest, business_context)
 
 EVIDENCE_PATH_ENV = 'G3_EVIDENCE_DB'
 MAX_RESPONSE_BYTES = 512 * 1024
@@ -30,6 +31,12 @@ MAX_RETRIEVALS = 50
 
 class DiscoverRequest(Contract):
     action: Literal['DISCOVER']
+    intent: AnalysisIntent
+
+
+class PrepareContextRequest(Contract):
+    """I8.2.1: one bounded, candidate-only G3 discovery + G2 exploration."""
+    action: Literal['PREPARE_CONTEXT']
     intent: AnalysisIntent
 
 
@@ -67,7 +74,64 @@ class ValidateRequest(RevisionRequest):
     proposals: list[AnalysisProposal] = Field(min_length=1, max_length=50)
 
 
-PreparationRequest = Annotated[DiscoverRequest | CatalogRequest | RetrieveRequest | NextPageRequest | ValidateRequest |
+class CompactEdgeClaim(Contract):
+    claimId: Identifier
+    analysisSubgraphId: GraphId
+    edgeId: EdgeId
+    expectedRelationType: Identifier | None = None
+    expectedFrom: EntityRef | None = None
+    expectedTo: EntityRef | None = None
+    expectedAttributes: dict[ShortText, JsonValue] = Field(default_factory=dict, max_length=30)
+
+
+class CompactDirection(Contract):
+    proposalId: Identifier
+    title: ShortText
+    objective: ReasonText
+    targets: list[SeedRef] = Field(min_length=1, max_length=100)
+    proposedReason: ReasonText
+    directionType: ProposalDirection
+    edgeClaims: list[CompactEdgeClaim] = Field(default_factory=list, max_length=50)
+    propertyClaims: list[PropertyClaim] = Field(default_factory=list, max_length=50)
+    hypotheses: list[HypothesisClaim] = Field(default_factory=list, max_length=50)
+
+
+class ValidateDirectionsRequest(RevisionRequest):
+    """Resolve archived edge references; reuse G3 structured claim validation."""
+    action: Literal['VALIDATE_DIRECTIONS']
+    directions: list[CompactDirection] = Field(min_length=1, max_length=10)
+
+
+def _expand_directions(store, record, request):
+    registered = {r.analysisSubgraphId for r in record.retrievals}
+    cache = {}
+    proposals = []
+    for d in request.directions:
+        claims = [_dump(c) for c in d.propertyClaims] + [_dump(c) for c in d.hypotheses]
+        if not 1 <= len(claims) + len(d.edgeClaims) <= 50:
+            raise EvidenceError('Each direction must contain 1 to 50 claims')
+        for ref in d.edgeClaims:
+            gid = ref.analysisSubgraphId
+            if gid not in registered:
+                raise EvidenceError('Graph is not part of this analysis revision: ' + ref.claimId)
+            if gid not in cache:
+                graph = store.load_graph(record.analysisId, record.revision, gid)
+                cache[gid] = {e['edgeId']: e for e in graph['edges']}
+            edge = cache[gid].get(ref.edgeId)
+            if edge is None:
+                raise EvidenceError('Edge is not part of the archived graph: ' + ref.claimId)
+            endpoint = lambda key: {k: edge[key][k] for k in ('entityType', 'entityId')}
+            claims.append(dict(claimId=ref.claimId, kind='RELATION_PRESENT', analysisSubgraphId=gid,
+                               edgeId=ref.edgeId, relationType=ref.expectedRelationType or edge['relationType'],
+                               fromEntity=_dump(ref.expectedFrom) if ref.expectedFrom else endpoint('from'),
+                               toEntity=_dump(ref.expectedTo) if ref.expectedTo else endpoint('to'),
+                               expectedAttributes=ref.expectedAttributes))
+        proposals.append(AnalysisProposal.model_validate(dict(d.model_dump(mode='json', exclude={'edgeClaims','propertyClaims','hypotheses'}), knowledgeClaims=claims)))
+    return ValidateRequest(action='VALIDATE_PROPOSALS', analysisId=request.analysisId,
+                           expectedRevision=request.expectedRevision, proposals=proposals)
+
+
+PreparationRequest = Annotated[PrepareContextRequest | DiscoverRequest | CatalogRequest | RetrieveRequest | NextPageRequest | ValidateRequest | ValidateDirectionsRequest |
                                PlanCreateRequest | PlanRevisionRequest | PlanValidateRequest | ConclusionRecordRequest | SemanticCuesRequest,
                                Field(discriminator='action')]
 
@@ -109,7 +173,7 @@ class TraceObjectRequest(TraceBase):
     edgeId: EdgeId | None = None
 
 
-TraceRequest = Annotated[TraceRecordRequest | TraceHistoryRequest | TraceGraphRequest | TraceObjectRequest | PlanTraceRequest | ExecutionTraceRequest | ConclusionTraceRequest | ConclusionFindRequest | RelationOverviewRequest,
+TraceRequest = Annotated[TraceRecordRequest | TraceHistoryRequest | TraceGraphRequest | TraceObjectRequest | PlanTraceRequest | ExecutionTraceRequest | ConclusionTraceRequest | ConclusionFindRequest | RelationOverviewRequest | BusinessContextRequest,
                          Field(discriminator='action')]
 
 
@@ -133,7 +197,22 @@ def _bounded(result):
 
 def _proposal_summary(p):
     direction = next((c for c in p.validationChecks if c.checkType == 'DIRECTION_APPLICABILITY'), None)
+    facts = [c for c in p.claimVerifications if c.claim.kind != 'BUSINESS_HYPOTHESIS']
+    hypotheses = [c for c in p.claimVerifications if c.claim.kind == 'BUSINESS_HYPOTHESIS']
+    passed = direction is not None and direction.status == 'PASS'
+    if p.evidenceStatus == 'INVALID':
+        business_status = 'CONTRADICTED'
+    elif p.evidenceStatus == 'SUPPORTED' and passed:
+        business_status = 'KNOWLEDGE_READY'
+    elif facts and hypotheses and all(c.status == 'VERIFIED' for c in facts) and passed:
+        business_status = 'HYPOTHESIS_WITH_KNOWLEDGE_BASIS'
+    else:
+        business_status = 'INSUFFICIENT_EVIDENCE'
     return {'proposalId': p.proposal.proposalId, 'title': p.proposal.title, 'evidenceStatus': p.evidenceStatus,
+            'businessDirectionStatus': business_status,
+            'verifiedFactCount': sum(c.status == 'VERIFIED' for c in facts),
+            'hypotheses': [{'claimId': c.claim.claimId, 'hypothesis': c.claim.hypothesis, 'status': c.status} for c in hypotheses],
+            'freeTextVerified': False,
             'confirmationStatus': p.confirmationStatus, 'decisionReason': p.decisionReason,
             'directionApplicability': _dump(direction) if direction else None,
             'recommendationEligible': p.evidenceStatus == 'SUPPORTED' and direction is not None and direction.status == 'PASS',
@@ -244,10 +323,72 @@ class SemanticAnalysisMCPService:
             raise EvidenceError('分析不存在或版本已变化；先查询历史及最新记录')
         return record
 
+    def _prepare_context(self, request: PrepareContextRequest) -> dict:
+        # Reuse the public G3 operations, including their validation, locking,
+        # revision history, response budgets and atomic snapshot persistence.
+        # This is not a new semantic matcher or a proposal generator.
+        if set(request.intent.intentTypes) == {'TRACEABILITY'}:
+            raise EvidenceError('历史回溯请使用trace_analysis_evidence，不创建新分析记录')
+        discovery = self.prepare_business_analysis(DiscoverRequest(action='DISCOVER', intent=request.intent))
+        flags = {'entryProtocolVersion': 'I8.2.1-1.0', 'discoveryRevision': discovery['revision'],
+                 'businessRowsAccessed': False, 'modelInvoked': False,
+                 'directionValidated': False}
+        if discovery['preparationStatus'] == 'NEEDS_MENTION_CLARIFICATION':
+            return _bounded(dict(discovery, **flags, completedStages=['DISCOVER'],
+                                 contextStatus='NEEDS_MENTION_CLARIFICATION',
+                                 nextAction='请补充业务主题或指标线索；不猜测实体。'))
+        # Exactly one existing EXPLORE page, using the existing default bounds.
+        # A retrieved ambiguous candidate is never a chosen or confirmed entity.
+        try:
+            result = self.prepare_business_analysis(RetrieveRequest(action='RETRIEVE',
+                analysisId=discovery['analysisId'], expectedRevision=discovery['revision']))
+        except (EvidenceError, ValueError):
+            # DISCOVER was already persisted; return the persisted ID so callers
+            # can resume via existing RETRIEVE, rather than creating duplicate records.
+            return _bounded(dict(discovery, **flags, completedStages=['DISCOVER'],
+                                 contextStatus='RETRIEVAL_NOT_COMPLETED',
+                                 nextAction='初步发现已保存；检查现有记录并按需使用RETRIEVE，不自动重试。'))
+        progress = result['retrievalProgress']
+        states = {m['matchStatus'] for m in result['matchStatuses']}
+        review = bool(result['pendingMatchCount'] or states & {'AMBIGUOUS', 'CONFLICT', 'UNMATCHED', 'CANDIDATE'})
+        if progress['status'] == 'NOT_REQUIRED':
+            status = 'NO_RETRIEVAL_REQUIRED'
+        elif review:
+            status = 'NEEDS_SEMANTIC_REVIEW'
+        elif not result['newGraphs']:
+            status = 'RETRIEVAL_NOT_COMPLETED'
+        elif progress['status'] == 'COMPLETE':
+            status = 'EXPLORATORY_CONTEXT_READY'
+        else:
+            status = 'PARTIAL_CONTEXT'
+        if review:
+            next_action = ('查看真实候选及歧义；必要时SEMANTIC_CUES或CATALOG_PAGE后使用RETRIEVE。'
+                           '探索子图仅为候选，不自动选定实体或方向。')
+        elif status == 'NO_RETRIEVAL_REQUIRED':
+            next_action = '本次无需扩展子图；历史问题使用trace_analysis_evidence。'
+        elif not result['newGraphs']:
+            next_action = '查看检索失败或缺口；不自动重试或扩大范围。'
+        else:
+            next_action = ('依据现有候选子图形成分析方向；仅在需要时FOCUSED或按需读取历史图证据，'
+                           '再VALIDATE_PROPOSALS；不自动翻页或执行。')
+        # No full graphs or repeated discovery payload. Exact records remain
+        # retrievable by analysisId/revision through the original trace tool.
+        # Attach the business projection of the one committed snapshot. Never
+        # run G2 again or merge evidence from different graph revisions.
+        if result['newGraphs']:
+            gid = result['newGraphs'][0]['analysisSubgraphId']
+            graph = self._store().load_graph(result['analysisId'], result['revision'], gid)
+            result['businessContext'] = business_context(graph)
+        return _bounded(dict(result, **flags,
+                             completedStages=['DISCOVER','RETRIEVE'], contextStatus=status,
+                             nextAction=next_action))
+
     def prepare_business_analysis(self, request: PreparationRequest) -> dict:
         """G3业务分析准备（不执行取数或计算）。DISCOVER提交结构化意图；CATALOG_PAGE查真实语义目录；RETRIEVE提供语义建议并召回；NEXT_RETRIEVAL_PAGE继续分页；VALIDATE_PROPOSALS提交结构化候选方向。使用服务器返回的analysisId和expectedRevision。证据查看用trace_analysis_evidence。任何候选均未获执行授权。"""
         request = TypeAdapter(PreparationRequest).validate_python(request)
         with self._lock:
+            if isinstance(request, PrepareContextRequest):
+                return self._prepare_context(request)
             if isinstance(request, ConclusionRecordRequest):
                 return _bounded(ConclusionService(self._store()).record(request))
             if isinstance(request, (PlanCreateRequest, PlanRevisionRequest, PlanValidateRequest)):
@@ -274,6 +415,8 @@ class SemanticAnalysisMCPService:
                 return _bounded({'analysisId': record.analysisId, 'revision': record.revision,
                                  'catalog': _dump(catalog), 'catalogScope': 'CURRENT_ONTOLOGY_REVIEW_NOT_HISTORICAL_SNAPSHOT',
                                  'executionAuthorized': False})
+            if isinstance(request, ValidateDirectionsRequest):
+                request = _expand_directions(self._store(), record, request)
             if isinstance(request, ValidateRequest):
                 if record.retrievalProgress is None:
                     raise EvidenceError('先完成候选知识召回，再提交候选分析方向')
@@ -283,6 +426,7 @@ class SemanticAnalysisMCPService:
                                                               proposals=[_dump(p) for p in proposals]))
                 output = dict(_summary(updated), validationScope='HISTORICAL_RETRIEVED_ONTOLOGY_NOT_CURRENT_REVALIDATION',
                               proposalDecisions=[_proposal_summary(p) for p in proposals],
+                              directionProtocolVersion='I8.2.3-1.0', freeTextVerified=False,
                               nextAction='Only recommendationEligible=true is knowledge-supported; all directions remain unconfirmed. Stop and clarify failed checks.')
                 _bounded(output)
                 self._store().save(updated)
@@ -359,6 +503,11 @@ class SemanticAnalysisMCPService:
                 raise EvidenceError('分析版本不存在')
             if isinstance(request, RelationOverviewRequest):
                 return _bounded(relation_overview(store, record, request))
+            if isinstance(request, BusinessContextRequest):
+                graph = store.load_graph(record.analysisId, record.revision, request.graphId)
+                return _bounded(dict(business_context(graph, group=request.group, offset=request.offset,
+                                                      limit=request.limit),
+                                     analysisId=record.analysisId, revision=record.revision))
             base = {'analysisId': record.analysisId, 'revision': record.revision, 'executionAuthorized': False,
                     'traceScope': 'ANALYSIS_DECISION_AND_ONTOLOGY_KNOWLEDGE',
                     'factExecutionEvidenceStatus': 'NOT_CAPTURED_IN_G3', 'conclusionEvidenceStatus': 'NOT_CAPTURED_IN_G3'}

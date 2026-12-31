@@ -1,6 +1,6 @@
 {
-  "release": "I8.1-policy-1.0",
-  "serviceVersion": "3.9.12-i632-validation-knowledge",
+  "release": "I8.2.3-dynamic-directions",
+  "serviceVersion": "3.9.15-i823-dynamic-directions",
   "transport": "stdio",
   "baseFileCount": 86,
   "sourceProjectFileHashes": {
@@ -100,10 +100,13 @@
     "project/deployment_layout.json",
     "project/本体/README.md",
     "project/本体/ontology_mcp.py",
-    "project/本体/performance_mcp.py"
+    "project/本体/performance_mcp.py",
+    "project/本体/semantic_analysis/mcp_service.py",
+    "project/本体/semantic_analysis/open_semantics.py",
+    "smoke_test.py"
   ],
   "sha256": {
-    "README_DEPLOYMENT.md": "77a2e1be6253576b87659e89a6026f54f2f2f9cdaed7581c70731a3e533663d9",
+    "README_DEPLOYMENT.md": "d99f191b21bca77d5d60e08e191fe37e0fbb66abc4439407b8a0234461843eba",
     "database_demo/01_create_tables.sql": "cea842bd8dd19120cbefa3a303bf6cee5676c64562769f46347337aff3e9fa75",
     "database_demo/02_load_demo_data.sql": "82435fc4f429c712bccd1eebc755771d8a26695b3bca23836f89eb8d53f5ffa9",
     "project/.clinerules/ontology_response_rules.md": "3caab5b2bd1d5ce594702e442a0548d32d8e25dd162a5002816811d1dedad1bf",
@@ -145,7 +148,7 @@
     "project/指标/知识图谱映射/kg_mapping_spec.json": "5744022940aa487a3e0220eac6b3320b8e67bfefec3f1303b2283c7e4c921195",
     "project/本体/01_模型定义/entity_types.json": "394280ee933a25f3f7d68806bf5a55c8dcd97a459f473990357256d1beb495c9",
     "project/本体/01_模型定义/relation_types.json": "b9e52b9ce347d65abeb074356513f73a7aff50b7f1c915ec0e06dd3ba3ae6358",
-    "project/本体/README.md": "61b6e78d11e2bc5f2ea2a8adfcf0fa4830c232fda530180a187ff48169b2c2bd",
+    "project/本体/README.md": "7326ac2d72d58205fb8486dfd4365bec71f871d2bec51329f20345636dfb91f0",
     "project/本体/business_view.py": "7fe6e9c8000e88d8109e5f1213fc1b078ec94f15d5a682232811fa640fbb5977",
     "project/本体/data_discovery.py": "45bcb3aab4e421a7baff3853e7954188f54593cedf69f6e1586fc99c51bc247c",
     "project/本体/data_discovery_service.py": "8f1bca4e89815b759b12dc9382155fdf5cf73ccac9de29250bf1992826a696b3",
@@ -157,7 +160,7 @@
     "project/本体/mysql_query.py": "7b8fe781c1a18de35679f75972ee60dde3def077046802e00a5692e6da838abf",
     "project/本体/mysql_source.py": "1a4c1bbd72d4f47ff42b9a61e7272a471fc09c35ed79f0add686e32245fbc020",
     "project/本体/ontology_mcp.py": "7d00a42edb223808e0d6cb8c800477b4e23625a324a448192aae375f0db614c9",
-    "project/本体/performance_mcp.py": "7002a9cd9e8521fb13c38179de575e2580196c1cf4d22e31fcaba56389d634ae",
+    "project/本体/performance_mcp.py": "f431c1bc6fd9d1cc13a9a598a9f0c4b5c3a435ecbf0263fc6c3d31efb9a9eb82",
     "project/本体/resource_binding.py": "c1bdca5114fffc2a6df2d20ab1bf11cfd682646ee4247102b32a96e0b9a29fcd",
     "project/本体/semantic_analysis/__init__.py": "6c510499947b23b57a45229d2e55acaf4d1f2e32541688a998d65b4146741662",
     "project/本体/semantic_analysis/conclusion.py": "ffd2bc888fcc190a138ed78e56bc08eacef4ab4b6a49a6cad315505289ed344b",
@@ -165,10 +168,10 @@
     "project/本体/semantic_analysis/evidence.py": "9997b1a3625a4e0c7719b6613a7fdec21c48a587885be3ece9b9ffa3100d504d",
     "project/本体/semantic_analysis/execution.py": "73d2183b1640815a6734043712010771c3741d150414837d1de28fa7a634cd88",
     "project/本体/semantic_analysis/intent.py": "1e3753c55872d5f696e8b6710518a86e2673a406bd63651b816a8dbb5ede946f",
-    "project/本体/semantic_analysis/mcp_service.py": "7f7e8dcc16156383be172a3b7c0ad51336ffb601f04cdb6918e6d3ff85f65153",
+    "project/本体/semantic_analysis/mcp_service.py": "91c2c26a5eda6b1c508d24baf7789dc090eb672c0af40940e7b46e92516db4d0",
     "project/本体/semantic_analysis/models.py": "25946e1c5238cbda97b1052b900f490af4a4292b9b7a6945772711c240dd7417",
     "project/本体/semantic_analysis/mysql_recipe.py": "913a998d2c833ed8fecc39e0f0bf252df9baac25a850b0ddd6a017bef99fd0ca",
-    "project/本体/semantic_analysis/open_semantics.py": "4a88cdcf37f49dd50cc5590812195e7c7f9f6feec53235bb7a35b2dd83bbefcf",
+    "project/本体/semantic_analysis/open_semantics.py": "77758326a8732364cb7e77f0908c53e99aa642d240a9492214161c95501d912b",
     "project/本体/semantic_analysis/plan.py": "5b6ace0b586c44ad89df347804f846a5821cb8c6763ac83028a59e44c7f4f831",
     "project/本体/semantic_analysis/proposal.py": "65aa70c6a9799216e6ade8d67ca117382cafe91edf7282f6db857d3037e7fc82",
     "project/本体/semantic_analysis/resolution.py": "78e7c39b68e46cd2af64c71d64f9cd8bef652a2754e94556e501051d1325308c",
@@ -191,10 +194,13 @@
     "project/本体/计算定义/indicator_calculation_expressions.json": "86540f88ba442ef73e7da2d750604c13f2d952bc2b97682ad0e4f89d759fe1ce",
     "project/本体/计算定义/indicator_relationships.json": "96c5bc8a545d57695013b2d8c85bd6d8eff63c4a682ea761f66cfb45a7df33d0",
     "project/本体/计算定义/operand_specification_bindings.json": "323151955095e28cdd84f05cbdcc5996b9c4d5d6da5bd295a0cd1dd454c4a898",
-    "smoke_test.py": "dec80fc6952e726a67fd27b2a1403ad9f0c0801a64728bcf41302e50f7f17397",
+    "smoke_test.py": "c8eccb62e6e0c5929c3194fc02b831b0c17045991c212aaf33c7a3db35e5673e",
     "verify_release.py": "df470de493464b275b806ff9450fc59d9e183bcccd74542395c25f9b8e127559",
-    "project/analysis_app/ontology_application.md": "9b102a3523edc8d8c437c7e92d7877a01ab55c2ff290cf4596814aefba7cdbd9",
-    "AGENTS.md": "df4f3dff7ba12d8c917f575f4d9459c2910e23e5fa659770039eca9169814cfa"
+    "project/analysis_app/ontology_application.md": "a52207277d408cc17bde39fd8e49ca432e019e4f726614e1ef790994357928dd",
+    "AGENTS.md": "3f64797b6bdcdc810fd3da2a74adc96de29cd3ae0d50f384b9bf320c2292b8a4"
   },
-  "applicationPolicyVersion": "I8.1-1.0"
+  "applicationPolicyVersion": "I8.2.3-1.0",
+  "analysisEntryProtocolVersion": "I8.2.1-1.0",
+  "businessContextProtocolVersion": "I8.2.2-1.0",
+  "directionProtocolVersion": "I8.2.3-1.0"
 }

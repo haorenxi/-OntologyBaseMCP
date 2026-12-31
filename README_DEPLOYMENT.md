@@ -1,12 +1,12 @@
-# 分支机构经营评价本体：I7.4 通用部署交付
+# 分支机构经营评价本体：I8.2.2 通用部署交付
 
-本发布包以 **标准 MCP stdio** 为接口，不依赖 DeerFlow、Cline 或特定编排器。业务范围保持分支机构经营评价，不新增金融风控或其他业务包。服务版本保留 3.9.12-i632-validation-knowledge（21 个工具）。I7.4 只是交付版本，不是本体知识版本。
+本发布包以 **标准 MCP stdio** 为接口，不依赖 DeerFlow、Cline 或特定编排器。业务范围保持分支机构经营评价，不新增金融风控或其他业务包。服务版本 3.9.14-i822-business-context（21 个工具）。本体知识版本不变。
 
 ## 1. 包的组成与边界
 
 - `project/`：86 个基础文件，全部业务及校验本体、G2/G3/G4/G5、本地 MySQL 资源适配、历史兼容评价能力、独立审核应用及 Cline 兼容规则。运行入口始终是 `project/本体/performance_mcp.py`。
 - `database_demo/`：现有 D1.2 八张业务表的建表脚本及 D2 仿真数据（与指标 ID、公式无耦合）。仅供新空库初始化，不是实际企业数据，不会在启动时自动导入。
-- `smoke_test.py`：标准 MCP 客户端验收，默认只验证工具列表、知识查询、子图、校验目录；`--mysql` 只读取 Schema，不计算或读取明细，不启动模型。
+- `smoke_test.py`：标准 MCP 客户端验收，默认验证工具列表、知识查询、子图、校验目录、组合分析入口、归档业务知识分组及历史回溯（临时独立证据库）；`--mysql` 只读取 Schema，不计算或读取明细，不启动模型。
 - `verify_release.py`、`RELEASE_MANIFEST.json`：交付文件摘要检查；摘要不是数字签名或企业业务批准。清单记录所有基础文件的原始摘要；发布副本仅去除 README 历史章节和增加通用 stdio 配置输出模式，其他业务知识及运行实现原样保留。
 - 不分发：历史证据库、审核回执、执行授权、用户配置、模型/数据库密钥、开发增量包、缓存和旧测试夹具。旧年度评价/规格API的 TiDB 兼容模块仍在，但不意味着 MySQL 已承接这些旧通道。
 
@@ -59,6 +59,8 @@ python -B -X utf8 smoke_test.py --mysql
 
 ## 6. 通用应用规范与可选独立审核
 
+开放式分析优先使用现有 prepare_business_analysis 的 PREPARE_CONTEXT 操作，提交原始问题及原 G3 结构化 intent。一次请求复用原 DISCOVER 和至多一个 EXPLORE 子图，保留真实证据版本，不自动确认实体、核验方向、翻页、创建计划或读取业务数据；旧单步操作继续支持。I8.2.2 默认附加 businessContext：按真实归档边组织领域归属、规格、计算、规则和资源。trace_analysis_evidence BUSINESS_CONTEXT 可对指定历史图的分组分页；跨图桥接仍使用 RELATION_OVERVIEW。没有新的业务关系或数据访问。
+
 所有宿主必须加载 `project/analysis_app/ontology_application.md` 为应用指令（根 AGENTS.md 为入口提示；也可读取 MCP resource `ontology://application-policy`，客户端须支持并主动加载）。单纯注册工具不会自动加载规范。默认业务视图、审核 OFF；不自动搜索任何 Cline 环境或复制凭据。仅 Cline 宿主由运营者事先配置 `ONTOLOGY_REVIEW_BACKEND=cline`，`review_handoff.py --backend cline` 才调用已配置独立审核，禁止智能体自身设置变量或修复信任。DSH/DeerFlow 不使用 Cline 专用规则。
 
 Agent A：理解用户问题 → 召回 G2/G3 本体子图 → 给出业务分析路径 → 需要时创建 G4 计划并按授权调用 G5 → 生成完整初稿及精确证据引用。普通业务回答不默认展示内部 ID/技术状态，只在追问时回溯。无需数值时不访问数据库，不强制创建数值任务。
@@ -78,3 +80,6 @@ Agent B：收到 A 已有回答（不是原始问题的单独审查），按 `pr
 5. 审核智能体是否发现回答中超出证据的表述？修订后保留审核记录。（目标宿主 B 适配后才可验收）
 
 先完成 1–3，再做跨轮回溯和独立审核。标准 MCP 发布与平台上的全功能业务验收分别记录。
+
+## I8.2.3 — Dynamic directions
+`prepare_business_analysis`: prefer `VALIDATE_DIRECTIONS` after `PREPARE_CONTEXT` or focused retrieval. It expands archived graph/edge references into existing G3 claims; no new tools, model calls, permanent relationships or execution privileges. Existing `VALIDATE_PROPOSALS` remains supported. Free-text hypotheses are not verified facts. See `project/analysis_app/ontology_application.md`.

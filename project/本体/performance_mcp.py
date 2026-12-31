@@ -33,8 +33,8 @@ from mysql_query import MySQLDataReader, ALLOWED_TABLES as MYSQL_DATA_TABLES
 from validation_ontology.service import ValidationRequest, ValidationService, VERSION as VALIDATION_VERSION
 
 BASE_VERSION = "3.2.3-config-authority"
-PREVIOUS_APP_VERSION = "3.9.11-i5-open-semantics"
-APP_VERSION = "3.9.12-i632-validation-knowledge"
+PREVIOUS_APP_VERSION = "3.9.13-i821-analysis-entry"
+APP_VERSION = "3.9.15-i823-dynamic-directions"
 DEMO_DATASET = load_json(EVAL/"config/evaluation_input_bindings.json")["dataset_id"]
 DEFAULT_YEAR = load_json(EVAL/"config/evaluation_groups.json")["evaluation_period"]
 KNOWLEDGE_TOOLS = (
@@ -246,7 +246,7 @@ class PerformanceService:
     def get_service_info(self) -> dict:
         """确认组合服务版本、知识规模、工具清单和仿真数据接入配置；不发起网络请求。"""
         result = self.ontology.get_service_info()
-        result.update(applicationPolicyVersion="I8.1-1.0", applicationPolicyPath="analysis_app/ontology_application.md", defaultAnswerView="BUSINESS", reviewerDefault="OFF", applicationPolicyResource="ontology://application-policy")
+        result.update(applicationPolicyVersion="I8.2.3-1.0", directionProtocolVersion="I8.2.3-1.0", preferredDirectionAction="VALIDATE_DIRECTIONS", businessContextProtocolVersion="I8.2.2-1.0", analysisEntryProtocolVersion="I8.2.1-1.0", preferredBusinessAnalysisAction="PREPARE_CONTEXT", applicationPolicyPath="analysis_app/ontology_application.md", defaultAnswerView="BUSINESS", reviewerDefault="OFF", applicationPolicyResource="ontology://application-policy")
         result.update(validationProtocolVersion=VALIDATION_VERSION, validationTools=list(VALIDATION_TOOLS), validationReadOnly=True, validationFreeTextSupported=False, validationModelInvocationSupported=False)
         result.update(
             serviceVersion=APP_VERSION, knowledgeServiceVersion=KNOWLEDGE_VERSION,
@@ -374,11 +374,11 @@ class PerformanceService:
         return self._semantic_analysis_service
 
     def prepare_business_analysis(self, request: PreparationRequest) -> dict:
-        """开放式经营评价、分析方向与跨域业务问题的首选入口；简单定义不强制走G3。业务回答默认中文业务名称、关键依据和限制，不展示内部ID；只有需要实际数据才进入资源与数值计划。G3分析准备：DISCOVER意图；CATALOG_PAGE按需；RETRIEVE默认EXPLORE，遇STOP_AND_CLARIFY_SCOPE先澄清，FOCUSED定向召回；VALIDATE_PROPOSALS核验方向。G4: PLAN_CREATE引用实际analysisId/analysisRevision及proposalId创建计划；PLAN_REVISE增量版本；PLAN_VALIDATE复用G2，仅校验，不查询事实；I3支持knowledgeTasks与resourceEvidenceIds，资源附件默认只校验版本且不授予执行权限。I3.1 knowledgeAnalysisStatus与factValidationStatus独立，analysisMode=KNOWLEDGE_ANALYSIS禁止数值任务；checkFactPresence=true时仅对当前MySQL候选字段做非空存在性只读核验，不返回业务值、不等同口径确认。I4.1 数值任务可传 factRecipes：按G2事实ID、当前I2证据、表、度量、聚合、日期、机构及过滤条件提供本次分析假设，校验后走原G5；不修改本体永久映射。仅年度分公司、datasetId为当前物理库名。I4.2 同一计划可包含多个经G3支持的规格及独立事实定义，市场叶事实显式marketValues指定市场编码，不按机构过滤；同一指标跨年比较需保持事实读取口径一致。I5 SEMANTIC_CUES按真实本体名称、定义、归属理由搜索模型拆解短语，结果只用于已有MatchSuggestion；跨领域方向CROSS_DOMAIN_EXPLORATION须有真实共享归属，不是计算关系。I4.3 CONCLUSION_RECORD关联历史G3/可选G4及已执行G5，claims区分KNOWLEDGE、MEASURED（服务端取已存结果）、INTERPRETATION、HYPOTHESIS、LIMITATION，不自动证明模型文字或因果。模型报告的用户范围不是正式确认；MCP不提供授权动作。"""
+        """开放式经营评价、分析方向与跨域业务问题的首选入口；简单定义不强制走G3。业务回答默认中文业务名称、关键依据和限制，不展示内部ID；只有需要实际数据才进入资源与数值计划。G3首选 PREPARE_CONTEXT(intent)：一次提交原问题及结构化意图，复用DISCOVER与单页EXPLORE，保存真实版本并返回businessContext（真实关系分组及证据引用）；歧义保留候选，不自动选定或扩大范围。需继续使用返回analysisId和revision作为expectedRevision。DISCOVER意图仍兼容；CATALOG_PAGE按需；RETRIEVE默认EXPLORE，遇STOP_AND_CLARIFY_SCOPE先澄清，FOCUSED定向召回；VALIDATE_PROPOSALS核验方向。G4: PLAN_CREATE引用实际analysisId/analysisRevision及proposalId创建计划；PLAN_REVISE增量版本；PLAN_VALIDATE复用G2，仅校验，不查询事实；I3支持knowledgeTasks与resourceEvidenceIds，资源附件默认只校验版本且不授予执行权限。I3.1 knowledgeAnalysisStatus与factValidationStatus独立，analysisMode=KNOWLEDGE_ANALYSIS禁止数值任务；checkFactPresence=true时仅对当前MySQL候选字段做非空存在性只读核验，不返回业务值、不等同口径确认。I4.1 数值任务可传 factRecipes：按G2事实ID、当前I2证据、表、度量、聚合、日期、机构及过滤条件提供本次分析假设，校验后走原G5；不修改本体永久映射。仅年度分公司、datasetId为当前物理库名。I4.2 同一计划可包含多个经G3支持的规格及独立事实定义，市场叶事实显式marketValues指定市场编码，不按机构过滤；同一指标跨年比较需保持事实读取口径一致。I5 SEMANTIC_CUES按真实本体名称、定义、归属理由搜索模型拆解短语，结果只用于已有MatchSuggestion；跨领域方向CROSS_DOMAIN_EXPLORATION须有真实共享归属，不是计算关系。I4.3 CONCLUSION_RECORD关联历史G3/可选G4及已执行G5，claims区分KNOWLEDGE、MEASURED（服务端取已存结果）、INTERPRETATION、HYPOTHESIS、LIMITATION，不自动证明模型文字或因果。模型报告的用户范围不是正式确认；MCP不提供授权动作。"""
         return self._semantic_service().prepare_business_analysis(request)
 
     def trace_analysis_evidence(self, request: TraceRequest) -> dict:
-        """G3历史证据回溯：RECORD、HISTORY、GRAPH_PAGE、OBJECT。G4 PLAN_TRACE使用analysisPlanId、revision读取计划、历史、事件、执行子图；默认summary。G5 EXECUTION_TRACE以真实executionId按需回溯，history按analysisPlanId及明确revision查询。I5 RELATION_OVERVIEW按实际analysisId/revision读取已归档子图，分页展示domains/bridges/relations及原始边证据，不重新召回。I4.3 CONCLUSION_FIND按明确analysisId或原问题字面片段查历史结论（多结果需澄清），CONCLUSION_TRACE使用已保存conclusionId，按summary/decision/semantic/calculation/data/conclusion分节回溯；默认业务问题不展示底层证据。只读，不重新召回、取数或计算。"""
+        """G3历史证据回溯：RECORD、HISTORY、GRAPH_PAGE、OBJECT。G4 PLAN_TRACE使用analysisPlanId、revision读取计划、历史、事件、执行子图；默认summary。G5 EXECUTION_TRACE以真实executionId按需回溯，history按analysisPlanId及明确revision查询。I8.2.2 BUSINESS_CONTEXT按指定analysisId/revision/graphId投影归档子图，group可分页；不重新召回。I5 RELATION_OVERVIEW按实际analysisId/revision读取已归档子图，分页展示domains/bridges/relations及原始边证据，不重新召回。I4.3 CONCLUSION_FIND按明确analysisId或原问题字面片段查历史结论（多结果需澄清），CONCLUSION_TRACE使用已保存conclusionId，按summary/decision/semantic/calculation/data/conclusion分节回溯；默认业务问题不展示底层证据。只读，不重新召回、取数或计算。"""
         return self._semantic_service().trace_analysis_evidence(request)
 
     def validate_business_analysis(self, request: ValidationRequest) -> dict:
