@@ -1,8 +1,8 @@
 {
-  "release": "I7.4-1.0",
+  "release": "I8.1-policy-1.0",
   "serviceVersion": "3.9.12-i632-validation-knowledge",
   "transport": "stdio",
-  "baseFileCount": 85,
+  "baseFileCount": 86,
   "sourceProjectFileHashes": {
     "本体/01_模型定义/entity_types.json": "394280ee933a25f3f7d68806bf5a55c8dcd97a459f473990357256d1beb495c9",
     "本体/01_模型定义/relation_types.json": "b9e52b9ce347d65abeb074356513f73a7aff50b7f1c915ec0e06dd3ba3ae6358",
@@ -91,19 +91,27 @@
     "deployment_config.py": "65c9d2ad27dec4278a22d7a828799949efe748bf10968aa57a7f9e0650502ccf"
   },
   "releaseOnlyChanges": [
+    "AGENTS.md",
+    "README_DEPLOYMENT.md",
+    "project/.clinerules/ontology_response_rules.md",
+    "project/analysis_app/ontology_application.md",
+    "project/analysis_app/review_handoff.py",
+    "project/deployment_config.py",
+    "project/deployment_layout.json",
     "project/本体/README.md",
-    "project/deployment_config.py"
+    "project/本体/ontology_mcp.py",
+    "project/本体/performance_mcp.py"
   ],
   "sha256": {
-    "README_DEPLOYMENT.md": "d13a19341c2b9df6d38de01c5f79bea2d1d0b33053a0adff12b4629bb481dd33",
+    "README_DEPLOYMENT.md": "77a2e1be6253576b87659e89a6026f54f2f2f9cdaed7581c70731a3e533663d9",
     "database_demo/01_create_tables.sql": "cea842bd8dd19120cbefa3a303bf6cee5676c64562769f46347337aff3e9fa75",
     "database_demo/02_load_demo_data.sql": "82435fc4f429c712bccd1eebc755771d8a26695b3bca23836f89eb8d53f5ffa9",
-    "project/.clinerules/ontology_response_rules.md": "c8f270f9d766f2d06d49d4635e67fe36e919560c6fb365c3200ec1e891c4845e",
+    "project/.clinerules/ontology_response_rules.md": "3caab5b2bd1d5ce594702e442a0548d32d8e25dd162a5002816811d1dedad1bf",
     "project/analysis_app/review_finalize.py": "bdb9a49b3c8c1162a2d11f11607b72d8e8f655fb069b011023375d39a42b24fa",
-    "project/analysis_app/review_handoff.py": "bf6af283b6f26c77dec4338640ed34741cf804ee6d4e5c8927e26396d7c44abc",
+    "project/analysis_app/review_handoff.py": "d85631d74ceb677e3fa8b2fd67de419435ffef8bb31f9c230930fdc445e8a6d3",
     "project/analysis_app/review_knowledge.py": "bda409646c56cdaed1757348ccf03b316409eee290843394adcc68055fa0c749",
-    "project/deployment_config.py": "7fe9df6f84ec4f0094108a47861dabd6dca5f18fdc906cf7235c01ed0c3ac9ff",
-    "project/deployment_layout.json": "bf44fd67a994ad5d1060560056348b188876d9bfee5810afb9cb15314ad2cb93",
+    "project/deployment_config.py": "86cff97c0592d28a226c029b225c74852def36726ae8ebfe42356e127b429910",
+    "project/deployment_layout.json": "66fa8ae21f0c4c7c5da466bc31b7aec69173481186aaa0a01dbc7160ec55cb68",
     "project/requirements-mcp.txt": "30f6fd89314a92624aad811c88ca2ee22a0281f57676bfbe16a19b6991043b06",
     "project/分公司评价/config/evaluation_groups.json": "39fc5f6275155901b0305bade4302ef29cad948e8e861dfd40476c14877ffa70",
     "project/分公司评价/config/evaluation_input_bindings.json": "3a1679728a629c869950c0e01d26223fd267798dc8edc0cbd1bcead592d2e5c4",
@@ -137,7 +145,7 @@
     "project/指标/知识图谱映射/kg_mapping_spec.json": "5744022940aa487a3e0220eac6b3320b8e67bfefec3f1303b2283c7e4c921195",
     "project/本体/01_模型定义/entity_types.json": "394280ee933a25f3f7d68806bf5a55c8dcd97a459f473990357256d1beb495c9",
     "project/本体/01_模型定义/relation_types.json": "b9e52b9ce347d65abeb074356513f73a7aff50b7f1c915ec0e06dd3ba3ae6358",
-    "project/本体/README.md": "76b02c48e6e14f30d75ac5e39e0ced9e0194806cf51b1a04aeef37afd996c399",
+    "project/本体/README.md": "61b6e78d11e2bc5f2ea2a8adfcf0fa4830c232fda530180a187ff48169b2c2bd",
     "project/本体/business_view.py": "7fe6e9c8000e88d8109e5f1213fc1b078ec94f15d5a682232811fa640fbb5977",
     "project/本体/data_discovery.py": "45bcb3aab4e421a7baff3853e7954188f54593cedf69f6e1586fc99c51bc247c",
     "project/本体/data_discovery_service.py": "8f1bca4e89815b759b12dc9382155fdf5cf73ccac9de29250bf1992826a696b3",
@@ -148,8 +156,8 @@
     "project/本体/mapping_loader.py": "9d3f55a2ada2c4ebe3bbfd2363564832eafe7838e68e419c05d893db5c378858",
     "project/本体/mysql_query.py": "7b8fe781c1a18de35679f75972ee60dde3def077046802e00a5692e6da838abf",
     "project/本体/mysql_source.py": "1a4c1bbd72d4f47ff42b9a61e7272a471fc09c35ed79f0add686e32245fbc020",
-    "project/本体/ontology_mcp.py": "3eb1afa383a9c078e9ce2782495da6f5134f675f081117290321164fce2bb8e8",
-    "project/本体/performance_mcp.py": "cae2d58d577958e62a382efeb289f1bffa08198e6934050883f2176563e46a7d",
+    "project/本体/ontology_mcp.py": "7d00a42edb223808e0d6cb8c800477b4e23625a324a448192aae375f0db614c9",
+    "project/本体/performance_mcp.py": "7002a9cd9e8521fb13c38179de575e2580196c1cf4d22e31fcaba56389d634ae",
     "project/本体/resource_binding.py": "c1bdca5114fffc2a6df2d20ab1bf11cfd682646ee4247102b32a96e0b9a29fcd",
     "project/本体/semantic_analysis/__init__.py": "6c510499947b23b57a45229d2e55acaf4d1f2e32541688a998d65b4146741662",
     "project/本体/semantic_analysis/conclusion.py": "ffd2bc888fcc190a138ed78e56bc08eacef4ab4b6a49a6cad315505289ed344b",
@@ -184,6 +192,9 @@
     "project/本体/计算定义/indicator_relationships.json": "96c5bc8a545d57695013b2d8c85bd6d8eff63c4a682ea761f66cfb45a7df33d0",
     "project/本体/计算定义/operand_specification_bindings.json": "323151955095e28cdd84f05cbdcc5996b9c4d5d6da5bd295a0cd1dd454c4a898",
     "smoke_test.py": "dec80fc6952e726a67fd27b2a1403ad9f0c0801a64728bcf41302e50f7f17397",
-    "verify_release.py": "df470de493464b275b806ff9450fc59d9e183bcccd74542395c25f9b8e127559"
-  }
+    "verify_release.py": "df470de493464b275b806ff9450fc59d9e183bcccd74542395c25f9b8e127559",
+    "project/analysis_app/ontology_application.md": "9b102a3523edc8d8c437c7e92d7877a01ab55c2ff290cf4596814aefba7cdbd9",
+    "AGENTS.md": "df4f3dff7ba12d8c917f575f4d9459c2910e23e5fa659770039eca9169814cfa"
+  },
+  "applicationPolicyVersion": "I8.1-1.0"
 }

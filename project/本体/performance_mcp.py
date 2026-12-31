@@ -246,6 +246,7 @@ class PerformanceService:
     def get_service_info(self) -> dict:
         """确认组合服务版本、知识规模、工具清单和仿真数据接入配置；不发起网络请求。"""
         result = self.ontology.get_service_info()
+        result.update(applicationPolicyVersion="I8.1-1.0", applicationPolicyPath="analysis_app/ontology_application.md", defaultAnswerView="BUSINESS", reviewerDefault="OFF", applicationPolicyResource="ontology://application-policy")
         result.update(validationProtocolVersion=VALIDATION_VERSION, validationTools=list(VALIDATION_TOOLS), validationReadOnly=True, validationFreeTextSupported=False, validationModelInvocationSupported=False)
         result.update(
             serviceVersion=APP_VERSION, knowledgeServiceVersion=KNOWLEDGE_VERSION,
@@ -360,11 +361,11 @@ class PerformanceService:
         return self._mysql_data_reader
 
     def describe_mysql_table(self, table_name: str) -> dict:
-        """只读返回本地MySQL仿真表的字段结构与本体候选语义注解（业务含义、字段角色、约束）。用于回答本体/指标问题前核对字段；不读取业务行、不授权执行。"""
+        """只读返回本地MySQL仿真表的字段结构与本体候选语义注解（业务含义、字段角色、约束）。仅在需要核验实际机构身份/资源或数据时核对字段；纯知识框架无需访问数据库；不读取业务行、不授权执行。"""
         return self._mysql_reader().describe_table(table_name)
 
     def query_mysql_data(self, sql: str, max_rows: int = 50) -> dict:
-        """只读查询本地MySQL仿真表并返回实际数据行（columns/rows），用于结合本体口径回答数据问题。调用顺序：先用知识工具确认口径（find_indicators→get_indicator_specifications→explain_calculation），再用 describe_mysql_table 或 discover_data_resources 核对字段，最后才查询数据；回答时说明口径、数据范围（SIMULATION_ONLY、候选映射未确认）并列出所用表。sql 仅允许单条 SELECT/WITH 查询，只能引用白名单 sim_* 表，禁止写操作、跨库和系统表；结果在只读事务中返回，默认最多50行、上限200行。本工具不经过TiDB、G4/G5计划或证据链。"""
+        """只读查询本地MySQL仿真表并返回实际数据行（columns/rows），用于明确的只读事实问题；例如实际机构身份先核对 sim_branch_directory 字段后定向查询，不必先查指标。普通分析框架不调用。本工具不替代受控指标计算。指标相关事实问题调用顺序：先用知识工具确认口径（find_indicators→get_indicator_specifications→explain_calculation），再用 describe_mysql_table 或 discover_data_resources 核对字段，最后才查询数据；回答时说明口径、数据范围（SIMULATION_ONLY、候选映射未确认）并列出所用表。sql 仅允许单条 SELECT/WITH 查询，只能引用白名单 sim_* 表，禁止写操作、跨库和系统表；结果在只读事务中返回，默认最多50行、上限200行。本工具不经过TiDB、G4/G5计划或证据链。"""
         return self._mysql_reader().query(sql, max_rows)
 
     def _semantic_service(self):
@@ -373,7 +374,7 @@ class PerformanceService:
         return self._semantic_analysis_service
 
     def prepare_business_analysis(self, request: PreparationRequest) -> dict:
-        """G3分析准备：DISCOVER意图；CATALOG_PAGE按需；RETRIEVE默认EXPLORE，遇STOP_AND_CLARIFY_SCOPE先澄清，FOCUSED定向召回；VALIDATE_PROPOSALS核验方向。G4: PLAN_CREATE引用实际analysisId/analysisRevision及proposalId创建计划；PLAN_REVISE增量版本；PLAN_VALIDATE复用G2，仅校验，不查询事实；I3支持knowledgeTasks与resourceEvidenceIds，资源附件默认只校验版本且不授予执行权限。I3.1 knowledgeAnalysisStatus与factValidationStatus独立，analysisMode=KNOWLEDGE_ANALYSIS禁止数值任务；checkFactPresence=true时仅对当前MySQL候选字段做非空存在性只读核验，不返回业务值、不等同口径确认。I4.1 数值任务可传 factRecipes：按G2事实ID、当前I2证据、表、度量、聚合、日期、机构及过滤条件提供本次分析假设，校验后走原G5；不修改本体永久映射。仅年度分公司、datasetId为当前物理库名。I4.2 同一计划可包含多个经G3支持的规格及独立事实定义，市场叶事实显式marketValues指定市场编码，不按机构过滤；同一指标跨年比较需保持事实读取口径一致。I5 SEMANTIC_CUES按真实本体名称、定义、归属理由搜索模型拆解短语，结果只用于已有MatchSuggestion；跨领域方向CROSS_DOMAIN_EXPLORATION须有真实共享归属，不是计算关系。I4.3 CONCLUSION_RECORD关联历史G3/可选G4及已执行G5，claims区分KNOWLEDGE、MEASURED（服务端取已存结果）、INTERPRETATION、HYPOTHESIS、LIMITATION，不自动证明模型文字或因果。模型报告的用户范围不是正式确认；MCP不提供授权动作。"""
+        """开放式经营评价、分析方向与跨域业务问题的首选入口；简单定义不强制走G3。业务回答默认中文业务名称、关键依据和限制，不展示内部ID；只有需要实际数据才进入资源与数值计划。G3分析准备：DISCOVER意图；CATALOG_PAGE按需；RETRIEVE默认EXPLORE，遇STOP_AND_CLARIFY_SCOPE先澄清，FOCUSED定向召回；VALIDATE_PROPOSALS核验方向。G4: PLAN_CREATE引用实际analysisId/analysisRevision及proposalId创建计划；PLAN_REVISE增量版本；PLAN_VALIDATE复用G2，仅校验，不查询事实；I3支持knowledgeTasks与resourceEvidenceIds，资源附件默认只校验版本且不授予执行权限。I3.1 knowledgeAnalysisStatus与factValidationStatus独立，analysisMode=KNOWLEDGE_ANALYSIS禁止数值任务；checkFactPresence=true时仅对当前MySQL候选字段做非空存在性只读核验，不返回业务值、不等同口径确认。I4.1 数值任务可传 factRecipes：按G2事实ID、当前I2证据、表、度量、聚合、日期、机构及过滤条件提供本次分析假设，校验后走原G5；不修改本体永久映射。仅年度分公司、datasetId为当前物理库名。I4.2 同一计划可包含多个经G3支持的规格及独立事实定义，市场叶事实显式marketValues指定市场编码，不按机构过滤；同一指标跨年比较需保持事实读取口径一致。I5 SEMANTIC_CUES按真实本体名称、定义、归属理由搜索模型拆解短语，结果只用于已有MatchSuggestion；跨领域方向CROSS_DOMAIN_EXPLORATION须有真实共享归属，不是计算关系。I4.3 CONCLUSION_RECORD关联历史G3/可选G4及已执行G5，claims区分KNOWLEDGE、MEASURED（服务端取已存结果）、INTERPRETATION、HYPOTHESIS、LIMITATION，不自动证明模型文字或因果。模型报告的用户范围不是正式确认；MCP不提供授权动作。"""
         return self._semantic_service().prepare_business_analysis(request)
 
     def trace_analysis_evidence(self, request: TraceRequest) -> dict:
@@ -731,6 +732,11 @@ def build_server(service=None, server_factory=None):
         server_factory = FastMCP
     service = service or PerformanceService()
     server = server_factory("branch-indicator-ontology")
+    if callable(getattr(server, "resource", None)):
+        @server.resource("ontology://application-policy")
+        def application_policy() -> str:
+            """Host-neutral ontology usage and business answer policy; optional reviewer defaults OFF."""
+            return (ROOT / "analysis_app/ontology_application.md").read_text(encoding="utf-8")
     server.tool()(service.get_service_info)
     for name in KNOWLEDGE_TOOLS:
         server.tool()(getattr(service.ontology, name))

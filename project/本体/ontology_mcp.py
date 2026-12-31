@@ -94,7 +94,7 @@ class Ontology:
         self.reverse[relation, end].append((start, attributes))
 
     def find_indicators(self, keyword: str = "", domain: str = "") -> list:
-        """按名称或 ID 搜索指标，可按主次领域名称或 ID 筛选。"""
+        """按名称或 ID 搜索指标概念，可按主次领域筛选；不是机构、客户等业务对象查询。开放式经营评价优先 prepare_business_analysis；无需重复查询领域名称与ID。"""
         hits = []
         for iid, i in self.entities["IndicatorConcept"].items():
             domains = [dict(domainId=d, domainName=self.entities["BusinessDomain"][d]["domainName"], **attr)

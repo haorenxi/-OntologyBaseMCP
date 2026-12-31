@@ -286,8 +286,10 @@ def invoke_cline(prompt, *, runner=None, executable=None, profile=None, workspac
 
 
 def review_draft(draft, *, invoke=None, catalog=None, inspect=None):
+    if invoke is None:
+        raise HandoffError("REVIEW_BACKEND_NOT_CONFIGURED")
     packet=prepare(draft,catalog)
-    call=invoke or invoke_cline
+    call=invoke
     answer=Review.model_validate(call(reviewer_prompt(packet)))
     validate_review(packet,answer,final=False)
     if not answer.requests:
@@ -305,8 +307,9 @@ def review_draft(draft, *, invoke=None, catalog=None, inspect=None):
 
 
 def main():
-    parser=argparse.ArgumentParser(description="Review existing business-answer draft through independent Cline CLI")
+    parser=argparse.ArgumentParser(description="Prepare an existing answer review; explicit operator-selected optional backend")
     parser.add_argument("--input",required=True,type=Path,help="UTF-8 JSON with original question, complete draft, optional analysis reference and compact evidence summaries")
+    parser.add_argument("--backend",choices=("cline",),help="Optional explicit backend; operator must preconfigure ONTOLOGY_REVIEW_BACKEND=cline")
     parser.add_argument("--prepare-only",action="store_true",help="Validate and show handoff packet without calling a model")
     parser.add_argument("--output",type=Path,help="New UTF-8 output file; avoids PowerShell pipeline decoding")
     args=parser.parse_args()
@@ -318,7 +321,12 @@ def main():
         if args.input.stat().st_size>MAX_INPUT:
             raise HandoffError("Draft input exceeds size limit")
         draft=Draft.model_validate_json(args.input.read_text(encoding="utf-8-sig"))
-        result=prepare(draft) if args.prepare_only else review_draft(draft)
+        if args.prepare_only:
+            result=prepare(draft)
+        elif args.backend == "cline" and os.environ.get("ONTOLOGY_REVIEW_BACKEND") == "cline":
+            result=review_draft(draft,invoke=invoke_cline)
+        else:
+            raise HandoffError("REVIEW_BACKEND_NOT_CONFIGURED")
     except (OSError,ValueError) as exc:
         # Never echo validation exception input, model output, command stderr, or credentials.
         reason=str(exc) if isinstance(exc,HandoffError) else "INVALID_INPUT_OR_CATALOG"

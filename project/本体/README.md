@@ -1,3 +1,7 @@
+# I8.1 通用应用规范
+
+现行规范：`analysis_app/ontology_application.md`（项目根目录）；MCP resource `ontology://application-policy` 可按需读取，宿主必须主动加载。默认业务视图与独立审核 OFF。Cline 独立审核只允许运营者显式配置 `ONTOLOGY_REVIEW_BACKEND=cline` 并选 `--backend cline`；其他宿主使用明确的独立适配器，不读取或复制 Cline 配置。以下 I7.3 运行环境说明仍适用，Cline 部分仅用于选择该宿主的部署。
+
 # 当前项目维护入口（I7.3）
 
 本项目只承接分支机构经营评价与智能诊断。业务目录、9类业务实体、计算/规则、校验本体、G2–G5 和双智能体协作均沿用现有实现。I7.2 只明确工程布局，不移动或修改已有业务/runtime文件，不删除兼容功能。

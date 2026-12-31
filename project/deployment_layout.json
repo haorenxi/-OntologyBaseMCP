@@ -108,7 +108,8 @@
         ".clinerules/ontology_response_rules.md",
         "analysis_app/review_finalize.py",
         "analysis_app/review_handoff.py",
-        "analysis_app/review_knowledge.py"
+        "analysis_app/review_knowledge.py",
+        "analysis_app/ontology_application.md"
       ]
     },
     {

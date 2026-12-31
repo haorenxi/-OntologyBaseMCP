@@ -4,7 +4,7 @@
 
 ## 1. 包的组成与边界
 
-- `project/`：85 个基础文件，全部业务及校验本体、G2/G3/G4/G5、本地 MySQL 资源适配、历史兼容评价能力、独立审核应用及 Cline 兼容规则。运行入口始终是 `project/本体/performance_mcp.py`。
+- `project/`：86 个基础文件，全部业务及校验本体、G2/G3/G4/G5、本地 MySQL 资源适配、历史兼容评价能力、独立审核应用及 Cline 兼容规则。运行入口始终是 `project/本体/performance_mcp.py`。
 - `database_demo/`：现有 D1.2 八张业务表的建表脚本及 D2 仿真数据（与指标 ID、公式无耦合）。仅供新空库初始化，不是实际企业数据，不会在启动时自动导入。
 - `smoke_test.py`：标准 MCP 客户端验收，默认只验证工具列表、知识查询、子图、校验目录；`--mysql` 只读取 Schema，不计算或读取明细，不启动模型。
 - `verify_release.py`、`RELEASE_MANIFEST.json`：交付文件摘要检查；摘要不是数字签名或企业业务批准。清单记录所有基础文件的原始摘要；发布副本仅去除 README 历史章节和增加通用 stdio 配置输出模式，其他业务知识及运行实现原样保留。
@@ -57,7 +57,9 @@ python -B -X utf8 smoke_test.py --mysql
 
 第一条不访问数据库/模型；第二条本地交互输只读密码、只验 Schema。演示库预期 8 表 62 字段。随后由目标宿主完成语义分析、计划与证据保存；如做数值任务，在同一目标环境将终端 G3_EVIDENCE_DB 设置为服务实际使用的证据库，再从 `project/本体` 使用同一 Python 运行 `-m semantic_analysis.plan` 的 confirm/authorize 命令。授权必须由实际人员交互完成，不能由 Agent 自动代填。
 
-## 6. 多智能体：上层编排，不是 MCP 私有工具
+## 6. 通用应用规范与可选独立审核
+
+所有宿主必须加载 `project/analysis_app/ontology_application.md` 为应用指令（根 AGENTS.md 为入口提示；也可读取 MCP resource `ontology://application-policy`，客户端须支持并主动加载）。单纯注册工具不会自动加载规范。默认业务视图、审核 OFF；不自动搜索任何 Cline 环境或复制凭据。仅 Cline 宿主由运营者事先配置 `ONTOLOGY_REVIEW_BACKEND=cline`，`review_handoff.py --backend cline` 才调用已配置独立审核，禁止智能体自身设置变量或修复信任。DSH/DeerFlow 不使用 Cline 专用规则。
 
 Agent A：理解用户问题 → 召回 G2/G3 本体子图 → 给出业务分析路径 → 需要时创建 G4 计划并按授权调用 G5 → 生成完整初稿及精确证据引用。普通业务回答不默认展示内部 ID/技术状态，只在追问时回溯。无需数值时不访问数据库，不强制创建数值任务。
 

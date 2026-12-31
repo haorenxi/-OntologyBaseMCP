@@ -60,13 +60,16 @@ def check(root, *, profile=None, workspace=None, evidence=None):
         except (ImportError, ValueError): available = False
         dependencies[distribution] = {"installedVersion":version, "moduleDiscoverable":available}
     versions_ok = all(dependencies[k]["installedVersion"] == v for k,v in {"mcp":"1.28.1", "jsonschema":"4.26.0"}.items())
-    profile = Path(profile or PROFILE).resolve()
-    workspace = Path(workspace or WORKSPACE).absolute()
-    isolated = False
-    try:
-        actual = workspace.resolve(strict=True)
-        isolated = actual == workspace and not workspace.is_symlink() and not getattr(workspace,"is_junction",lambda:False)() and actual.is_dir() and not any(actual.iterdir()) and all(actual != p and not actual.is_relative_to(p) and not p.is_relative_to(actual) for p in (root,profile))
-    except OSError: pass
+    review={"status":"NOT_CONFIGURED","providerAndWorkspaceTrustVerified":False}
+    if os.environ.get("ONTOLOGY_REVIEW_BACKEND") == "cline":
+        profile = Path(profile or PROFILE).resolve()
+        workspace = Path(workspace or WORKSPACE).absolute()
+        isolated = False
+        try:
+            actual = workspace.resolve(strict=True)
+            isolated = actual == workspace and not workspace.is_symlink() and not getattr(workspace,"is_junction",lambda:False)() and actual.is_dir() and not any(actual.iterdir()) and all(actual != p and not actual.is_relative_to(p) and not p.is_relative_to(actual) for p in (root,profile))
+        except OSError: pass
+        review={"status":"OPERATOR_SELECTED_CLINE","clineOnPath":bool(shutil.which("cline")),"profileExists":profile.is_dir(),"isolatedEmptyWorkspace":isolated,"providerAndWorkspaceTrustVerified":False}
     ev = evidence_path(root,evidence)
     base_ok = layout["status"] == "READY"
     dep_ok = sys.version_info >= (3,13) and versions_ok and all(v["moduleDiscoverable"] for v in dependencies.values())
@@ -75,8 +78,7 @@ def check(root, *, profile=None, workspace=None, evidence=None):
             "pythonVersion":sys.version.split()[0], "dependencies":dependencies, "requiredVersionsMatch":versions_ok,
             "mysqlPasswordPresentInThisProcess":bool(os.environ.get("MYSQL_PASSWORD")),
             "evidencePath":str(ev), "evidenceFileExists":ev.is_file(), "evidenceParentExists":ev.parent.is_dir(),
-            "review":{"clineOnPath":bool(shutil.which("cline")), "profileExists":profile.is_dir(), "isolatedEmptyWorkspace":isolated,
-                      "providerAndWorkspaceTrustVerified":False},
+            "review":review,
             "mysqlConnected":False,"mcpStarted":False,"modelInvoked":False,"filesModified":False,
             "notice":"This checks this terminal only; Cline server env, evidence contents, reviewer authentication/trust and live connectivity are not verified."}
 
